@@ -1,0 +1,35 @@
+{
+ "light": {
+  "canvas": "#FFF6E6",
+  "surface": "#FFFFFF",
+  "sunken": "#F5E6CB",
+  "line": "#EBD7B5",
+  "ink": "#3B2320",
+  "inkSoft": "#7A5A50",
+  "beet": "#B0184F",
+  "beetShade": "#7C0E37",
+  "onBeet": "#FFFFFF",
+  "link": "#B0184F",
+  "leaf": "#23804A",
+  "sprout": "#B6E36A",
+  "corn": "#FFC933",
+  "carrot": "#FF7A1A",
+  "soil": "#3B2320",
+  "night": "#1B1F4B",
+  "dusk": "#6A5ACD",
+  "cream": "#FFF6E6"
+ },
+ "dark": {
+  "canvas": "#15183A",
+  "surface": "#232858",
+  "sunken": "#1B1F4B",
+  "line": "#343A72",
+  "ink": "#FFF6E6",
+  "inkSoft": "#C3BEE4",
+  "beet": "#E8467F",
+  "beetShade": "#A62457",
+  "onBeet": "#FFFFFF",
+  "link": "#FF8DB2",
+  "leaf": "#7BD095"
+ }
+}

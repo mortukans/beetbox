@@ -1,0 +1,149 @@
+name: Beetbox
+options:
+  deploymentTarget:
+    iOS: "17.0"
+  xcodeVersion: "26.2"
+  developmentLanguage: en
+  createIntermediateGroups: true
+  groupSortPosition: top
+  # Adds all languages to the project regions. XcodeGen only finds regions through .lproj folders.
+  postGenCommand: python3 tools/set_regions.py Beetbox.xcodeproj/project.pbxproj
+  generateEmptyDirectories: true
+
+configs:
+  Debug: debug
+  Release: release
+
+settings:
+  base:
+    # The one place for identity. TODO(owner): bundle id if it changes, and the Apple Team ID.
+    APP_BUNDLE_ID: com.beetbox.app
+    DEVELOPMENT_TEAM: QTWDCAAT9P
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.0"
+    SWIFT_STRICT_CONCURRENCY: minimal
+    IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+    TARGETED_DEVICE_FAMILY: "1"
+    CODE_SIGN_STYLE: Automatic
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    # Colours and images are used by name through Palette and Image(...). Generated symbols would clash with them.
+    ASSETCATALOG_COMPILER_GENERATE_ASSET_SYMBOLS: NO
+    ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: NO
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+    SWIFT_EMIT_LOC_STRINGS: YES
+
+packages:
+  BeetboxCore:
+    path: Core
+  GoogleMobileAds:
+    url: https://github.com/googleads/swift-package-manager-google-mobile-ads.git
+    from: 13.4.0
+  GoogleUserMessagingPlatform:
+    url: https://github.com/googleads/swift-package-manager-google-user-messaging-platform.git
+    from: 3.0.0
+
+# The StoreKit file belongs to the project, not to the app bundle.
+fileGroups:
+  - Products.storekit
+  - Makefile
+  - tools
+  - reference
+
+targets:
+  Beetbox:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+        excludes:
+          - Resources/Sound
+      # A folder reference: the engine reads the files by the paths of loops.json.
+      - path: App/Resources/Sound
+        type: folder
+        buildPhase: resources
+    dependencies:
+      - package: BeetboxCore
+      - package: GoogleMobileAds
+      - package: GoogleUserMessagingPlatform
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID)
+        PRODUCT_NAME: Beetbox
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS: YES
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        OTHER_LDFLAGS: "$(inherited) -ObjC"
+        ENABLE_PREVIEWS: YES
+        GENERATE_INFOPLIST_FILE: NO
+      configs:
+        Debug:
+          # Unit tests run inside the app and use its copy of BeetboxCore, so nothing may be stripped.
+          DEAD_CODE_STRIPPING: NO
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Beetbox
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDevelopmentRegion: en
+        CFBundleLocalizations: [en, de, fr, es, lv, pl, pt-BR]
+        LSApplicationCategoryType: public.app-category.music
+        LSRequiresIPhoneOS: true
+        UILaunchScreen:
+          UIColorName: launch
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        # The design is clay and wood. Without this key iOS 26 puts glass behind system bars.
+        # Newer SDKs may ignore it. Nothing depends on it, see docs/ARCHITECTURE.md.
+        UIDesignRequiresCompatibility: true
+        UIAppFonts:
+          - DynaPuff_500Medium.ttf
+          - DynaPuff_600SemiBold.ttf
+          - DynaPuff_700Bold.ttf
+        ITSAppUsesNonExemptEncryption: false
+        NSPhotoLibraryAddUsageDescription: Beetbox saves the films of your garden to your photo library when you ask for it.
+        NSUserTrackingUsageDescription: This lets Google show ads that fit you better. Beetbox works the same if you say no.
+        # Google's public test app id. TODO(owner): the app id from AdMob before release.
+        GADApplicationIdentifier: ca-app-pub-3940256099942544~1458002511
+        # TODO(dev): paste Google's full current list from
+        # https://developers.google.com/admob/ios/privacy/strategies (section SKAdNetwork).
+        SKAdNetworkItems:
+          - SKAdNetworkIdentifier: cstr6suwn9.skadnetwork
+    scheme:
+      testTargets:
+        - BeetboxTests
+        - BeetboxUITests
+      storeKitConfiguration: Products.storekit
+      gatherCoverageData: true
+
+  BeetboxTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Tests/BeetboxTests
+    dependencies:
+      - target: Beetbox
+      # Only for the module. Linking it here as well would load every type twice.
+      - package: BeetboxCore
+        link: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID).tests
+        GENERATE_INFOPLIST_FILE: YES
+
+  BeetboxUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: Tests/BeetboxUITests
+      # StoreKitTest reads the prices for the paywall from here.
+      - path: Products.storekit
+        buildPhase: resources
+    dependencies:
+      - target: Beetbox
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID).uitests
+        GENERATE_INFOPLIST_FILE: YES

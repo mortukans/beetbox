@@ -1,0 +1,109 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "CFBundleDisplayName" : {
+      "shouldTranslate" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beetbox"
+          }
+        }
+      }
+    },
+    "NSPhotoLibraryAddUsageDescription" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beetbox saves the films of your garden to your photo library when you ask for it."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beetbox sichert die Filme aus deinem Garten in deinen Fotos, wenn du das möchtest."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beetbox enregistre les films de votre jardin dans vos photos quand vous le demandez."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beetbox guarda los vídeos de tu jardín en tus fotos cuando se lo pides."
+          }
+        },
+        "lv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beetbox saglabā tava dārza filmas fotoattēlu bibliotēkā, kad to lūdz."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beetbox zapisuje filmy z twojego ogrodu w zdjęciach, gdy o to poprosisz."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Beetbox salva os vídeos do seu jardim nas suas fotos quando você pede."
+          }
+        }
+      }
+    },
+    "NSUserTrackingUsageDescription" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This lets Google show ads that fit you better. Beetbox works the same if you say no."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Damit kann Google passendere Werbung zeigen. Beetbox funktioniert genauso, wenn du ablehnst."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Google peut ainsi afficher des pubs plus adaptées. Beetbox fonctionne pareil si vous refusez."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Así Google puede mostrar anuncios más adecuados. Beetbox funciona igual si dices que no."
+          }
+        },
+        "lv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tas ļauj Google rādīt tev piemērotākas reklāmas. Beetbox darbojas tāpat, ja atbildi ar nē."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dzięki temu Google pokaże lepiej dopasowane reklamy. Beetbox działa tak samo, jeśli odmówisz."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Assim o Google mostra anúncios mais adequados. O Beetbox funciona igual se você disser não."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

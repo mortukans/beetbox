@@ -1,0 +1,131 @@
+# key ¦ de ¦ fr ¦ es ¦ lv ¦ pl ¦ pt-BR
+Leave no hole empty. ¦ Lass kein Loch leer. ¦ Ne laissez aucun trou vide. ¦ No dejes ningún hoyo vacío. ¦ Neatstāj nevienu tukšu bedrīti. ¦ Nie zostaw żadnego pustego dołka. ¦ Não deixe nenhum buraco vazio.
+Lifetime ¦ Für immer ¦ À vie ¦ Para siempre ¦ Uz mūžu ¦ Na zawsze ¦ Para sempre
+Locked ¦ Geschlossen ¦ Fermée ¦ Cerrado ¦ Slēgts ¦ Zamknięte ¦ Fechada
+Make a song file ¦ Songdatei machen ¦ Créer un fichier audio ¦ Crear una canción ¦ Izveidot dziesmas failu ¦ Zrób plik z piosenką ¦ Criar arquivo de música
+Monthly ¦ Monatlich ¦ Mensuel ¦ Mensual ¦ Mēneša ¦ Miesięcznie ¦ Mensal
+Moon pod ¦ Mondschote ¦ Cosse de lune ¦ Vaina de luna ¦ Mēness pāksts ¦ Księżycowy strąk ¦ Vagem da lua
+More for %@ ¦ Mehr zu %@ ¦ Plus pour %@ ¦ Más para %@ ¦ Vairāk: %@ ¦ Więcej: %@ ¦ Mais para %@
+Morning Bed ¦ Morgenbeet ¦ Potager du matin ¦ Huerto de la mañana ¦ Rīta dobe ¦ Poranna grządka ¦ Canteiro da manhã
+Move the garden when tilted ¦ Garten beim Neigen bewegen ¦ Bouger le jardin en inclinant ¦ Mover el jardín al inclinar ¦ Kustināt dārzu, sasverot tālruni ¦ Poruszaj ogrodem przy przechylaniu ¦ Mover o jardim ao inclinar
+Mushroom ¦ Pilz ¦ Champignon ¦ Seta ¦ Sēne ¦ Grzyb ¦ Cogumelo
+My mixes ¦ Meine Mixe ¦ Mes mix ¦ Mis mezclas ¦ Mani miksi ¦ Moje miksy ¦ Meus mixes
+Name ¦ Name ¦ Nom ¦ Nombre ¦ Nosaukums ¦ Nazwa ¦ Nome
+Neon vine ¦ Neonranke ¦ Liane au néon ¦ Enredadera de neón ¦ Neona stīga ¦ Neonowe pnącze ¦ Trepadeira neon
+New page in your diary ¦ Neue Seite in deinem Tagebuch ¦ Nouvelle page dans votre journal ¦ Nueva página en tu diario ¦ Jauna lapa tavā dienasgrāmatā ¦ Nowa strona w twoim dzienniku ¦ Página nova no seu diário
+Next tune ¦ Nächste Melodie ¦ Air suivant ¦ Siguiente melodía ¦ Nākamā melodija ¦ Następna melodia ¦ Próxima melodia
+Night Soil ¦ Nachterde ¦ Terre de nuit ¦ Tierra nocturna ¦ Nakts zeme ¦ Nocna gleba ¦ Terra da noite
+No ad available right now ¦ Gerade keine Werbung verfügbar ¦ Aucune pub disponible pour l’instant ¦ Ahora no hay anuncios disponibles ¦ Šobrīd reklāma nav pieejama ¦ Brak dostępnej reklamy ¦ Nenhum anúncio disponível agora
+No ads ¦ Keine Werbung ¦ Sans pub ¦ Sin anuncios ¦ Bez reklāmām ¦ Bez reklam ¦ Sem anúncios
+No film this time ¦ Diesmal kein Film ¦ Pas de film cette fois ¦ Esta vez no hay vídeo ¦ Šoreiz bez filmas ¦ Tym razem bez filmu ¦ Sem vídeo desta vez
+No mixes yet ¦ Noch keine Mixe ¦ Pas encore de mix ¦ Aún no hay mezclas ¦ Miksu vēl nav ¦ Nie ma jeszcze miksów ¦ Nenhum mix ainda
+Not now ¦ Nicht jetzt ¦ Pas maintenant ¦ Ahora no ¦ Ne tagad ¦ Nie teraz ¦ Agora não
+Not quite. Here is another one. ¦ Nicht ganz. Hier ist eine neue. ¦ Pas tout à fait. En voici une autre. ¦ Casi. Aquí tienes otra. ¦ Ne gluži. Te būs cits. ¦ Nie całkiem. Oto następne. ¦ Quase. Aqui vai outra.
+Nothing to restore ¦ Nichts zum Wiederherstellen ¦ Rien à restaurer ¦ Nada que restaurar ¦ Nav ko atjaunot ¦ Nie ma czego przywracać ¦ Nada para restaurar
+Now tap the vegetable for another tune ¦ Tipp jetzt das Gemüse an, es kennt noch mehr Melodien ¦ Touchez maintenant le légume pour changer d’air ¦ Ahora toca la verdura para cambiar de melodía ¦ Tagad pieskaries dārzenim, lai mainītu melodiju ¦ Teraz stuknij warzywo, by zmienić melodię ¦ Agora toque no legume para mudar a melodia
+OK ¦ OK ¦ OK ¦ OK ¦ Labi ¦ OK ¦ OK
+One payment of %@. No subscription, nothing renews. ¦ Eine Zahlung von %@. Kein Abo, nichts verlängert sich. ¦ Un seul paiement de %@. Pas d’abonnement, aucun renouvellement. ¦ Un solo pago de %@. Sin suscripción, no se renueva nada. ¦ Viens maksājums: %@. Nav abonementa, nekas neatjaunojas. ¦ Jedna płatność: %@. Bez subskrypcji, nic się nie odnawia. ¦ Um pagamento de %@. Sem assinatura, nada renova.
+Onion ¦ Zwiebel ¦ Oignon ¦ Cebolla ¦ Sīpols ¦ Cebula ¦ Cebola
+Onion on its third tune, Corn on its second. Then Beet wakes the owl. ¦ Zwiebel bei ihrer dritten Melodie, Mais bei seiner zweiten. Dann weckt Rote Bete die Eule. ¦ Oignon sur son troisième air, Maïs sur son deuxième. Alors Betterave réveille la chouette. ¦ Cebolla con su tercera melodía, Maíz con la segunda. Entonces Remolacha despierta al búho. ¦ Sīpols ar trešo melodiju, Kukurūza ar otro. Tad Biete pamodina pūci. ¦ Cebula przy trzeciej melodii, Kukurydza przy drugiej. Wtedy Burak budzi sowę. ¦ Cebola na terceira melodia, Milho na segunda. Aí Beterraba acorda a coruja.
+Onion sings its second tune while something purple dozes and something knocks on wood. ¦ Zwiebel singt ihre zweite Melodie, während etwas Lila döst und etwas auf Holz klopft. ¦ Oignon chante son deuxième air pendant que quelque chose de violet somnole et que quelque chose toque sur du bois. ¦ Cebolla canta su segunda melodía mientras algo morado dormita y algo golpea la madera. ¦ Sīpols dzied otro melodiju, kamēr kaut kas violets snauž un kaut kas klauvē pie koka. ¦ Cebula śpiewa drugą melodię, gdy coś fioletowego drzemie, a coś stuka w drewno. ¦ Cebola canta a segunda melodia enquanto algo roxo cochila e algo bate na madeira.
+Onion soup ¦ Zwiebelsuppe ¦ Soupe à l’oignon ¦ Sopa de cebolla ¦ Sīpolu zupa ¦ Zupa cebulowa ¦ Sopa de cebola
+Only the sound ¦ Nur der Ton ¦ Seulement le son ¦ Solo el sonido ¦ Tikai skaņa ¦ Tylko dźwięk ¦ Só o som
+Open until %@ ¦ Offen bis %@ ¦ Ouverte jusqu’à %@ ¦ Abierto hasta las %@ ¦ Atvērta līdz %@ ¦ Otwarte do %@ ¦ Aberta até %@
+Owl alarm ¦ Eulenalarm ¦ Alerte à la chouette ¦ Alarma de búho ¦ Pūces modinātājs ¦ Sowi alarm ¦ Alarme da coruja
+Page not found yet ¦ Seite noch nicht gefunden ¦ Page pas encore trouvée ¦ Página aún sin encontrar ¦ Lapa vēl nav atrasta ¦ Strona jeszcze nieodkryta ¦ Página ainda não encontrada
+Peas ¦ Erbsen ¦ Petits pois ¦ Guisantes ¦ Zirņi ¦ Groszek ¦ Ervilhas
+Plant a band you like and save it with the basket button. ¦ Pflanz eine Band, die dir gefällt, und speichere sie mit dem Korb. ¦ Plantez un groupe qui vous plaît et gardez-le avec le bouton panier. ¦ Planta una banda que te guste y guárdala con el botón de la cesta. ¦ Iestādi grupu, kas tev patīk, un saglabā to ar groza pogu. ¦ Posadź zespół, który lubisz, i zapisz go przyciskiem z koszykiem. ¦ Plante uma banda de que você goste e salve com o botão da cesta.
+Plant a seed from the packets below. ¦ Pflanz einen Samen aus den Tüten unten. ¦ Plantez une graine des sachets du bas. ¦ Planta una semilla de los sobres de abajo. ¦ Iestādi sēklu no paciņām apakšā. ¦ Posadź nasionko z torebek na dole. ¦ Plante uma semente dos pacotinhos abaixo.
+Plants it in the next free hole. ¦ Pflanzt ihn ins nächste freie Loch. ¦ La plante dans le prochain trou libre. ¦ La planta en el siguiente hoyo libre. ¦ Iestāda to nākamajā brīvajā bedrītē. ¦ Sadzi je w następnym wolnym dołku. ¦ Planta no próximo buraco livre.
+Play ¦ Weiterspielen ¦ Reprendre ¦ Seguir ¦ Spēlēt ¦ Graj ¦ Tocar
+Play along with other apps ¦ Neben anderen Apps spielen ¦ Jouer avec d’autres apps ¦ Sonar junto a otras apps ¦ Skanēt kopā ar citām lietotnēm ¦ Graj razem z innymi aplikacjami ¦ Tocar junto com outros apps
+Prices come from the App Store. ¦ Die Preise kommen aus dem App Store. ¦ Les prix viennent de l’App Store. ¦ Los precios vienen del App Store. ¦ Cenas nāk no App Store. ¦ Ceny pochodzą z App Store. ¦ Os preços vêm da App Store.
+Privacy ¦ Datenschutz ¦ Confidentialité ¦ Privacidad ¦ Privātums ¦ Prywatność ¦ Privacidade
+Privacy policy ¦ Datenschutzerklärung ¦ Politique de confidentialité ¦ Política de privacidad ¦ Privātuma politika ¦ Polityka prywatności ¦ Política de privacidade
+Pro unlocks as soon as the purchase is approved. ¦ Pro wird freigeschaltet, sobald der Kauf genehmigt ist. ¦ Pro se débloque dès que l’achat est approuvé. ¦ Pro se activará en cuanto se apruebe la compra. ¦ Pro atvērsies, tiklīdz pirkums būs apstiprināts. ¦ Pro odblokuje się, gdy zakup zostanie zatwierdzony. ¦ O Pro é liberado assim que a compra for aprovada.
+Pull into the soil ¦ In die Erde ziehen ¦ Tirer sous terre ¦ Hundir en la tierra ¦ Ievilkt zemē ¦ Wciągnij pod ziemię ¦ Puxar para a terra
+Rain on the shed ¦ Regen auf dem Schuppen ¦ Pluie sur la cabane ¦ Lluvia en el cobertizo ¦ Lietus uz šķūnīša ¦ Deszcz na szopie ¦ Chuva no galpão
+Rate Beetbox ¦ Beetbox bewerten ¦ Noter Beetbox ¦ Valorar Beetbox ¦ Novērtēt Beetbox ¦ Oceń Beetbox ¦ Avaliar o Beetbox
+Record ¦ Aufnehmen ¦ Enregistrer ¦ Grabar ¦ Ierakstīt ¦ Nagraj ¦ Gravar
+Record a film ¦ Film aufnehmen ¦ Filmer ¦ Grabar un vídeo ¦ Ierakstīt filmu ¦ Nagraj film ¦ Gravar um vídeo
+Record the band ¦ Band aufnehmen ¦ Enregistrer le groupe ¦ Graba a la banda ¦ Ieraksti grupu ¦ Nagraj zespół ¦ Grave a banda
+Record the sound ¦ Ton aufnehmen ¦ Enregistrer le son ¦ Grabar el sonido ¦ Ierakstīt skaņu ¦ Nagraj dźwięk ¦ Gravar o som
+Rename ¦ Umbenennen ¦ Renommer ¦ Cambiar nombre ¦ Pārdēvēt ¦ Zmień nazwę ¦ Renomear
+Rename this mix ¦ Mix umbenennen ¦ Renommer ce mix ¦ Cambiar el nombre de la mezcla ¦ Pārdēvēt šo miksu ¦ Zmień nazwę miksu ¦ Renomear este mix
+Restore ¦ Wiederherstellen ¦ Restaurer ¦ Restaurar ¦ Atjaunot ¦ Przywróć ¦ Restaurar
+Restore purchases ¦ Käufe wiederherstellen ¦ Restaurer les achats ¦ Restaurar compras ¦ Atjaunot pirkumus ¦ Przywróć zakupy ¦ Restaurar compras
+Save ¦ Speichern ¦ Enregistrer ¦ Guardar ¦ Saglabāt ¦ Zapisz ¦ Salvar
+Save this mix ¦ Mix speichern ¦ Garder ce mix ¦ Guardar esta mezcla ¦ Saglabāt šo miksu ¦ Zapisz ten miks ¦ Salvar este mix
+Screen recording is not available right now. You can still record the sound. ¦ Die Bildschirmaufnahme ist gerade nicht möglich. Den Ton kannst du trotzdem aufnehmen. ¦ L’enregistrement de l’écran n’est pas disponible pour l’instant. Vous pouvez quand même enregistrer le son. ¦ La grabación de pantalla no está disponible ahora. Aun así puedes grabar el sonido. ¦ Ekrāna ierakstīšana šobrīd nav pieejama. Skaņu tomēr vari ierakstīt. ¦ Nagrywanie ekranu jest teraz niedostępne. Nadal możesz nagrać dźwięk. ¦ A gravação de tela não está disponível agora. Você ainda pode gravar o som.
+See Pro ¦ Pro ansehen ¦ Voir Pro ¦ Ver Pro ¦ Skatīt Pro ¦ Zobacz Pro ¦ Ver o Pro
+Settings ¦ Einstellungen ¦ Réglages ¦ Ajustes ¦ Iestatījumi ¦ Ustawienia ¦ Ajustes
+Seven vegetables at once ¦ Sieben Gemüse auf einmal ¦ Sept légumes à la fois ¦ Siete verduras a la vez ¦ Septiņi dārzeņi reizē ¦ Siedem warzyw naraz ¦ Sete legumes de uma vez
+Share the film ¦ Film teilen ¦ Partager le film ¦ Compartir el vídeo ¦ Kopīgot filmu ¦ Udostępnij film ¦ Compartilhar o vídeo
+Share the song ¦ Song teilen ¦ Partager la chanson ¦ Compartir la canción ¦ Kopīgot dziesmu ¦ Udostępnij piosenkę ¦ Compartilhar a música
+Sing alone ¦ Allein singen ¦ Chanter seul ¦ Cantar solo ¦ Dziedāt vienam ¦ Śpiewaj solo ¦ Cantar sozinho
+Slow beats by moonlight ¦ Langsame Beats im Mondschein ¦ Beats lents au clair de lune ¦ Ritmos lentos a la luz de la luna ¦ Lēni ritmi mēnesgaismā ¦ Wolne bity przy księżycu ¦ Batidas lentas ao luar
+Something else needed the speaker. ¦ Etwas anderes brauchte den Lautsprecher. ¦ Une autre app avait besoin du haut-parleur. ¦ Otra cosa necesitaba el altavoz. ¦ Skaļrunis bija vajadzīgs kam citam. ¦ Coś innego potrzebowało głośnika. ¦ Outra coisa precisou do alto-falante.
+Song files are part of Pro ¦ Songdateien gehören zu Pro ¦ Les fichiers audio font partie de Pro ¦ Las canciones son parte de Pro ¦ Dziesmu faili ir daļa no Pro ¦ Pliki z piosenkami są częścią Pro ¦ Arquivos de música fazem parte do Pro
+Sound ¦ Ton ¦ Son ¦ Sonido ¦ Skaņa ¦ Dźwięk ¦ Som
+Stop recording ¦ Aufnahme beenden ¦ Arrêter l’enregistrement ¦ Detener la grabación ¦ Beigt ierakstu ¦ Zakończ nagrywanie ¦ Parar a gravação
+Subscribe for %@ per month ¦ Abonnieren für %@ pro Monat ¦ S’abonner pour %@ par mois ¦ Suscribirse por %@ al mes ¦ Abonēt par %@ mēnesī ¦ Subskrybuj za %@ miesięcznie ¦ Assinar por %@ por mês
+Subscribe for %@ per year ¦ Abonnieren für %@ pro Jahr ¦ S’abonner pour %@ par an ¦ Suscribirse por %@ al año ¦ Abonēt par %@ gadā ¦ Subskrybuj za %@ rocznie ¦ Assinar por %@ por ano
+Sunday breakfast ¦ Sonntagsfrühstück ¦ Petit-déj du dimanche ¦ Desayuno de domingo ¦ Svētdienas brokastis ¦ Niedzielne śniadanie ¦ Café de domingo
+Sunny funk ¦ Sonniger Funk ¦ Funk ensoleillé ¦ Funk soleado ¦ Saulains fanks ¦ Słoneczny funk ¦ Funk ensolarado
+Surprise mix ¦ Überraschungsmix ¦ Mix surprise ¦ Mezcla sorpresa ¦ Pārsteiguma mikss ¦ Miks niespodzianka ¦ Mix surpresa
+Tap a seed packet ¦ Tipp eine Samentüte an ¦ Touchez un sachet de graines ¦ Toca un sobre de semillas ¦ Pieskaries sēklu paciņai ¦ Stuknij torebkę z nasionami ¦ Toque em um pacotinho de sementes
+Terms ¦ Bedingungen ¦ Conditions ¦ Condiciones ¦ Noteikumi ¦ Regulamin ¦ Termos
+Thank you for watering a small app ¦ Danke, dass du eine kleine App gießt ¦ Merci d’arroser une petite app ¦ Gracias por regar una app pequeña ¦ Paldies, ka laisti mazu lietotni ¦ Dzięki, że podlewasz małą aplikację ¦ Obrigado por regar um app pequeno
+That could not be saved ¦ Das konnte nicht gespeichert werden ¦ L’enregistrement a échoué ¦ No se pudo guardar ¦ To neizdevās saglabāt ¦ Nie udało się zapisać ¦ Não foi possível salvar
+That is %@ a month ¦ Das sind %@ im Monat ¦ Soit %@ par mois ¦ Son %@ al mes ¦ Tas ir %@ mēnesī ¦ To %@ miesięcznie ¦ São %@ por mês
+The App Store could not verify this purchase. ¦ Der App Store konnte diesen Kauf nicht prüfen. ¦ L’App Store n’a pas pu vérifier cet achat. ¦ El App Store no pudo verificar esta compra. ¦ App Store nevarēja pārbaudīt šo pirkumu. ¦ App Store nie mógł zweryfikować tego zakupu. ¦ A App Store não conseguiu verificar esta compra.
+The band is waiting ¦ Die Band wartet ¦ Le groupe attend ¦ La banda está esperando ¦ Grupa gaida ¦ Zespół czeka ¦ A banda está esperando
+The drummer, the orange one and the tall one full of kernels like to meet at sunrise. ¦ Trommler, Orange und der Lange voller Körner treffen sich gern bei Sonnenaufgang. ¦ Le tambour, l’orange et le grand plein de grains aiment se retrouver au lever du soleil. ¦ El de los tambores, el naranja y el alto lleno de granos quedan al amanecer. ¦ Bundzinieks, oranžais un garais ar graudiem saullēktā labprāt satiekas. ¦ Perkusista, ten pomarańczowy i ten wysoki pełen ziaren lubią się spotykać o wschodzie słońca. ¦ Quem toca tambor, o laranja e o alto cheio de grãos gostam de se encontrar ao nascer do sol.
+The film was lost ¦ Der Film ist verloren ¦ Le film est perdu ¦ El vídeo se ha perdido ¦ Filma pazuda ¦ Film przepadł ¦ O vídeo se perdeu
+The prices did not load. Check your connection. ¦ Die Preise wurden nicht geladen. Prüfe deine Verbindung. ¦ Les prix ne se sont pas chargés. Vérifiez votre connexion. ¦ No se cargaron los precios. Comprueba la conexión. ¦ Cenas neielādējās. Pārbaudi savienojumu. ¦ Nie udało się wczytać cen. Sprawdź połączenie. ¦ Os preços não carregaram. Verifique a conexão.
+The purchase did not go through ¦ Der Kauf hat nicht geklappt ¦ L’achat n’a pas abouti ¦ La compra no se completó ¦ Pirkums neizdevās ¦ Zakup się nie udał ¦ A compra não foi concluída
+The song could not be made ¦ Der Song konnte nicht erstellt werden ¦ La chanson n’a pas pu être créée ¦ No se pudo crear la canción ¦ Dziesmu neizdevās izveidot ¦ Nie udało się zrobić piosenki ¦ Não foi possível criar a música
+The sounds could not be opened. ¦ Die Klänge konnten nicht geöffnet werden. ¦ Les sons n’ont pas pu s’ouvrir. ¦ No se pudieron abrir los sonidos. ¦ Skaņas neizdevās atvērt. ¦ Nie udało się otworzyć dźwięków. ¦ Não foi possível abrir os sons.
+The vegetables come in one by one, get watered and say goodbye. About a minute of music. ¦ Die Gemüse kommen nacheinander dazu, werden gegossen und sagen Tschüs. Etwa eine Minute Musik. ¦ Les légumes entrent un par un, sont arrosés et disent au revoir. Environ une minute de musique. ¦ Las verduras entran una a una, se riegan y se despiden. Alrededor de un minuto de música. ¦ Dārzeņi ienāk cits pēc cita, tiek aplaistīti un atvadās. Apmēram minūte mūzikas. ¦ Warzywa wchodzą jedno po drugim, dostają wodę i żegnają się. Około minuty muzyki. ¦ Os legumes entram um a um, são regados e se despedem. Cerca de um minuto de música.
+The whole garden ¦ Der ganze Garten ¦ Tout le jardin ¦ El jardín entero ¦ Viss dārzs ¦ Cały ogród ¦ O jardim inteiro
+There is no Beetbox Pro purchase on this Apple account. ¦ Auf diesem Apple Account gibt es keinen Kauf von Beetbox Pro. ¦ Aucun achat de Beetbox Pro sur ce compte Apple. ¦ No hay ninguna compra de Beetbox Pro en esta cuenta de Apple. ¦ Šajā Apple kontā nav Beetbox Pro pirkuma. ¦ Na tym koncie Apple nie ma zakupu Beetbox Pro. ¦ Não há compra do Beetbox Pro nesta conta Apple.
+This garden stayed quiet ¦ Dieser Garten blieb still ¦ Ce jardin est resté muet ¦ Este jardín se quedó en silencio ¦ Šis dārzs palika kluss ¦ Ten ogród milczy ¦ Este jardim ficou em silêncio
+This part is for grown-ups. Solve the sum to go on. ¦ Dieser Teil ist für Erwachsene. Löse die Aufgabe, um weiterzukommen. ¦ Cette partie est pour les adultes. Résolvez le calcul pour continuer. ¦ Esta parte es para adultos. Resuelve la cuenta para seguir. ¦ Šī daļa ir pieaugušajiem. Atrisini piemēru, lai turpinātu. ¦ Ta część jest dla dorosłych. Rozwiąż działanie, aby przejść dalej. ¦ Esta parte é para adultos. Resolva a conta para continuar.
+Three heads, one long root and somebody who cries easily. The night needs no more. ¦ Drei Köpfe, eine lange Wurzel und jemand, der leicht weint. Mehr braucht die Nacht nicht. ¦ Trois têtes, une longue racine et quelqu’un qui pleure facilement. La nuit n’en demande pas plus. ¦ Tres cabezas, una raíz larga y alguien que llora con facilidad. La noche no necesita más. ¦ Trīs galvas, viena gara sakne un kāds, kurš viegli raud. Naktij vairāk nevajag. ¦ Trzy głowy, jeden długi korzeń i ktoś, kto łatwo płacze. Nocy nic więcej nie trzeba. ¦ Três cabeças, uma raiz comprida e alguém que chora fácil. A noite não precisa de mais nada.
+Three threes ¦ Dreimal drei ¦ Trois fois trois ¦ Tres treses ¦ Trīs trijnieki ¦ Trzy trójki ¦ Três três
+Tomatoes in space ¦ Tomaten im Weltall ¦ Tomates dans l’espace ¦ Tomates en el espacio ¦ Tomāti kosmosā ¦ Pomidory w kosmosie ¦ Tomates no espaço
+Try again ¦ Noch einmal versuchen ¦ Réessayer ¦ Intentar de nuevo ¦ Mēģināt vēlreiz ¦ Spróbuj ponownie ¦ Tentar de novo
+Tune %lld of 3 ¦ Melodie %lld von 3 ¦ Air %lld sur 3 ¦ Melodía %lld de 3 ¦ %lld. melodija no 3 ¦ Melodia %lld z 3 ¦ Melodia %lld de 3
+Turn the wheel to your year. Beetbox remembers only an age group, not the year. ¦ Dreh das Rad auf dein Jahr. Beetbox merkt sich nur eine Altersgruppe, nicht das Jahr. ¦ Tournez la roue jusqu’à votre année. Beetbox ne retient qu’une tranche d’âge, pas l’année. ¦ Gira la rueda hasta tu año. Beetbox solo recuerda un grupo de edad, no el año. ¦ Pagriez ratu līdz savam gadam. Beetbox atceras tikai vecuma grupu, nevis gadu. ¦ Ustaw kółko na swój rok. Beetbox pamięta tylko grupę wiekową, nie rok. ¦ Gire a roda até o seu ano. O Beetbox guarda só a faixa etária, não o ano.
+Vibration ¦ Vibration ¦ Vibration ¦ Vibración ¦ Vibrācija ¦ Wibracje ¦ Vibração
+Visit the Greenhouse ¦ Besuch im Gewächshaus ¦ Visiter la Serre ¦ Visita el Invernadero ¦ Apmeklē Siltumnīcu ¦ Odwiedź Szklarnię ¦ Visite a Estufa
+Waiting for approval ¦ Wartet auf Genehmigung ¦ En attente d’approbation ¦ Esperando aprobación ¦ Gaida apstiprinājumu ¦ Oczekuje na zgodę ¦ Aguardando aprovação
+Wake ¦ Wecken ¦ Réveiller ¦ Despertar ¦ Modināt ¦ Obudź ¦ Acordar
+Wake up ¦ Aufwecken ¦ Réveiller ¦ Despertar ¦ Pamodināt ¦ Obudź ¦ Acordar
+Warm glass ¦ Warmes Glas ¦ Verre chaud ¦ Cristal templado ¦ Silts stikls ¦ Ciepłe szkło ¦ Vidro morno
+Watch an ad for 24 hours ¦ Werbung ansehen, 24 Stunden offen ¦ Une pub pour 24 heures ¦ Ver un anuncio: 24 horas ¦ Reklāma par 24 stundām ¦ Reklama za 24 godziny ¦ Um anúncio por 24 horas
+Watch an ad for one song ¦ Werbung ansehen für einen Song ¦ Une pub pour une chanson ¦ Ver un anuncio por una canción ¦ Reklāma par vienu dziesmu ¦ Reklama za jedną piosenkę ¦ Um anúncio por uma música
+Watch an ad for one spot ¦ Werbung ansehen für einen Platz ¦ Une pub pour une place ¦ Ver un anuncio por un hueco ¦ Reklāma par vienu vietu ¦ Reklama za jedno miejsce ¦ Um anúncio por um espaço
+Watch one ad and the door stays open for 24 hours. With Pro it is always open. ¦ Sieh dir eine Werbung an und die Tür bleibt 24 Stunden offen. Mit Pro ist sie immer offen. ¦ Regardez une pub et la porte reste ouverte 24 heures. Avec Pro, elle est toujours ouverte. ¦ Mira un anuncio y la puerta queda abierta 24 horas. Con Pro está siempre abierta. ¦ Noskaties vienu reklāmu, un durvis būs vaļā 24 stundas. Ar Pro tās ir vaļā vienmēr. ¦ Obejrzyj jedną reklamę, a drzwi będą otwarte przez 24 godziny. Z Pro są otwarte zawsze. ¦ Veja um anúncio e a porta fica aberta por 24 horas. Com o Pro ela está sempre aberta.
+Water the band ¦ Band gießen ¦ Arroser le groupe ¦ Regar a la banda ¦ Aplaistīt grupu ¦ Podlej zespół ¦ Regar a banda
+When were you born? ¦ Wann bist du geboren? ¦ Quelle est votre année de naissance ? ¦ ¿Cuándo naciste? ¦ Kad tu piedzimi? ¦ Jaki jest twój rok urodzenia? ¦ Quando você nasceu?
+Where to today? ¦ Wohin heute? ¦ On va où aujourd’hui ? ¦ ¿Adónde vamos hoy? ¦ Kurp šodien? ¦ Dokąd dzisiaj? ¦ Aonde vamos hoje?
+Year of birth ¦ Geburtsjahr ¦ Année de naissance ¦ Año de nacimiento ¦ Dzimšanas gads ¦ Rok urodzenia ¦ Ano de nascimento
+Yearly ¦ Jährlich ¦ Annuel ¦ Anual ¦ Gada ¦ Rocznie ¦ Anual
+Your film ¦ Dein Film ¦ Votre film ¦ Tu vídeo ¦ Tava filma ¦ Twój film ¦ Seu vídeo
+Your mixes could not be opened ¦ Deine Mixe konnten nicht geöffnet werden ¦ Vos mix n’ont pas pu s’ouvrir ¦ No se pudieron abrir tus mezclas ¦ Tavus miksus neizdevās atvērt ¦ Nie udało się otworzyć twoich miksów ¦ Não foi possível abrir seus mixes
+Your song ¦ Dein Song ¦ Votre chanson ¦ Tu canción ¦ Tava dziesma ¦ Twoja piosenka ¦ Sua música
+bass ¦ Bass ¦ basse ¦ bajo ¦ bass ¦ bas ¦ baixo
+bells ¦ Glöckchen ¦ clochettes ¦ campanillas ¦ zvaniņi ¦ dzwoneczki ¦ sininhos
+drums ¦ Schlagzeug ¦ batterie ¦ batería ¦ bungas ¦ perkusja ¦ bateria
+iOS could not save the picture. The sound is still here. ¦ iOS konnte das Bild nicht speichern. Der Ton ist noch da. ¦ iOS n’a pas pu enregistrer l’image. Le son est toujours là. ¦ iOS no pudo guardar la imagen. El sonido sigue aquí. ¦ iOS nevarēja saglabāt attēlu. Skaņa joprojām ir te. ¦ iOS nie zapisał obrazu. Dźwięk nadal tu jest. ¦ O iOS não conseguiu salvar a imagem. O som ainda está aqui.
+in the soil ¦ in der Erde ¦ sous terre ¦ bajo tierra ¦ zemē ¦ pod ziemią ¦ debaixo da terra
+lead ¦ Leadstimme ¦ mélodie principale ¦ melodía principal ¦ galvenā melodija ¦ melodia prowadząca ¦ melodia principal
+locked ¦ gesperrt ¦ verrouillé ¦ bloqueado ¦ slēgts ¦ zablokowane ¦ bloqueado
+odd sounds ¦ seltsame Klänge ¦ bruits bizarres ¦ sonidos raros ¦ dīvainas skaņas ¦ dziwne dźwięki ¦ sons esquisitos
+planted ¦ gepflanzt ¦ planté ¦ plantado ¦ iestādīts ¦ posadzone ¦ plantado
+shakers ¦ Shaker ¦ shakers ¦ sonajas ¦ grabuļi ¦ grzechotki ¦ chocalhos
+sings alone ¦ singt allein ¦ chante seul ¦ canta solo ¦ dzied viens ¦ śpiewa solo ¦ canta sozinho
+soft chords ¦ sanfte Akkorde ¦ accords doux ¦ acordes suaves ¦ maigi akordi ¦ miękkie akordy ¦ acordes suaves
+voice ¦ Stimme ¦ voix ¦ voz ¦ balss ¦ głos ¦ voz
+“%@” cannot be brought back. ¦ „%@“ lässt sich nicht zurückholen. ¦ « %@ » ne pourra pas être récupéré. ¦ «%@» no se podrá recuperar. ¦ “%@” vairs nevarēs atgūt. ¦ Nie da się przywrócić „%@”. ¦ “%@” não poderá ser recuperado.

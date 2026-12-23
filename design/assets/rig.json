@@ -1,0 +1,5952 @@
+{
+ "version": 1,
+ "canvas": {
+  "w": 160,
+  "h": 220,
+  "pxPerPt": 4
+ },
+ "groundY": 196,
+ "characters": {
+  "beet": {
+   "color": "#B0184F",
+   "glow": "#FF5C93",
+   "body_pivot": [
+    80,
+    196
+   ],
+   "gardens": {
+    "morning": {
+     "layers": [
+      {
+       "id": "glow",
+       "image": "morning_beet_glow",
+       "z": 0,
+       "pivot": [
+        80,
+        196
+       ],
+       "frame": [
+        -30,
+        -20,
+        220,
+        280
+       ],
+       "parent": "body",
+       "motion": "glow",
+       "amp": 1,
+       "blend": "screen"
+      },
+      {
+       "id": "leaves",
+       "image": "morning_beet_leaves",
+       "z": 10,
+       "pivot": [
+        80.0,
+        120.07
+       ],
+       "frame": [
+        15.0,
+        33.5,
+        127.5,
+        99.0
+       ],
+       "parent": "body",
+       "motion": "sway",
+       "amp": 6,
+       "blend": "normal"
+      },
+      {
+       "id": "body",
+       "image": "morning_beet_body",
+       "z": 20,
+       "pivot": [
+        80,
+        196
+       ],
+       "frame": [
+        24.0,
+        111.0,
+        111.75,
+        105.25
+       ],
+       "parent": null,
+       "motion": "body",
+       "amp": 0,
+       "blend": "normal"
+      },
+      {
+       "id": "outfit",
+       "image": "morning_beet_outfit",
+       "z": 50,
+       "pivot": [
+        80.0,
+        123.61
+       ],
+       "frame": [
+        80.5,
+        98.0,
+        46.5,
+        36.75
+       ],
+       "parent": "body",
+       "motion": "bob",
+       "amp": 2,
+       "blend": "normal"
+      },
+      {
+       "id": "arm_l",
+       "image": "morning_beet_arm_l",
+       "z": 60,
+       "pivot": [
+        33.0,
+        180.69
+       ],
+       "frame": [
+        6.0,
+        139.0,
+        29.75,
+        59.25
+       ],
+       "parent": "body",
+       "motion": "drum_l",
+       "amp": -24,
+       "blend": "normal"
+      },
+      {
+       "id": "arm_r",
+       "image": "morning_beet_arm_r",
+       "z": 60,
+       "pivot": [
+        127.0,
+        180.69
+       ],
+       "frame": [
+        125.0,
+        139.0,
+        28.75,
+        59.25
+       ],
+       "parent": "body",
+       "motion": "drum_r",
+       "amp": -24,
+       "blend": "normal"
+      }
+     ],
+     "faces": [
+      {
+       "id": "main",
+       "parent": "body",
+       "z": 40,
+       "eyes": {
+        "open": {
+         "image": "morning_beet_eyes_open",
+         "frame": [
+          41.0,
+          122.5,
+          81.75,
+          62.0
+         ]
+        },
+        "half": {
+         "image": "morning_beet_eyes_half",
+         "frame": [
+          41.0,
+          123.5,
+          81.75,
+          61.25
+         ]
+        },
+        "closed": {
+         "image": "morning_beet_eyes_closed",
+         "frame": [
+          42.0,
+          131.5,
+          80.25,
+          52.25
+         ]
+        },
+        "happy": {
+         "image": "morning_beet_eyes_happy",
+         "frame": [
+          42.0,
+          122.5,
+          80.25,
+          61.25
+         ]
+        }
+       },
+       "mouth": {
+        "a": {
+         "image": "morning_beet_mouth_a",
+         "frame": [
+          60.5,
+          179.0,
+          39.0,
+          26.25
+         ]
+        },
+        "o": {
+         "image": "morning_beet_mouth_o",
+         "frame": [
+          67.5,
+          176.0,
+          25.75,
+          25.5
+         ]
+        },
+        "m": {
+         "image": "morning_beet_mouth_m",
+         "frame": [
+          70.0,
+          184.5,
+          20.0,
+          10.75
+         ]
+        },
+        "smile": {
+         "image": "morning_beet_mouth_smile",
+         "frame": [
+          63.0,
+          179.0,
+          36.0,
+          17.25
+         ]
+        }
+       }
+      }
+     ]
+    },
+    "night": {
+     "layers": [
+      {
+       "id": "glow",
+       "image": "night_beet_glow",
+       "z": 0,
+       "pivot": [
+        80,
+        196
+       ],
+       "frame": [
+        -30,
+        -20,
+        220,
+        280
+       ],
+       "parent": "body",
+       "motion": "glow",
+       "amp": 1,
+       "blend": "screen"
+      },
+      {
+       "id": "leaves",
+       "image": "night_beet_leaves",
+       "z": 10,
+       "pivot": [
+        80.0,
+        120.07
+       ],
+       "frame": [
+        15.0,
+        33.5,
+        127.5,
+        99.0
+       ],
+       "parent": "body",
+       "motion": "sway",
+       "amp": 6,
+       "blend": "normal"
+      },
+      {
+       "id": "body",
+       "image": "night_beet_body",
+       "z": 20,
+       "pivot": [
+        80,
+        196
+       ],
+       "frame": [
+        24.0,
+        111.0,
+        111.75,
+        105.25
+       ],
+       "parent": null,
+       "motion": "body",
+       "amp": 0,
+       "blend": "normal"
+      },
+      {
+       "id": "outfit",
+       "image": "night_beet_outfit",
+       "z": 50,
+       "pivot": [
+        80.0,
+        123.61
+       ],
+       "frame": [
+        36.0,
+        120.0,
+        86.5,
+        21.25
+       ],
+       "parent": "body",
+       "motion": "bob",
+       "amp": 2,
+       "blend": "normal"
+      },
+      {
+       "id": "arm_l",
+       "image": "night_beet_arm_l",
+       "z": 60,
+       "pivot": [
+        33.0,
+        180.69
+       ],
+       "frame": [
+        6.0,
+        139.0,
+        29.75,
+        59.25
+       ],
+       "parent": "body",
+       "motion": "drum_l",
+       "amp": -24,
+       "blend": "normal"
+      },
+      {
+       "id": "arm_r",
+       "image": "night_beet_arm_r",
+       "z": 60,
+       "pivot": [
+        127.0,
+        180.69
+       ],
+       "frame": [
+        125.0,
+        139.0,
+        28.75,
+        59.25
+       ],
+       "parent": "body",
+       "motion": "drum_r",
+       "amp": -24,
+       "blend": "normal"
+      }
+     ],
+     "faces": [
+      {
+       "id": "main",
+       "parent": "body",
+       "z": 40,
+       "eyes": {
+        "open": {
+         "image": "night_beet_eyes_open",
+         "frame": [
+          36.0,
+          122.0,
+          83.0,
+          62.0
+         ]
+        },
+        "half": {
+         "image": "night_beet_eyes_half",
+         "frame": [
+          36.0,
+          127.0,
+          83.0,
+          57.0
+         ]
+        },
+        "closed": {
+         "image": "night_beet_eyes_closed",
+         "frame": [
+          36.0,
+          131.5,
+          82.25,
+          50.75
+         ]
+        },
+        "happy": {
+         "image": "night_beet_eyes_happy",
+         "frame": [
+          36.0,
+          122.5,
+          82.25,
+          59.75
+         ]
+        }
+       },
+       "mouth": {
+        "a": {
+         "image": "night_beet_mouth_a",
+         "frame": [
+          58.0,
+          179.0,
+          41.0,
+          29.0
+         ]
+        },
+        "o": {
+         "image": "night_beet_mouth_o",
+         "frame": [
+          64.0,
+          175.5,
+          27.75,
+          27.25
+         ]
+        },
+        "m": {
+         "image": "night_beet_mouth_m",
+         "frame": [
+          68.5,
+          184.5,
+          21.25,
+          10.25
+         ]
+        },
+        "smile": {
+         "image": "night_beet_mouth_smile",
+         "frame": [
+          61.0,
+          179.0,
+          37.25,
+          18.75
+         ]
+        }
+       }
+      }
+     ]
+    },
+    "greenhouse": {
+     "layers": [
+      {
+       "id": "glow",
+       "image": "greenhouse_beet_glow",
+       "z": 0,
+       "pivot": [
+        80,
+        196
+       ],
+       "frame": [
+        -30,
+        -20,
+        220,
+        280
+       ],
+       "parent": "body",
+       "motion": "glow",
+       "amp": 1,
+       "blend": "screen"
+      },
+      {
+       "id": "leaves",
+       "image": "greenhouse_beet_leaves",
+       "z": 10,
+       "pivot": [
+        80.0,
+        120.07
+       ],
+       "frame": [
+        15.0,
+        33.5,
+        127.5,
+        99.0
+       ],
+       "parent": "body",
+       "motion": "sway",
+       "amp": 6,
+       "blend": "normal"
+      },
+      {
+       "id": "body",
+       "image": "greenhouse_beet_body",
+       "z": 20,
+       "pivot": [
+        80,
+        196
+       ],
+       "frame": [
+        24.0,
+        111.0,
+        111.75,
+        105.25
+       ],
+       "parent": null,
+       "motion": "body",
+       "amp": 0,
+       "blend": "normal"
+      },
+      {
+       "id": "outfit",
+       "image": "greenhouse_beet_outfit",
+       "z": 50,
+       "pivot": [
+        80.0,
+        123.61
+       ],
+       "frame": [
+        35.0,
+        142.5,
+        90.0,
+        41.25
+       ],
+       "parent": "body",
+       "motion": "bob",
+       "amp": 2,
+       "blend": "normal"
+      },
+      {
+       "id": "arm_l",
+       "image": "greenhouse_beet_arm_l",
+       "z": 60,
+       "pivot": [
+        33.0,
+        180.69
+       ],
+       "frame": [
+        6.0,
+        139.0,
+        29.75,
+        59.0
+       ],
+       "parent": "body",
+       "motion": "drum_l",
+       "amp": -24,
+       "blend": "normal"
+      },
+      {
+       "id": "arm_r",
+       "image": "greenhouse_beet_arm_r",
+       "z": 60,
+       "pivot": [
+        127.0,
+        180.69
+       ],
+       "frame": [
+        125.0,
+        139.0,
+        28.75,
+        59.25
+       ],
+       "parent": "body",
+       "motion": "drum_r",
+       "amp": -24,
+       "blend": "normal"
+      }
+     ],
+     "faces": [
+      {
+       "id": "main",
+       "parent": "body",
+       "z": 40,
+       "eyes": {
+        "open": {
+         "image": "greenhouse_beet_eyes_open",
+         "frame": [
+          41.0,
+          122.5,
+          83.25,
+          62.0
+         ]
+        },
+        "half": {
+         "image": "greenhouse_beet_eyes_half",
+         "frame": [
+          41.0,
+          127.0,
+          83.5,
+          57.75
+         ]
+        },
+        "closed": {
+         "image": "greenhouse_beet_eyes_closed",
+         "frame": [
+          42.0,
+          131.5,
+          82.25,
+          52.25
+         ]
+        },
+        "happy": {
+         "image": "greenhouse_beet_eyes_happy",
+         "frame": [
+          42.0,
+          122.5,
+          82.25,
+          61.25
+         ]
+        }
+       },
+       "mouth": {
+        "a": {
+         "image": "greenhouse_beet_mouth_a",
+         "frame": [
+          60.5,
+          179.0,
+          39.0,
+          26.25
+         ]
+        },
+        "o": {
+         "image": "greenhouse_beet_mouth_o",
+         "frame": [
+          67.5,
+          176.0,
+          25.75,
+          25.5
+         ]
+        },
+        "m": {
+         "image": "greenhouse_beet_mouth_m",
+         "frame": [
+          70.0,
+          184.5,
+          20.0,
+          10.75
+         ]
+        },
+        "smile": {
+         "image": "greenhouse_beet_mouth_smile",
+         "frame": [
+          63.0,
+          179.0,
+          36.0,
+          17.25
+         ]
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  "pea": {
+   "color": "#4FAE3A",
+   "glow": "#B6F06A",
+   "body_pivot": [
+    80,
+    196
+   ],
+   "gardens": {
+    "morning": {
+     "layers": [
+      {
+       "id": "glow",
+       "image": "morning_pea_glow",
+       "z": 0,
+       "pivot": [
+        80,
+        196
+       ],
+       "frame": [
+        -30,
+        -20,
+        220,
+        280
+       ],
+       "parent": "body",
+       "motion": "glow",
+       "amp": 1,
+       "blend": "screen"
+      },
+      {
+       "id": "back",
+       "image": "morning_pea_back",
+       "z": 10,
+       "pivot": [
+        80.0,
+        206.0
+       ],
+       "frame": [
+        3.5,
+        135.0,
+        153.75,
+        81.5
+       ],
+       "parent": "body",
+       "motion": "static",
+       "amp": 0,
+       "blend": "normal"
+      },
+      {
+       "id": "head_1",
+       "image": "morning_pea_head_1",
+       "z": 22,
+       "pivot": [
+        38.0,
+        178.05
+       ],
+       "frame": [
+        9.0,
+        113.0,
+        57.75,
+        68.25
+       ],
+       "parent": "body",
+       "motion": "bob",
+       "amp": 7,
+       "blend": "normal"
+      },
+      {
+       "id": "outfit_1",
+       "image": "morning_pea_outfit_1",
+       "z": 25,
+       "pivot": [
+        38.0,
+        136.57
+       ],
+       "frame": [
+        22.0,
+        116.5,
+        33.0,
+        25.75
+       ],
+       "parent": "head_1",
+       "motion": "bob",
+       "amp": 1.5,
+       "blend": "normal"
+      },
+      {
+       "id": "head_2",
+       "image": "morning_pea_head_2",
+       "z": 26,
+       "pivot": [
+        80.0,
+        162.54
+       ],
+       "frame": [
+        49.0,
+        89.0,
+        61.75,
+        76.75
+       ],
+       "parent": "body",
+       "motion": "bob",
+       "amp": 7,
+       "blend": "normal"
+      },
+      {
+       "id": "outfit_2",
+       "image": "morning_pea_outfit_2",
+       "z": 29,
+       "pivot": [
+        80.0,
+        118.1
+       ],
+       "frame": [
+        80.5,
+        105.5,
+        18.5,
+        14.25
+       ],
+       "parent": "head_2",
+       "motion": "bob",
+       "amp": 1.5,
+       "blend": "normal"
+      },
+      {
+       "id": "head_3",
+       "image": "morning_pea_head_3",
+       "z": 30,
+       "pivot": [
+        122.0,
+        179.04
+       ],
+       "frame": [
+        93.0,
+        112.5,
+        57.75,
+        69.5
+       ],
+       "parent": "body",
+       "motion": "bob",
+       "amp": 7,
+       "blend": "normal"
+      },
+      {
+       "id": "outfit_3",
+       "image": "morning_pea_outfit_3",
+       "z": 33,
+       "pivot": [
+        122.0,
+        137.55
+       ],
+       "frame": [
+        114.5,
+        124.0,
+        27.5,
+        14.25
+       ],
+       "parent": "head_3",
+       "motion": "bob",
+       "amp": 1.5,
+       "blend": "normal"
+      },
+      {
+       "id": "body",
+       "image": "morning_pea_body",
+       "z": 40,
+       "pivot": [
+        80,
+        196
+       ],
+       "frame": [
+        8.0,
+        161.0,
+        143.5,
+        55.5
+       ],
+       "parent": null,
+       "motion": "body",
+       "amp": 0,
+       "blend": "normal"
+      }
+     ],
+     "faces": [
+      {
+       "id": "l",
+       "parent": "head_1",
+       "z": 24,
+       "eyes": {
+        "open": {
+         "image": "morning_pea_l_eyes_open",
+         "frame": [
+          14.5,
+          127.0,
+          47.25,
+          40.75
+         ]
+        },
+        "half": {
+         "image": "morning_pea_l_eyes_half",
+         "frame": [
+          14.5,
+          127.5,
+          47.5,
+          40.25
+         ]
+        },
+        "closed": {
+         "image": "morning_pea_l_eyes_closed",
+         "frame": [
+          15.0,
+          129.5,
+          47.0,
+          37.0
+         ]
+        },
+        "happy": {
+         "image": "morning_pea_l_eyes_happy",
+         "frame": [
+          15.0,
+          122.5,
+          47.0,
+          44.0
+         ]
+        }
+       },
+       "mouth": {
+        "a": {
+         "image": "morning_pea_l_mouth_a",
+         "frame": [
+          25.5,
+          161.0,
+          25.25,
+          17.25
+         ]
+        },
+        "o": {
+         "image": "morning_pea_l_mouth_o",
+         "frame": [
+          27.0,
+          156.0,
+          21.0,
+          24.25
+         ]
+        },
+        "m": {
+         "image": "morning_pea_l_mouth_m",
+         "frame": [
+          31.0,
+          164.5,
+          14.0,
+          8.75
+         ]
+        },
+        "smile": {
+         "image": "morning_pea_l_mouth_smile",
+         "frame": [
+          27.0,
+          161.0,
+          22.5,
+          13.5
+         ]
+        }
+       }
+      },
+      {
+       "id": "m",
+       "parent": "head_2",
+       "z": 28,
+       "eyes": {
+        "open": {
+         "image": "morning_pea_m_eyes_open",
+         "frame": [
+          56.5,
+          108.5,
+          47.25,
+          41.5
+         ]
+        },
+        "half": {
+         "image": "morning_pea_m_eyes_half",
+         "frame": [
+          56.5,
+          111.0,
+          47.5,
+          39.0
+         ]
+        },
+        "closed": {
+         "image": "morning_pea_m_eyes_closed",
+         "frame": [
+          56.5,
+          113.0,
+          47.25,
+          36.0
+         ]
+        },
+        "happy": {
+         "image": "morning_pea_m_eyes_happy",
+         "frame": [
+          56.5,
+          100.5,
+          47.25,
+          48.5
+         ]
+        }
+       },
+       "mouth": {
+        "a": {
+         "image": "morning_pea_m_mouth_a",
+         "frame": [
+          67.5,
+          144.0,
+          25.75,
+          17.25
+         ]
+        },
+        "o": {
+         "image": "morning_pea_m_mouth_o",
+         "frame": [
+          71.0,
+          142.0,
+          18.5,
+          18.25
+         ]
+        },
+        "m": {
+         "image": "morning_pea_m_mouth_m",
+         "frame": [
+          73.5,
+          147.5,
+          13.5,
+          8.25
+         ]
+        },
+        "smile": {
+         "image": "morning_pea_m_mouth_smile",
+         "frame": [
+          68.0,
+          143.5,
+          24.5,
+          13.5
+         ]
+        }
+       }
+      },
+      {
+       "id": "r",
+       "parent": "head_3",
+       "z": 32,
+       "eyes": {
+        "open": {
+         "image": "morning_pea_r_eyes_open",
+         "frame": [
+          98.5,
+          128.0,
+          46.75,
+          40.0
+         ]
+        },
+        "half": {
+         "image": "morning_pea_r_eyes_half",
+         "frame": [
+          98.5,
+          129.5,
+          46.75,
+          38.5
+         ]
+        },
+        "closed": {
+         "image": "morning_pea_r_eyes_closed",
+         "frame": [
+          99.0,
+          131.5,
+          45.5,
+          35.25
+         ]
+        },
+        "happy": {
+         "image": "morning_pea_r_eyes_happy",
+         "frame": [
+          99.0,
+          121.5,
+          45.5,
+          45.25
+         ]
+        }
+       },
+       "mouth": {
+        "a": {
+         "image": "morning_pea_r_mouth_a",
+         "frame": [
+          109.5,
+          162.0,
+          26.75,
+          17.0
+         ]
+        },
+        "o": {
+         "image": "morning_pea_r_mouth_o",
+         "frame": [
+          113.0,
+          160.0,
+          20.25,
+          18.5
+         ]
+        },
+        "m": {
+         "image": "morning_pea_r_mouth_m",
+         "frame": [
+          115.0,
+          165.5,
+          14.25,
+          8.5
+         ]
+        },
+        "smile": {
+         "image": "morning_pea_r_mouth_smile",
+         "frame": [
+          109.0,
+          161.0,
+          26.25,
+          15.0
+         ]
+        }
+       }
+      }
+     ]
+    },
+    "night": {
+     "layers": [
+      {
+       "id": "glow",
+       "image": "night_pea_glow",
+       "z": 0,
+       "pivot": [
+        80,
+        196
+       ],
+       "frame": [
+        -30,
+        -20,
+        220,
+        280
+       ],
+       "parent": "body",
+       "motion": "glow",
+       "amp": 1,
+       "blend": "screen"
+      },
+      {
+       "id": "back",
+       "image": "night_pea_back",
+       "z": 10,
+       "pivot": [
+        80.0,
+        206.0
+       ],
+       "frame": [
+        3.5,
+        135.0,
+        153.75,
+        81.5
+       ],
+       "parent": "body",
+       "motion": "static",
+       "amp": 0,
+       "blend": "normal"
+      },
+      {
+       "id": "head_1",
+       "image": "night_pea_head_1",
+       "z": 22,
+       "pivot": [
+        38.0,
+        178.05
+       ],
+       "frame": [
+        9.0,
+        113.0,
+        57.75,
+        68.0
+       ],
+       "parent": "body",
+       "motion": "bob",
+       "amp": 7,
+       "blend": "normal"
+      },
+      {
+       "id": "outfit_1",
+       "image": "night_pea_outfit_1",
+       "z": 25,
+       "pivot": [
+        38.0,
+        136.57
+       ],
+       "frame": [
+        10.5,
+        105.5,
+        55.5,
+        38.75
+       ],
+       "parent": "head_1",
+       "motion": "bob",
+       "amp": 1.5,
+       "blend": "normal"
+      },
+      {
+       "id": "head_2",
+       "image": "night_pea_head_2",
+       "z": 26,
+       "pivot": [
+        80.0,
+        162.54
+       ],
+       "frame": [
+        49.0,
+        89.5,
+        61.75,
+        76.25
+       ],
+       "parent": "body",
+       "motion": "bob",
+       "amp": 7,
+       "blend": "normal"
+      },
+      {
+       "id": "outfit_2",
+       "image": "night_pea_outfit_2",
+       "z": 29,
+       "pivot": [
+        80.0,
+        118.1
+       ],
+       "frame": [
+        51.0,
+        85.0,
+        59.0,
+        42.0
+       ],
+       "parent": "head_2",
+       "motion": "bob",
+       "amp": 1.5,
+       "blend": "normal"
+      },
+      {
+       "id": "head_3",
+       "image": "night_pea_head_3",
+       "z": 30,
+       "pivot": [
+        122.0,
+        179.04
+       ],
+       "frame": [
+        93.0,
+        112.5,
+        57.75,
+        69.75
+       ],
+       "parent": "body",
+       "motion": "bob",
+       "amp": 7,
+       "blend": "normal"
+      },
+      {
+       "id": "outfit_3",
+       "image": "night_pea_outfit_3",
+       "z": 33,
+       "pivot": [
+        122.0,
+        137.55
+       ],
+       "frame": [
+        95.0,
+        107.0,
+        55.25,
+        39.0
+       ],
+       "parent": "head_3",
+       "motion": "bob",
+       "amp": 1.5,
+       "blend": "normal"
+      },
+      {
+       "id": "body",
+       "image": "night_pea_body",
+       "z": 40,
+       "pivot": [
+        80,
+        196
+       ],
+       "frame": [
+        8.0,
+        161.0,
+        143.5,
+        55.5
+       ],
+       "parent": null,
+       "motion": "body",
+       "amp": 0,
+       "blend": "normal"
+      }
+     ],
+     "faces": [
+      {
+       "id": "l",
+       "parent": "head_1",
+       "z": 24,
+       "eyes": {
+        "open": {
+         "image": "night_pea_l_eyes_open",
+         "frame": [
+          10.0,
+          137.5,
+          55.75,
+          34.25
+         ]
+        },
+        "half": {
+         "image": "night_pea_l_eyes_half",
+         "frame": [
+          10.0,
+          129.5,
+          56.0,
+          42.25
+         ]
+        },
+        "closed": {
+         "image": "night_pea_l_eyes_closed",
+         "frame": [
+          10.0,
+          130.5,
+          55.5,
+          41.25
+         ]
+        },
+        "happy": {
+         "image": "night_pea_l_eyes_happy",
+         "frame": [
+          10.0,
+          122.5,
+          55.5,
+          49.25
+         ]
+        }
+       },
+       "mouth": {
+        "a": {
+         "image": "night_pea_l_mouth_a",
+         "frame": [
+          25.5,
+          161.0,
+          25.25,
+          17.25
+         ]
+        },
+        "o": {
+         "image": "night_pea_l_mouth_o",
+         "frame": [
+          27.0,
+          156.0,
+          21.0,
+          24.25
+         ]
+        },
+        "m": {
+         "image": "night_pea_l_mouth_m",
+         "frame": [
+          31.0,
+          164.5,
+          14.0,
+          8.75
+         ]
+        },
+        "smile": {
+         "image": "night_pea_l_mouth_smile",
+         "frame": [
+          27.0,
+          161.0,
+          22.5,
+          13.5
+         ]
+        }
+       }
+      },
+      {
+       "id": "m",
+       "parent": "head_2",
+       "z": 28,
+       "eyes": {
+        "open": {
+         "image": "night_pea_m_eyes_open",
+         "frame": [
+          51.5,
+          111.5,
+          52.0,
+          43.25
+         ]
+        },
+        "half": {
+         "image": "night_pea_m_eyes_half",
+         "frame": [
+          51.5,
+          111.5,
+          52.0,
+          43.25
+         ]
+        },
+        "closed": {
+         "image": "night_pea_m_eyes_closed",
+         "frame": [
+          51.5,
+          113.0,
+          51.75,
+          41.75
+         ]
+        },
+        "happy": {
+         "image": "night_pea_m_eyes_happy",
+         "frame": [
+          51.5,
+          105.5,
+          51.75,
+          49.25
+         ]
+        }
+       },
+       "mouth": {
+        "a": {
+         "image": "night_pea_m_mouth_a",
+         "frame": [
+          67.5,
+          144.0,
+          25.75,
+          17.25
+         ]
+        },
+        "o": {
+         "image": "night_pea_m_mouth_o",
+         "frame": [
+          71.0,
+          142.0,
+          18.5,
+          18.25
+         ]
+        },
+        "m": {
+         "image": "night_pea_m_mouth_m",
+         "frame": [
+          73.5,
+          147.5,
+          13.5,
+          8.25
+         ]
+        },
+        "smile": {
+         "image": "night_pea_m_mouth_smile",
+         "frame": [
+          68.0,
+          143.5,
+          24.5,
+          13.5
+         ]
+        }
+       }
+      },
+      {
+       "id": "r",
+       "parent": "head_3",
+       "z": 32,
+       "eyes": {
+        "open": {
+         "image": "night_pea_r_eyes_open",
+         "frame": [
+          93.5,
+          128.5,
+          56.5,
+          44.25
+         ]
+        },
+        "half": {
+         "image": "night_pea_r_eyes_half",
+         "frame": [
+          93.5,
+          130.0,
+          56.5,
+          42.75
+         ]
+        },
+        "closed": {
+         "image": "night_pea_r_eyes_closed",
+         "frame": [
+          93.5,
+          132.0,
+          56.5,
+          40.75
+         ]
+        },
+        "happy": {
+         "image": "night_pea_r_eyes_happy",
+         "frame": [
+          93.5,
+          123.5,
+          56.5,
+          49.25
+         ]
+        }
+       },
+       "mouth": {
+        "a": {
+         "image": "night_pea_r_mouth_a",
+         "frame": [
+          109.5,
+          162.0,
+          26.75,
+          17.0
+         ]
+        },
+        "o": {
+         "image": "night_pea_r_mouth_o",
+         "frame": [
+          113.0,
+          160.0,
+          20.25,
+          18.5
+         ]
+        },
+        "m": {
+         "image": "night_pea_r_mouth_m",
+         "frame": [
+          115.0,
+          165.5,
+          14.25,
+          8.5
+         ]
+        },
+        "smile": {
+         "image": "night_pea_r_mouth_smile",
+         "frame": [
+          109.0,
+          161.0,
+          26.25,
+          15.0
+         ]
+        }
+       }
+      }
+     ]
+    },
+    "greenhouse": {
+     "layers": [
+      {
+       "id": "glow",
+       "image": "greenhouse_pea_glow",
+       "z": 0,
+       "pivot": [
+        80,
+        196
+       ],
+       "frame": [
+        -30,
+        -20,
+        220,
+        280
+       ],
+       "parent": "body",
+       "motion": "glow",
+       "amp": 1,
+       "blend": "screen"
+      },
+      {
+       "id": "back",
+       "image": "greenhouse_pea_back",
+       "z": 10,
+       "pivot": [
+        80.0,
+        206.0
+       ],
+       "frame": [
+        3.5,
+        135.0,
+        153.75,
+        81.5
+       ],
+       "parent": "body",
+       "motion": "static",
+       "amp": 0,
+       "blend": "normal"
+      },
+      {
+       "id": "head_1",
+       "image": "greenhouse_pea_head_1",
+       "z": 22,
+       "pivot": [
+        38.0,
+        178.05
+       ],
+       "frame": [
+        9.0,
+        113.0,
+        57.75,
+        68.0
+       ],
+       "parent": "body",
+       "motion": "bob",
+       "amp": 7,
+       "blend": "normal"
+      },
+      {
+       "id": "outfit_1",
+       "image": "greenhouse_pea_outfit_1",
+       "z": 25,
+       "pivot": [
+        38.0,
+        136.57
+       ],
+       "frame": [
+        7.5,
+        136.5,
+        60.75,
+        31.25
+       ],
+       "parent": "head_1",
+       "motion": "bob",
+       "amp": 1.5,
+       "blend": "normal"
+      },
+      {
+       "id": "head_2",
+       "image": "greenhouse_pea_head_2",
+       "z": 26,
+       "pivot": [
+        80.0,
+        162.54
+       ],
+       "frame": [
+        49.0,
+        89.5,
+        61.75,
+        76.25
+       ],
+       "parent": "body",
+       "motion": "bob",
+       "amp": 7,
+       "blend": "normal"
+      },
+      {
+       "id": "outfit_2",
+       "image": "greenhouse_pea_outfit_2",
+       "z": 29,
+       "pivot": [
+        80.0,
+        118.1
+       ],
+       "frame": [
+        49.5,
+        122.5,
+        60.75,
+        28.25
+       ],
+       "parent": "head_2",
+       "motion": "bob",
+       "amp": 1.5,
+       "blend": "normal"
+      },
+      {
+       "id": "head_3",
+       "image": "greenhouse_pea_head_3",
+       "z": 30,
+       "pivot": [
+        122.0,
+        179.04
+       ],
+       "frame": [
+        93.0,
+        112.5,
+        57.75,
+        69.75
+       ],
+       "parent": "body",
+       "motion": "bob",
+       "amp": 7,
+       "blend": "normal"
+      },
+      {
+       "id": "outfit_3",
+       "image": "greenhouse_pea_outfit_3",
+       "z": 33,
+       "pivot": [
+        122.0,
+        137.55
+       ],
+       "frame": [
+        91.5,
+        142.0,
+        60.75,
+        25.75
+       ],
+       "parent": "head_3",
+       "motion": "bob",
+       "amp": 1.5,
+       "blend": "normal"
+      },
+      {
+       "id": "body",
+       "image": "greenhouse_pea_body",
+       "z": 40,
+       "pivot": [
+        80,
+        196
+       ],
+       "frame": [
+        8.0,
+        161.0,
+        143.5,
+        55.5
+       ],
+       "parent": null,
+       "motion": "body",
+       "amp": 0,
+       "blend": "normal"
+      }
+     ],
+     "faces": [
+      {
+       "id": "l",
+       "parent": "head_1",
+       "z": 24,
+       "eyes": {
+        "open": {
+         "image": "greenhouse_pea_l_eyes_open",
+         "frame": [
+          14.5,
+          127.0,
+          48.25,
+          40.75
+         ]
+        },
+        "half": {
+         "image": "greenhouse_pea_l_eyes_half",
+         "frame": [
+          14.5,
+          128.5,
+          48.25,
+          39.5
+         ]
+        },
+        "closed": {
+         "image": "greenhouse_pea_l_eyes_closed",
+         "frame": [
+          15.0,
+          130.5,
+          47.0,
+          36.0
+         ]
+        },
+        "happy": {
+         "image": "greenhouse_pea_l_eyes_happy",
+         "frame": [
+          15.0,
+          119.5,
+          47.0,
+          47.0
+         ]
+        }
+       },
+       "mouth": {
+        "a": {
+         "image": "greenhouse_pea_l_mouth_a",
+         "frame": [
+          25.5,
+          161.0,
+          25.25,
+          17.25
+         ]
+        },
+        "o": {
+         "image": "greenhouse_pea_l_mouth_o",
+         "frame": [
+          27.0,
+          156.0,
+          21.0,
+          24.25
+         ]
+        },
+        "m": {
+         "image": "greenhouse_pea_l_mouth_m",
+         "frame": [
+          31.0,
+          164.5,
+          14.0,
+          8.75
+         ]
+        },
+        "smile": {
+         "image": "greenhouse_pea_l_mouth_smile",
+         "frame": [
+          27.0,
+          161.0,
+          22.5,
+          13.5
+         ]
+        }
+       }
+      },
+      {
+       "id": "m",
+       "parent": "head_2",
+       "z": 28,
+       "eyes": {
+        "open": {
+         "image": "greenhouse_pea_m_eyes_open",
+         "frame": [
+          56.5,
+          108.5,
+          48.25,
+          41.5
+         ]
+        },
+        "half": {
+         "image": "greenhouse_pea_m_eyes_half",
+         "frame": [
+          56.5,
+          111.0,
+          48.5,
+          39.0
+         ]
+        },
+        "closed": {
+         "image": "greenhouse_pea_m_eyes_closed",
+         "frame": [
+          56.5,
+          113.0,
+          48.25,
+          36.0
+         ]
+        },
+        "happy": {
+         "image": "greenhouse_pea_m_eyes_happy",
+         "frame": [
+          56.5,
+          101.0,
+          48.25,
+          48.0
+         ]
+        }
+       },
+       "mouth": {
+        "a": {
+         "image": "greenhouse_pea_m_mouth_a",
+         "frame": [
+          67.5,
+          144.0,
+          25.75,
+          17.25
+         ]
+        },
+        "o": {
+         "image": "greenhouse_pea_m_mouth_o",
+         "frame": [
+          71.0,
+          142.0,
+          18.5,
+          18.25
+         ]
+        },
+        "m": {
+         "image": "greenhouse_pea_m_mouth_m",
+         "frame": [
+          73.5,
+          147.5,
+          13.5,
+          8.25
+         ]
+        },
+        "smile": {
+         "image": "greenhouse_pea_m_mouth_smile",
+         "frame": [
+          68.0,
+          143.5,
+          24.5,
+          13.5
+         ]
+        }
+       }
+      },
+      {
+       "id": "r",
+       "parent": "head_3",
+       "z": 32,
+       "eyes": {
+        "open": {
+         "image": "greenhouse_pea_r_eyes_open",
+         "frame": [
+          98.5,
+          128.0,
+          47.25,
+          40.0
+         ]
+        },
+        "half": {
+         "image": "greenhouse_pea_r_eyes_half",
+         "frame": [
+          98.5,
+          129.5,
+          47.25,
+          38.5
+         ]
+        },
+        "closed": {
+         "image": "greenhouse_pea_r_eyes_closed",
+         "frame": [
+          99.0,
+          132.0,
+          46.5,
+          35.25
+         ]
+        },
+        "happy": {
+         "image": "greenhouse_pea_r_eyes_happy",
+         "frame": [
+          99.0,
+          121.5,
+          46.5,
+          45.75
+         ]
+        }
+       },
+       "mouth": {
+        "a": {
+         "image": "greenhouse_pea_r_mouth_a",
+         "frame": [
+          109.5,
+          162.0,
+          26.75,
+          17.0
+         ]
+        },
+        "o": {
+         "image": "greenhouse_pea_r_mouth_o",
+         "frame": [
+          113.0,
+          160.0,
+          20.25,
+          18.5
+         ]
+        },
+        "m": {
+         "image": "greenhouse_pea_r_mouth_m",
+         "frame": [
+          115.0,
+          165.5,
+          14.25,
+          8.5
+         ]
+        },
+        "smile": {
+         "image": "greenhouse_pea_r_mouth_smile",
+         "frame": [
+          109.0,
+          161.0,
+          26.25,
+          15.0
+         ]
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  "carrot": {
+   "color": "#FF7A1A",
+   "glow": "#FFB45C",
+   "body_pivot": [
+    80,
+    196
+   ],
+   "gardens": {
+    "morning": {
+     "layers": [
+      {
+       "id": "glow",
+       "image": "morning_carrot_glow",
+       "z": 0,
+       "pivot": [
+        80,
+        196
+       ],
+       "frame": [
+        -30,
+        -20,
+        220,
+        280
+       ],
+       "parent": "body",
+       "motion": "glow",
+       "amp": 1,
+       "blend": "screen"
+      },
+      {
+       "id": "leaves",
+       "image": "morning_carrot_leaves",
+       "z": 10,
+       "pivot": [
+        84.0,
+        104.76
+       ],
+       "frame": [
+        34.0,
+        38.0,
+        104.25,
+        70.5
+       ],
+       "parent": "body",
+       "motion": "sway",
+       "amp": 7,
+       "blend": "normal"
+      },
+      {
+       "id": "body",
+       "image": "morning_carrot_body",
+       "z": 20,
+       "pivot": [
+        80,
+        196
+       ],
+       "frame": [
+        43.0,
+        99.0,
+        83.5,
+        117.5
+       ],
+       "parent": null,
+       "motion": "body",
+       "amp": 0,
+       "blend": "normal"
+      },
+      {
+       "id": "outfit",
+       "image": "morning_carrot_outfit",
+       "z": 50,
+       "pivot": [
+        84.0,
+        161.31
+       ],
+       "frame": [
+        46.0,
+        158.0,
+        74.5,
+        29.75
+       ],
+       "parent": "body",
+       "motion": "bob",
+       "amp": 1.5,
+       "blend": "normal"
+      },
+      {
+       "id": "prop",
+       "image": "morning_carrot_prop",
+       "z": 55,
+       "pivot": [
+        84.0,
+        184.19
+       ],
+       "frame": [
+        48.0,
+        141.0,
+        91.5,
+        71.5
+       ],
+       "parent": "body",
+       "motion": "nod",
+       "amp": 3,
+       "blend": "normal"
+      },
+      {
+       "id": "arm_r",
+       "image": "morning_carrot_arm_r",
+       "z": 60,
+       "pivot": [
+        115.0,
+        159.95
+       ],
+       "frame": [
+        109.5,
+        154.0,
+        31.25,
+        26.0
+       ],
+       "parent": "prop",
+       "motion": "static",
+       "amp": 0,
+       "blend": "normal"
+      },
+      {
+       "id": "arm_l",
+       "image": "morning_carrot_arm_l",
+       "z": 61,
+       "pivot": [
+        53.0,
+        161.43
+       ],
+       "frame": [
+        25.5,
+        156.0,
+        59.75,
+        39.0
+       ],
+       "parent": "body",
+       "motion": "drum_l",
+       "amp": 7,
+       "blend": "normal"
+      }
+     ],
+     "faces": [
+      {
+       "id": "main",
+       "parent": "body",
+       "z": 40,
+       "eyes": {
+        "open": {
+         "image": "morning_carrot_eyes_open",
+         "frame": [
+          54.5,
+          115.0,
+          59.5,
+          44.5
+         ]
+        },
+        "half": {
+         "image": "morning_carrot_eyes_half",
+         "frame": [
+          55.0,
+          116.5,
+          59.0,
+          43.0
+         ]
+        },
+        "closed": {
+         "image": "morning_carrot_eyes_closed",
+         "frame": [
+          56.0,
+          117.0,
+          57.5,
+          41.0
+         ]
+        },
+        "happy": {
+         "image": "morning_carrot_eyes_happy",
+         "frame": [
+          56.0,
+          111.5,
+          58.25,
+          46.5
+         ]
+        }
+       },
+       "mouth": {
+        "a": {
+         "image": "morning_carrot_mouth_a",
+         "frame": [
+          69.5,
+          152.5,
+          31.25,
+          20.75
+         ]
+        },
+        "o": {
+         "image": "morning_carrot_mouth_o",
+         "frame": [
+          74.0,
+          151.0,
+          22.75,
+          21.75
+         ]
+        },
+        "m": {
+         "image": "morning_carrot_mouth_m",
+         "frame": [
+          76.0,
+          157.0,
+          17.5,
+          10.25
+         ]
+        },
+        "smile": {
+         "image": "morning_carrot_mouth_smile",
+         "frame": [
+          69.0,
+          152.0,
+          31.75,
+          17.75
+         ]
+        }
+       }
+      }
+     ]
+    },
+    "night": {
+     "layers": [
+      {
+       "id": "glow",
+       "image": "night_carrot_glow",
+       "z": 0,
+       "pivot": [
+        80,
+        196
+       ],
+       "frame": [
+        -30,
+        -20,
+        220,
+        280
+       ],
+       "parent": "body",
+       "motion": "glow",
+       "amp": 1,
+       "blend": "screen"
+      },
+      {
+       "id": "leaves",
+       "image": "night_carrot_leaves",
+       "z": 10,
+       "pivot": [
+        84.0,
+        104.76
+       ],
+       "frame": [
+        34.0,
+        38.0,
+        104.25,
+        70.5
+       ],
+       "parent": "body",
+       "motion": "sway",
+       "amp": 7,
+       "blend": "normal"
+      },
+      {
+       "id": "body",
+       "image": "night_carrot_body",
+       "z": 20,
+       "pivot": [
+        80,
+        196
+       ],
+       "frame": [
+        43.0,
+        99.0,
+        83.5,
+        117.5
+       ],
+       "parent": null,
+       "motion": "body",
+       "amp": 0,
+       "blend": "normal"
+      },
+      {
+       "id": "outfit",
+       "image": "night_carrot_outfit",
+       "z": 50,
+       "pivot": [
+        84.0,
+        161.31
+       ],
+       "frame": [
+        43.5,
+        151.5,
+        80.75,
+        52.25
+       ],
+       "parent": "body",
+       "motion": "bob",
+       "amp": 1.5,
+       "blend": "normal"
+      },
+      {
+       "id": "prop",
+       "image": "night_carrot_prop",
+       "z": 55,
+       "pivot": [
+        84.0,
+        184.19
+       ],
+       "frame": [
+        48.0,
+        141.0,
+        91.75,
+        71.5
+       ],
+       "parent": "body",
+       "motion": "nod",
+       "amp": 3,
+       "blend": "normal"
+      },
+      {
+       "id": "arm_r",
+       "image": "night_carrot_arm_r",
+       "z": 60,
+       "pivot": [
+        115.0,
+        159.95
+       ],
+       "frame": [
+        109.5,
+        154.0,
+        31.25,
+        26.0
+       ],
+       "parent": "prop",
+       "motion": "static",
+       "amp": 0,
+       "blend": "normal"
+      },
+      {
+       "id": "arm_l",
+       "image": "night_carrot_arm_l",
+       "z": 61,
+       "pivot": [
+        53.0,
+        161.43
+       ],
+       "frame": [
+        25.5,
+        156.0,
+        59.5,
+        39.0
+       ],
+       "parent": "body",
+       "motion": "drum_l",
+       "amp": 7,
+       "blend": "normal"
+      }
+     ],
+     "faces": [
+      {
+       "id": "main",
+       "parent": "body",
+       "z": 40,
+       "eyes": {
+        "open": {
+         "image": "night_carrot_eyes_open",
+         "frame": [
+          54.5,
+          115.0,
+          59.5,
+          44.5
+         ]
+        },
+        "half": {
+         "image": "night_carrot_eyes_half",
+         "frame": [
+          55.0,
+          116.5,
+          59.0,
+          43.0
+         ]
+        },
+        "closed": {
+         "image": "night_carrot_eyes_closed",
+         "frame": [
+          56.0,
+          117.0,
+          57.5,
+          41.0
+         ]
+        },
+        "happy": {
+         "image": "night_carrot_eyes_happy",
+         "frame": [
+          56.0,
+          111.5,
+          58.25,
+          46.5
+         ]
+        }
+       },
+       "mouth": {
+        "a": {
+         "image": "night_carrot_mouth_a",
+         "frame": [
+          69.5,
+          152.5,
+          31.25,
+          20.75
+         ]
+        },
+        "o": {
+         "image": "night_carrot_mouth_o",
+         "frame": [
+          74.0,
+          151.0,
+          22.75,
+          21.75
+         ]
+        },
+        "m": {
+         "image": "night_carrot_mouth_m",
+         "frame": [
+          76.0,
+          157.0,
+          17.5,
+          10.25
+         ]
+        },
+        "smile": {
+         "image": "night_carrot_mouth_smile",
+         "frame": [
+          69.0,
+          152.0,
+          31.75,
+          17.75
+         ]
+        }
+       }
+      }
+     ]
+    },
+    "greenhouse": {
+     "layers": [
+      {
+       "id": "glow",
+       "image": "greenhouse_carrot_glow",
+       "z": 0,
+       "pivot": [
+        80,
+        196
+       ],
+       "frame": [
+        -30,
+        -20,
+        220,
+        280
+       ],
+       "parent": "body",
+       "motion": "glow",
+       "amp": 1,
+       "blend": "screen"
+      },
+      {
+       "id": "leaves",
+       "image": "greenhouse_carrot_leaves",
+       "z": 10,
+       "pivot": [
+        84.0,
+        104.76
+       ],
+       "frame": [
+        34.0,
+        38.0,
+        104.25,
+        70.5
+       ],
+       "parent": "body",
+       "motion": "sway",
+       "amp": 7,
+       "blend": "normal"
+      },
+      {
+       "id": "body",
+       "image": "greenhouse_carrot_body",
+       "z": 20,
+       "pivot": [
+        80,
+        196
+       ],
+       "frame": [
+        43.0,
+        99.0,
+        83.5,
+        117.5
+       ],
+       "parent": null,
+       "motion": "body",
+       "amp": 0,
+       "blend": "normal"
+      },
+      {
+       "id": "outfit",
+       "image": "greenhouse_carrot_outfit",
+       "z": 50,
+       "pivot": [
+        84.0,
+        161.31
+       ],
+       "frame": [
+        47.5,
+        127.0,
+        72.75,
+        29.0
+       ],
+       "parent": "body",
+       "motion": "bob",
+       "amp": 1.5,
+       "blend": "normal"
+      },
+      {
+       "id": "prop",
+       "image": "greenhouse_carrot_prop",
+       "z": 55,
+       "pivot": [
+        84.0,
+        184.19
+       ],
+       "frame": [
+        48.0,
+        141.0,
+        91.75,
+        71.5
+       ],
+       "parent": "body",
+       "motion": "nod",
+       "amp": 3,
+       "blend": "normal"
+      },
+      {
+       "id": "arm_r",
+       "image": "greenhouse_carrot_arm_r",
+       "z": 60,
+       "pivot": [
+        115.0,
+        159.95
+       ],
+       "frame": [
+        109.5,
+        154.0,
+        31.25,
+        26.0
+       ],
+       "parent": "prop",
+       "motion": "static",
+       "amp": 0,
+       "blend": "normal"
+      },
+      {
+       "id": "arm_l",
+       "image": "greenhouse_carrot_arm_l",
+       "z": 61,
+       "pivot": [
+        53.0,
+        161.43
+       ],
+       "frame": [
+        25.5,
+        156.0,
+        59.5,
+        39.0
+       ],
+       "parent": "body",
+       "motion": "drum_l",
+       "amp": 7,
+       "blend": "normal"
+      }
+     ],
+     "faces": [
+      {
+       "id": "main",
+       "parent": "body",
+       "z": 40,
+       "eyes": {
+        "open": {
+         "image": "greenhouse_carrot_eyes_open",
+         "frame": [
+          54.5,
+          115.0,
+          59.5,
+          44.5
+         ]
+        },
+        "half": {
+         "image": "greenhouse_carrot_eyes_half",
+         "frame": [
+          55.0,
+          116.5,
+          59.0,
+          43.0
+         ]
+        },
+        "closed": {
+         "image": "greenhouse_carrot_eyes_closed",
+         "frame": [
+          56.0,
+          117.0,
+          57.5,
+          41.0
+         ]
+        },
+        "happy": {
+         "image": "greenhouse_carrot_eyes_happy",
+         "frame": [
+          56.0,
+          111.5,
+          58.25,
+          46.5
+         ]
+        }
+       },
+       "mouth": {
+        "a": {
+         "image": "greenhouse_carrot_mouth_a",
+         "frame": [
+          69.5,
+          152.5,
+          31.25,
+          20.75
+         ]
+        },
+        "o": {
+         "image": "greenhouse_carrot_mouth_o",
+         "frame": [
+          74.0,
+          151.0,
+          22.75,
+          21.75
+         ]
+        },
+        "m": {
+         "image": "greenhouse_carrot_mouth_m",
+         "frame": [
+          76.0,
+          157.0,
+          17.5,
+          10.25
+         ]
+        },
+        "smile": {
+         "image": "greenhouse_carrot_mouth_smile",
+         "frame": [
+          69.0,
+          152.0,
+          31.75,
+          17.75
+         ]
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  "onion": {
+   "color": "#E39A45",
+   "glow": "#FFD79A",
+   "body_pivot": [
+    80,
+    196
+   ],
+   "gardens": {
+    "morning": {
+     "layers": [
+      {
+       "id": "glow",
+       "image": "morning_onion_glow",
+       "z": 0,
+       "pivot": [
+        80,
+        196
+       ],
+       "frame": [
+        -30,
+        -20,
+        220,
+        280
+       ],
+       "parent": "body",
+       "motion": "glow",
+       "amp": 1,
+       "blend": "screen"
+      },
+      {
+       "id": "leaves",
+       "image": "morning_onion_leaves",
+       "z": 10,
+       "pivot": [
+        82.5,
+        108.22
+       ],
+       "frame": [
+        54.0,
+        40.5,
+        56.5,
+        74.0
+       ],
+       "parent": "body",
+       "motion": "sway",
+       "amp": 8,
+       "blend": "normal"
+      },
+      {
+       "id": "body",
+       "image": "morning_onion_body",
+       "z": 20,
+       "pivot": [
+        80,
+        196
+       ],
+       "frame": [
+        27.5,
+        98.0,
+        105.5,
+        116.0
+       ],
+       "parent": null,
+       "motion": "body",
+       "amp": 0,
+       "blend": "normal"
+      },
+      {
+       "id": "outfit",
+       "image": "morning_onion_outfit",
+       "z": 50,
+       "pivot": [
+        85.0,
+        130.11
+       ],
+       "frame": [
+        82.0,
+        114.0,
+        26.75,
+        27.5
+       ],
+       "parent": "body",
+       "motion": "bob",
+       "amp": 2,
+       "blend": "normal"
+      },
+      {
+       "id": "peel_l",
+       "image": "morning_onion_peel_l",
+       "z": 52,
+       "pivot": [
+        45.0,
+        209.91
+       ],
+       "frame": [
+        23.5,
+        183.0,
+        40.5,
+        33.5
+       ],
+       "parent": "body",
+       "motion": "drum_l",
+       "amp": -9,
+       "blend": "normal"
+      },
+      {
+       "id": "peel_r",
+       "image": "morning_onion_peel_r",
+       "z": 52,
+       "pivot": [
+        115.0,
+        209.91
+       ],
+       "frame": [
+        96.0,
+        182.0,
+        39.25,
+        34.5
+       ],
+       "parent": "body",
+       "motion": "drum_r",
+       "amp": -9,
+       "blend": "normal"
+      },
+      {
+       "id": "arm_l",
+       "image": "morning_onion_arm_l",
+       "z": 60,
+       "pivot": [
+        35.0,
+        177.88
+       ],
+       "frame": [
+        5.5,
+        150.0,
+        30.25,
+        39.0
+       ],
+       "parent": "body",
+       "motion": "drum_l",
+       "amp": 14,
+       "blend": "normal"
+      },
+      {
+       "id": "arm_r",
+       "image": "morning_onion_arm_r",
+       "z": 61,
+       "pivot": [
+        125.0,
+        180.85
+       ],
+       "frame": [
+        103.5,
+        176.5,
+        37.5,
+        36.0
+       ],
+       "parent": "body",
+       "motion": "drum_r",
+       "amp": 6,
+       "blend": "normal"
+      }
+     ],
+     "faces": [
+      {
+       "id": "main",
+       "parent": "body",
+       "z": 40,
+       "eyes": {
+        "open": {
+         "image": "morning_onion_eyes_open",
+         "frame": [
+          43.5,
+          129.5,
+          77.0,
+          51.25
+         ]
+        },
+        "half": {
+         "image": "morning_onion_eyes_half",
+         "frame": [
+          43.5,
+          129.5,
+          77.0,
+          53.0
+         ]
+        },
+        "closed": {
+         "image": "morning_onion_eyes_closed",
+         "frame": [
+          46.0,
+          133.0,
+          74.5,
+          47.5
+         ]
+        },
+        "happy": {
+         "image": "morning_onion_eyes_happy",
+         "frame": [
+          46.0,
+          127.0,
+          74.5,
+          53.25
+         ]
+        }
+       },
+       "mouth": {
+        "a": {
+         "image": "morning_onion_mouth_a",
+         "frame": [
+          63.5,
+          180.0,
+          34.0,
+          25.0
+         ]
+        },
+        "o": {
+         "image": "morning_onion_mouth_o",
+         "frame": [
+          68.5,
+          178.0,
+          24.25,
+          25.0
+         ]
+        },
+        "m": {
+         "image": "morning_onion_mouth_m",
+         "frame": [
+          71.0,
+          185.0,
+          17.5,
+          10.25
+         ]
+        },
+        "smile": {
+         "image": "morning_onion_mouth_smile",
+         "frame": [
+          66.0,
+          180.0,
+          28.5,
+          17.5
+         ]
+        }
+       }
+      }
+     ]
+    },
+    "night": {
+     "layers": [
+      {
+       "id": "glow",
+       "image": "night_onion_glow",
+       "z": 0,
+       "pivot": [
+        80,
+        196
+       ],
+       "frame": [
+        -30,
+        -20,
+        220,
+        280
+       ],
+       "parent": "body",
+       "motion": "glow",
+       "amp": 1,
+       "blend": "screen"
+      },
+      {
+       "id": "leaves",
+       "image": "night_onion_leaves",
+       "z": 10,
+       "pivot": [
+        82.5,
+        108.22
+       ],
+       "frame": [
+        53.5,
+        40.5,
+        57.0,
+        73.75
+       ],
+       "parent": "body",
+       "motion": "sway",
+       "amp": 8,
+       "blend": "normal"
+      },
+      {
+       "id": "body",
+       "image": "night_onion_body",
+       "z": 20,
+       "pivot": [
+        80,
+        196
+       ],
+       "frame": [
+        27.5,
+        98.0,
+        105.5,
+        116.0
+       ],
+       "parent": null,
+       "motion": "body",
+       "amp": 0,
+       "blend": "normal"
+      },
+      {
+       "id": "outfit",
+       "image": "night_onion_outfit",
+       "z": 50,
+       "pivot": [
+        85.0,
+        130.11
+       ],
+       "frame": [
+        16.0,
+        107.5,
+        129.0,
+        63.5
+       ],
+       "parent": "body",
+       "motion": "bob",
+       "amp": 2,
+       "blend": "normal"
+      },
+      {
+       "id": "peel_l",
+       "image": "night_onion_peel_l",
+       "z": 52,
+       "pivot": [
+        45.0,
+        209.91
+       ],
+       "frame": [
+        23.5,
+        183.0,
+        40.5,
+        33.5
+       ],
+       "parent": "body",
+       "motion": "drum_l",
+       "amp": -9,
+       "blend": "normal"
+      },
+      {
+       "id": "peel_r",
+       "image": "night_onion_peel_r",
+       "z": 52,
+       "pivot": [
+        115.0,
+        209.91
+       ],
+       "frame": [
+        96.0,
+        182.0,
+        39.25,
+        34.5
+       ],
+       "parent": "body",
+       "motion": "drum_r",
+       "amp": -9,
+       "blend": "normal"
+      },
+      {
+       "id": "arm_l",
+       "image": "night_onion_arm_l",
+       "z": 60,
+       "pivot": [
+        35.0,
+        177.88
+       ],
+       "frame": [
+        5.5,
+        150.0,
+        30.25,
+        39.25
+       ],
+       "parent": "body",
+       "motion": "drum_l",
+       "amp": 14,
+       "blend": "normal"
+      },
+      {
+       "id": "arm_r",
+       "image": "night_onion_arm_r",
+       "z": 61,
+       "pivot": [
+        125.0,
+        180.85
+       ],
+       "frame": [
+        103.5,
+        176.0,
+        37.5,
+        36.25
+       ],
+       "parent": "body",
+       "motion": "drum_r",
+       "amp": 6,
+       "blend": "normal"
+      }
+     ],
+     "faces": [
+      {
+       "id": "main",
+       "parent": "body",
+       "z": 40,
+       "eyes": {
+        "open": {
+         "image": "night_onion_eyes_open",
+         "frame": [
+          43.5,
+          129.5,
+          77.0,
+          51.25
+         ]
+        },
+        "half": {
+         "image": "night_onion_eyes_half",
+         "frame": [
+          43.5,
+          129.5,
+          77.0,
+          53.0
+         ]
+        },
+        "closed": {
+         "image": "night_onion_eyes_closed",
+         "frame": [
+          46.0,
+          133.0,
+          74.5,
+          47.5
+         ]
+        },
+        "happy": {
+         "image": "night_onion_eyes_happy",
+         "frame": [
+          46.0,
+          127.0,
+          74.5,
+          53.25
+         ]
+        }
+       },
+       "mouth": {
+        "a": {
+         "image": "night_onion_mouth_a",
+         "frame": [
+          63.5,
+          180.0,
+          34.0,
+          25.0
+         ]
+        },
+        "o": {
+         "image": "night_onion_mouth_o",
+         "frame": [
+          68.5,
+          178.0,
+          24.25,
+          25.0
+         ]
+        },
+        "m": {
+         "image": "night_onion_mouth_m",
+         "frame": [
+          71.0,
+          185.0,
+          17.5,
+          10.25
+         ]
+        },
+        "smile": {
+         "image": "night_onion_mouth_smile",
+         "frame": [
+          66.0,
+          180.0,
+          28.5,
+          17.5
+         ]
+        }
+       }
+      }
+     ]
+    },
+    "greenhouse": {
+     "layers": [
+      {
+       "id": "glow",
+       "image": "greenhouse_onion_glow",
+       "z": 0,
+       "pivot": [
+        80,
+        196
+       ],
+       "frame": [
+        -30,
+        -20,
+        220,
+        280
+       ],
+       "parent": "body",
+       "motion": "glow",
+       "amp": 1,
+       "blend": "screen"
+      },
+      {
+       "id": "leaves",
+       "image": "greenhouse_onion_leaves",
+       "z": 10,
+       "pivot": [
+        82.5,
+        108.22
+       ],
+       "frame": [
+        53.5,
+        40.5,
+        57.0,
+        73.75
+       ],
+       "parent": "body",
+       "motion": "sway",
+       "amp": 8,
+       "blend": "normal"
+      },
+      {
+       "id": "body",
+       "image": "greenhouse_onion_body",
+       "z": 20,
+       "pivot": [
+        80,
+        196
+       ],
+       "frame": [
+        27.5,
+        98.0,
+        105.5,
+        116.0
+       ],
+       "parent": null,
+       "motion": "body",
+       "amp": 0,
+       "blend": "normal"
+      },
+      {
+       "id": "outfit",
+       "image": "greenhouse_onion_outfit",
+       "z": 50,
+       "pivot": [
+        85.0,
+        130.11
+       ],
+       "frame": [
+        32.5,
+        120.0,
+        96.0,
+        88.75
+       ],
+       "parent": "body",
+       "motion": "bob",
+       "amp": 2,
+       "blend": "normal"
+      },
+      {
+       "id": "peel_l",
+       "image": "greenhouse_onion_peel_l",
+       "z": 52,
+       "pivot": [
+        45.0,
+        209.91
+       ],
+       "frame": [
+        23.5,
+        183.0,
+        40.5,
+        33.5
+       ],
+       "parent": "body",
+       "motion": "drum_l",
+       "amp": -9,
+       "blend": "normal"
+      },
+      {
+       "id": "peel_r",
+       "image": "greenhouse_onion_peel_r",
+       "z": 52,
+       "pivot": [
+        115.0,
+        209.91
+       ],
+       "frame": [
+        96.0,
+        182.0,
+        39.25,
+        34.5
+       ],
+       "parent": "body",
+       "motion": "drum_r",
+       "amp": -9,
+       "blend": "normal"
+      },
+      {
+       "id": "arm_l",
+       "image": "greenhouse_onion_arm_l",
+       "z": 60,
+       "pivot": [
+        35.0,
+        177.88
+       ],
+       "frame": [
+        5.5,
+        150.0,
+        30.25,
+        39.25
+       ],
+       "parent": "body",
+       "motion": "drum_l",
+       "amp": 14,
+       "blend": "normal"
+      },
+      {
+       "id": "arm_r",
+       "image": "greenhouse_onion_arm_r",
+       "z": 61,
+       "pivot": [
+        125.0,
+        180.85
+       ],
+       "frame": [
+        103.5,
+        176.0,
+        37.5,
+        36.25
+       ],
+       "parent": "body",
+       "motion": "drum_r",
+       "amp": 6,
+       "blend": "normal"
+      }
+     ],
+     "faces": [
+      {
+       "id": "main",
+       "parent": "body",
+       "z": 40,
+       "eyes": {
+        "open": {
+         "image": "greenhouse_onion_eyes_open",
+         "frame": [
+          43.5,
+          129.5,
+          77.0,
+          51.25
+         ]
+        },
+        "half": {
+         "image": "greenhouse_onion_eyes_half",
+         "frame": [
+          43.5,
+          129.5,
+          77.0,
+          53.0
+         ]
+        },
+        "closed": {
+         "image": "greenhouse_onion_eyes_closed",
+         "frame": [
+          46.0,
+          133.0,
+          74.5,
+          47.5
+         ]
+        },
+        "happy": {
+         "image": "greenhouse_onion_eyes_happy",
+         "frame": [
+          46.0,
+          127.0,
+          74.5,
+          53.25
+         ]
+        }
+       },
+       "mouth": {
+        "a": {
+         "image": "greenhouse_onion_mouth_a",
+         "frame": [
+          63.5,
+          180.0,
+          34.0,
+          25.0
+         ]
+        },
+        "o": {
+         "image": "greenhouse_onion_mouth_o",
+         "frame": [
+          68.5,
+          178.0,
+          24.25,
+          25.0
+         ]
+        },
+        "m": {
+         "image": "greenhouse_onion_mouth_m",
+         "frame": [
+          71.0,
+          185.0,
+          17.5,
+          10.25
+         ]
+        },
+        "smile": {
+         "image": "greenhouse_onion_mouth_smile",
+         "frame": [
+          66.0,
+          180.0,
+          28.5,
+          17.5
+         ]
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  "corn": {
+   "color": "#FFC933",
+   "glow": "#FFF08A",
+   "body_pivot": [
+    80,
+    196
+   ],
+   "gardens": {
+    "morning": {
+     "layers": [
+      {
+       "id": "glow",
+       "image": "morning_corn_glow",
+       "z": 0,
+       "pivot": [
+        80,
+        196
+       ],
+       "frame": [
+        -30,
+        -20,
+        220,
+        280
+       ],
+       "parent": "body",
+       "motion": "glow",
+       "amp": 1,
+       "blend": "screen"
+      },
+      {
+       "id": "back",
+       "image": "morning_corn_back",
+       "z": 8,
+       "pivot": [
+        80.0,
+        203.65
+       ],
+       "frame": [
+        19.0,
+        95.5,
+        122.75,
+        120.0
+       ],
+       "parent": "body",
+       "motion": "sway",
+       "amp": 2,
+       "blend": "normal"
+      },
+      {
+       "id": "leaves",
+       "image": "morning_corn_leaves",
+       "z": 10,
+       "pivot": [
+        82.5,
+        104.76
+       ],
+       "frame": [
+        67.5,
+        57.0,
+        77.25,
+        45.75
+       ],
+       "parent": "body",
+       "motion": "sway",
+       "amp": 6,
+       "blend": "normal"
+      },
+      {
+       "id": "body",
+       "image": "morning_corn_body",
+       "z": 20,
+       "pivot": [
+        80,
+        196
+       ],
+       "frame": [
+        38.5,
+        92.5,
+        85.5,
+        124.0
+       ],
+       "parent": null,
+       "motion": "body",
+       "amp": 0,
+       "blend": "normal"
+      },
+      {
+       "id": "lit_1",
+       "image": "morning_corn_lit_1",
+       "z": 30,
+       "pivot": [
+        80.0,
+        206.0
+       ],
+       "frame": [
+        33.5,
+        172.0,
+        95.5,
+        30.75
+       ],
+       "parent": "body",
+       "motion": "lit",
+       "amp": 0,
+       "blend": "add"
+      },
+      {
+       "id": "lit_2",
+       "image": "morning_corn_lit_2",
+       "z": 31,
+       "pivot": [
+        80.0,
+        206.0
+       ],
+       "frame": [
+        36.5,
+        149.0,
+        91.0,
+        29.0
+       ],
+       "parent": "body",
+       "motion": "lit",
+       "amp": 0,
+       "blend": "add"
+      },
+      {
+       "id": "lit_3",
+       "image": "morning_corn_lit_3",
+       "z": 32,
+       "pivot": [
+        80.0,
+        206.0
+       ],
+       "frame": [
+        37.5,
+        122.5,
+        89.75,
+        30.25
+       ],
+       "parent": "body",
+       "motion": "lit",
+       "amp": 0,
+       "blend": "add"
+      },
+      {
+       "id": "lit_4",
+       "image": "morning_corn_lit_4",
+       "z": 33,
+       "pivot": [
+        80.0,
+        206.0
+       ],
+       "frame": [
+        45.5,
+        97.5,
+        73.75,
+        28.0
+       ],
+       "parent": "body",
+       "motion": "lit",
+       "amp": 0,
+       "blend": "add"
+      },
+      {
+       "id": "outfit",
+       "image": "morning_corn_outfit",
+       "z": 50,
+       "pivot": [
+        82.5,
+        139.99
+       ],
+       "frame": [
+        50.5,
+        104.5,
+        63.5,
+        11.0
+       ],
+       "parent": "body",
+       "motion": "bob",
+       "amp": 1.5,
+       "blend": "normal"
+      },
+      {
+       "id": "arm_l",
+       "image": "morning_corn_arm_l",
+       "z": 60,
+       "pivot": [
+        49.0,
+        212.5
+       ],
+       "frame": [
+        22.5,
+        140.5,
+        43.5,
+        76.0
+       ],
+       "parent": "body",
+       "motion": "drum_l",
+       "amp": -7,
+       "blend": "normal"
+      },
+      {
+       "id": "arm_r",
+       "image": "morning_corn_arm_r",
+       "z": 60,
+       "pivot": [
+        111.0,
+        212.5
+       ],
+       "frame": [
+        93.5,
+        143.5,
+        45.75,
+        73.0
+       ],
+       "parent": "body",
+       "motion": "drum_r",
+       "amp": -7,
+       "blend": "normal"
+      }
+     ],
+     "faces": [
+      {
+       "id": "main",
+       "parent": "body",
+       "z": 40,
+       "eyes": {
+        "open": {
+         "image": "morning_corn_eyes_open",
+         "frame": [
+          51.5,
+          106.0,
+          63.25,
+          55.25
+         ]
+        },
+        "half": {
+         "image": "morning_corn_eyes_half",
+         "frame": [
+          51.0,
+          109.0,
+          63.75,
+          53.0
+         ]
+        },
+        "closed": {
+         "image": "morning_corn_eyes_closed",
+         "frame": [
+          52.0,
+          109.5,
+          63.0,
+          52.75
+         ]
+        },
+        "happy": {
+         "image": "morning_corn_eyes_happy",
+         "frame": [
+          52.0,
+          106.0,
+          63.0,
+          56.0
+         ]
+        }
+       },
+       "mouth": {
+        "a": {
+         "image": "morning_corn_mouth_a",
+         "frame": [
+          64.0,
+          152.5,
+          38.0,
+          33.0
+         ]
+        },
+        "o": {
+         "image": "morning_corn_mouth_o",
+         "frame": [
+          70.0,
+          151.5,
+          25.5,
+          32.75
+         ]
+        },
+        "m": {
+         "image": "morning_corn_mouth_m",
+         "frame": [
+          74.0,
+          159.0,
+          17.25,
+          17.25
+         ]
+        },
+        "smile": {
+         "image": "morning_corn_mouth_smile",
+         "frame": [
+          64.0,
+          152.5,
+          37.75,
+          26.0
+         ]
+        }
+       }
+      }
+     ]
+    },
+    "night": {
+     "layers": [
+      {
+       "id": "glow",
+       "image": "night_corn_glow",
+       "z": 0,
+       "pivot": [
+        80,
+        196
+       ],
+       "frame": [
+        -30,
+        -20,
+        220,
+        280
+       ],
+       "parent": "body",
+       "motion": "glow",
+       "amp": 1,
+       "blend": "screen"
+      },
+      {
+       "id": "back",
+       "image": "night_corn_back",
+       "z": 8,
+       "pivot": [
+        80.0,
+        203.65
+       ],
+       "frame": [
+        19.0,
+        95.5,
+        122.75,
+        120.0
+       ],
+       "parent": "body",
+       "motion": "sway",
+       "amp": 2,
+       "blend": "normal"
+      },
+      {
+       "id": "leaves",
+       "image": "night_corn_leaves",
+       "z": 10,
+       "pivot": [
+        82.5,
+        104.76
+       ],
+       "frame": [
+        67.5,
+        56.5,
+        77.25,
+        46.25
+       ],
+       "parent": "body",
+       "motion": "sway",
+       "amp": 6,
+       "blend": "normal"
+      },
+      {
+       "id": "body",
+       "image": "night_corn_body",
+       "z": 20,
+       "pivot": [
+        80,
+        196
+       ],
+       "frame": [
+        38.5,
+        92.5,
+        85.5,
+        124.0
+       ],
+       "parent": null,
+       "motion": "body",
+       "amp": 0,
+       "blend": "normal"
+      },
+      {
+       "id": "lit_1",
+       "image": "night_corn_lit_1",
+       "z": 30,
+       "pivot": [
+        80.0,
+        206.0
+       ],
+       "frame": [
+        33.5,
+        172.0,
+        95.5,
+        30.75
+       ],
+       "parent": "body",
+       "motion": "lit",
+       "amp": 0,
+       "blend": "add"
+      },
+      {
+       "id": "lit_2",
+       "image": "night_corn_lit_2",
+       "z": 31,
+       "pivot": [
+        80.0,
+        206.0
+       ],
+       "frame": [
+        36.5,
+        149.0,
+        91.0,
+        29.0
+       ],
+       "parent": "body",
+       "motion": "lit",
+       "amp": 0,
+       "blend": "add"
+      },
+      {
+       "id": "lit_3",
+       "image": "night_corn_lit_3",
+       "z": 32,
+       "pivot": [
+        80.0,
+        206.0
+       ],
+       "frame": [
+        37.5,
+        122.5,
+        89.75,
+        30.25
+       ],
+       "parent": "body",
+       "motion": "lit",
+       "amp": 0,
+       "blend": "add"
+      },
+      {
+       "id": "lit_4",
+       "image": "night_corn_lit_4",
+       "z": 33,
+       "pivot": [
+        80.0,
+        206.0
+       ],
+       "frame": [
+        45.5,
+        97.5,
+        73.75,
+        28.0
+       ],
+       "parent": "body",
+       "motion": "lit",
+       "amp": 0,
+       "blend": "add"
+      },
+      {
+       "id": "outfit",
+       "image": "night_corn_outfit",
+       "z": 50,
+       "pivot": [
+        82.5,
+        139.99
+       ],
+       "frame": [
+        33.0,
+        170.5,
+        96.25,
+        36.0
+       ],
+       "parent": "body",
+       "motion": "bob",
+       "amp": 1.5,
+       "blend": "normal"
+      },
+      {
+       "id": "arm_l",
+       "image": "night_corn_arm_l",
+       "z": 60,
+       "pivot": [
+        49.0,
+        212.5
+       ],
+       "frame": [
+        22.5,
+        141.0,
+        43.5,
+        75.5
+       ],
+       "parent": "body",
+       "motion": "drum_l",
+       "amp": -7,
+       "blend": "normal"
+      },
+      {
+       "id": "arm_r",
+       "image": "night_corn_arm_r",
+       "z": 60,
+       "pivot": [
+        111.0,
+        212.5
+       ],
+       "frame": [
+        94.0,
+        143.5,
+        45.25,
+        73.0
+       ],
+       "parent": "body",
+       "motion": "drum_r",
+       "amp": -7,
+       "blend": "normal"
+      }
+     ],
+     "faces": [
+      {
+       "id": "main",
+       "parent": "body",
+       "z": 40,
+       "eyes": {
+        "open": {
+         "image": "night_corn_eyes_open",
+         "frame": [
+          45.5,
+          109.5,
+          68.25,
+          51.75
+         ]
+        },
+        "half": {
+         "image": "night_corn_eyes_half",
+         "frame": [
+          45.5,
+          109.5,
+          68.25,
+          52.0
+         ]
+        },
+        "closed": {
+         "image": "night_corn_eyes_closed",
+         "frame": [
+          45.5,
+          114.5,
+          67.5,
+          46.5
+         ]
+        },
+        "happy": {
+         "image": "night_corn_eyes_happy",
+         "frame": [
+          45.5,
+          107.5,
+          67.5,
+          53.75
+         ]
+        }
+       },
+       "mouth": {
+        "a": {
+         "image": "night_corn_mouth_a",
+         "frame": [
+          64.0,
+          152.5,
+          38.0,
+          33.0
+         ]
+        },
+        "o": {
+         "image": "night_corn_mouth_o",
+         "frame": [
+          70.0,
+          151.5,
+          25.5,
+          32.75
+         ]
+        },
+        "m": {
+         "image": "night_corn_mouth_m",
+         "frame": [
+          74.0,
+          159.0,
+          17.25,
+          17.25
+         ]
+        },
+        "smile": {
+         "image": "night_corn_mouth_smile",
+         "frame": [
+          64.0,
+          152.5,
+          37.75,
+          26.0
+         ]
+        }
+       }
+      }
+     ]
+    },
+    "greenhouse": {
+     "layers": [
+      {
+       "id": "glow",
+       "image": "greenhouse_corn_glow",
+       "z": 0,
+       "pivot": [
+        80,
+        196
+       ],
+       "frame": [
+        -30,
+        -20,
+        220,
+        280
+       ],
+       "parent": "body",
+       "motion": "glow",
+       "amp": 1,
+       "blend": "screen"
+      },
+      {
+       "id": "back",
+       "image": "greenhouse_corn_back",
+       "z": 8,
+       "pivot": [
+        80.0,
+        203.65
+       ],
+       "frame": [
+        19.0,
+        95.5,
+        122.75,
+        120.0
+       ],
+       "parent": "body",
+       "motion": "sway",
+       "amp": 2,
+       "blend": "normal"
+      },
+      {
+       "id": "leaves",
+       "image": "greenhouse_corn_leaves",
+       "z": 10,
+       "pivot": [
+        82.5,
+        104.76
+       ],
+       "frame": [
+        67.5,
+        56.5,
+        77.25,
+        46.25
+       ],
+       "parent": "body",
+       "motion": "sway",
+       "amp": 6,
+       "blend": "normal"
+      },
+      {
+       "id": "body",
+       "image": "greenhouse_corn_body",
+       "z": 20,
+       "pivot": [
+        80,
+        196
+       ],
+       "frame": [
+        38.5,
+        92.5,
+        85.5,
+        124.0
+       ],
+       "parent": null,
+       "motion": "body",
+       "amp": 0,
+       "blend": "normal"
+      },
+      {
+       "id": "lit_1",
+       "image": "greenhouse_corn_lit_1",
+       "z": 30,
+       "pivot": [
+        80.0,
+        206.0
+       ],
+       "frame": [
+        33.5,
+        172.0,
+        95.5,
+        30.75
+       ],
+       "parent": "body",
+       "motion": "lit",
+       "amp": 0,
+       "blend": "add"
+      },
+      {
+       "id": "lit_2",
+       "image": "greenhouse_corn_lit_2",
+       "z": 31,
+       "pivot": [
+        80.0,
+        206.0
+       ],
+       "frame": [
+        36.5,
+        149.0,
+        91.0,
+        29.0
+       ],
+       "parent": "body",
+       "motion": "lit",
+       "amp": 0,
+       "blend": "add"
+      },
+      {
+       "id": "lit_3",
+       "image": "greenhouse_corn_lit_3",
+       "z": 32,
+       "pivot": [
+        80.0,
+        206.0
+       ],
+       "frame": [
+        37.5,
+        122.5,
+        89.75,
+        30.25
+       ],
+       "parent": "body",
+       "motion": "lit",
+       "amp": 0,
+       "blend": "add"
+      },
+      {
+       "id": "lit_4",
+       "image": "greenhouse_corn_lit_4",
+       "z": 33,
+       "pivot": [
+        80.0,
+        206.0
+       ],
+       "frame": [
+        45.5,
+        97.5,
+        73.75,
+        28.0
+       ],
+       "parent": "body",
+       "motion": "lit",
+       "amp": 0,
+       "blend": "add"
+      },
+      {
+       "id": "outfit",
+       "image": "greenhouse_corn_outfit",
+       "z": 50,
+       "pivot": [
+        82.5,
+        139.99
+       ],
+       "frame": [
+        44.0,
+        123.0,
+        77.0,
+        40.25
+       ],
+       "parent": "body",
+       "motion": "bob",
+       "amp": 1.5,
+       "blend": "normal"
+      },
+      {
+       "id": "arm_l",
+       "image": "greenhouse_corn_arm_l",
+       "z": 60,
+       "pivot": [
+        49.0,
+        212.5
+       ],
+       "frame": [
+        22.5,
+        141.0,
+        43.5,
+        75.5
+       ],
+       "parent": "body",
+       "motion": "drum_l",
+       "amp": -7,
+       "blend": "normal"
+      },
+      {
+       "id": "arm_r",
+       "image": "greenhouse_corn_arm_r",
+       "z": 60,
+       "pivot": [
+        111.0,
+        212.5
+       ],
+       "frame": [
+        94.0,
+        143.5,
+        45.25,
+        73.0
+       ],
+       "parent": "body",
+       "motion": "drum_r",
+       "amp": -7,
+       "blend": "normal"
+      }
+     ],
+     "faces": [
+      {
+       "id": "main",
+       "parent": "body",
+       "z": 40,
+       "eyes": {
+        "open": {
+         "image": "greenhouse_corn_eyes_open",
+         "frame": [
+          51.5,
+          107.0,
+          67.75,
+          54.5
+         ]
+        },
+        "half": {
+         "image": "greenhouse_corn_eyes_half",
+         "frame": [
+          51.0,
+          113.5,
+          68.25,
+          48.5
+         ]
+        },
+        "closed": {
+         "image": "greenhouse_corn_eyes_closed",
+         "frame": [
+          51.5,
+          115.5,
+          67.75,
+          45.0
+         ]
+        },
+        "happy": {
+         "image": "greenhouse_corn_eyes_happy",
+         "frame": [
+          51.5,
+          107.5,
+          67.75,
+          53.0
+         ]
+        }
+       },
+       "mouth": {
+        "a": {
+         "image": "greenhouse_corn_mouth_a",
+         "frame": [
+          64.0,
+          152.5,
+          38.0,
+          33.0
+         ]
+        },
+        "o": {
+         "image": "greenhouse_corn_mouth_o",
+         "frame": [
+          70.0,
+          151.5,
+          25.5,
+          32.75
+         ]
+        },
+        "m": {
+         "image": "greenhouse_corn_mouth_m",
+         "frame": [
+          74.0,
+          159.0,
+          17.25,
+          17.25
+         ]
+        },
+        "smile": {
+         "image": "greenhouse_corn_mouth_smile",
+         "frame": [
+          64.0,
+          152.5,
+          37.75,
+          26.0
+         ]
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  "aubergine": {
+   "color": "#5B2390",
+   "glow": "#B98BFF",
+   "body_pivot": [
+    80,
+    196
+   ],
+   "gardens": {
+    "morning": {
+     "layers": [
+      {
+       "id": "glow",
+       "image": "morning_aubergine_glow",
+       "z": 0,
+       "pivot": [
+        80,
+        196
+       ],
+       "frame": [
+        -30,
+        -20,
+        220,
+        280
+       ],
+       "parent": "body",
+       "motion": "glow",
+       "amp": 1,
+       "blend": "screen"
+      },
+      {
+       "id": "body",
+       "image": "morning_aubergine_body",
+       "z": 20,
+       "pivot": [
+        80,
+        196
+       ],
+       "frame": [
+        29.0,
+        90.0,
+        101.75,
+        126.5
+       ],
+       "parent": null,
+       "motion": "body",
+       "amp": 0,
+       "blend": "normal"
+      },
+      {
+       "id": "leaves",
+       "image": "morning_aubergine_leaves",
+       "z": 45,
+       "pivot": [
+        90.0,
+        93.4
+       ],
+       "frame": [
+        56.0,
+        59.0,
+        66.5,
+        68.0
+       ],
+       "parent": "body",
+       "motion": "sway",
+       "amp": 3,
+       "blend": "normal"
+      },
+      {
+       "id": "outfit",
+       "image": "morning_aubergine_outfit",
+       "z": 50,
+       "pivot": [
+        90.0,
+        108.01
+       ],
+       "frame": [
+        48.5,
+        110.5,
+        71.25,
+        18.25
+       ],
+       "parent": "body",
+       "motion": "bob",
+       "amp": 2,
+       "blend": "normal"
+      },
+      {
+       "id": "arm_l",
+       "image": "morning_aubergine_arm_l",
+       "z": 60,
+       "pivot": [
+        38.0,
+        173.26
+       ],
+       "frame": [
+        23.5,
+        169.0,
+        41.25,
+        44.5
+       ],
+       "parent": "body",
+       "motion": "drum_l",
+       "amp": 5,
+       "blend": "normal"
+      },
+      {
+       "id": "arm_r",
+       "image": "morning_aubergine_arm_r",
+       "z": 60,
+       "pivot": [
+        125.0,
+        173.26
+       ],
+       "frame": [
+        98.0,
+        167.5,
+        41.75,
+        46.0
+       ],
+       "parent": "body",
+       "motion": "drum_r",
+       "amp": 5,
+       "blend": "normal"
+      }
+     ],
+     "faces": [
+      {
+       "id": "main",
+       "parent": "body",
+       "z": 40,
+       "eyes": {
+        "open": {
+         "image": "morning_aubergine_eyes_open",
+         "frame": [
+          51.0,
+          121.0,
+          64.5,
+          46.0
+         ]
+        },
+        "half": {
+         "image": "morning_aubergine_eyes_half",
+         "frame": [
+          51.0,
+          121.5,
+          65.25,
+          45.75
+         ]
+        },
+        "closed": {
+         "image": "morning_aubergine_eyes_closed",
+         "frame": [
+          51.5,
+          123.5,
+          65.0,
+          42.75
+         ]
+        },
+        "happy": {
+         "image": "morning_aubergine_eyes_happy",
+         "frame": [
+          51.5,
+          119.0,
+          64.5,
+          47.0
+         ]
+        }
+       },
+       "mouth": {
+        "a": {
+         "image": "morning_aubergine_mouth_a",
+         "frame": [
+          69.0,
+          170.0,
+          29.25,
+          19.75
+         ]
+        },
+        "o": {
+         "image": "morning_aubergine_mouth_o",
+         "frame": [
+          72.5,
+          167.0,
+          21.25,
+          22.5
+         ]
+        },
+        "m": {
+         "image": "morning_aubergine_mouth_m",
+         "frame": [
+          75.5,
+          173.5,
+          15.25,
+          9.0
+         ]
+        },
+        "smile": {
+         "image": "morning_aubergine_mouth_smile",
+         "frame": [
+          70.0,
+          169.0,
+          26.5,
+          14.75
+         ]
+        }
+       }
+      }
+     ]
+    },
+    "night": {
+     "layers": [
+      {
+       "id": "glow",
+       "image": "night_aubergine_glow",
+       "z": 0,
+       "pivot": [
+        80,
+        196
+       ],
+       "frame": [
+        -30,
+        -20,
+        220,
+        280
+       ],
+       "parent": "body",
+       "motion": "glow",
+       "amp": 1,
+       "blend": "screen"
+      },
+      {
+       "id": "body",
+       "image": "night_aubergine_body",
+       "z": 20,
+       "pivot": [
+        80,
+        196
+       ],
+       "frame": [
+        29.0,
+        90.0,
+        101.75,
+        126.5
+       ],
+       "parent": null,
+       "motion": "body",
+       "amp": 0,
+       "blend": "normal"
+      },
+      {
+       "id": "outfit",
+       "image": "night_aubergine_outfit",
+       "z": 50,
+       "pivot": [
+        90.0,
+        108.01
+       ],
+       "frame": [
+        47.0,
+        63.0,
+        75.5,
+        56.5
+       ],
+       "parent": "body",
+       "motion": "bob",
+       "amp": 2,
+       "blend": "normal"
+      },
+      {
+       "id": "arm_l",
+       "image": "night_aubergine_arm_l",
+       "z": 60,
+       "pivot": [
+        38.0,
+        173.26
+       ],
+       "frame": [
+        23.5,
+        169.0,
+        41.25,
+        44.5
+       ],
+       "parent": "body",
+       "motion": "drum_l",
+       "amp": 5,
+       "blend": "normal"
+      },
+      {
+       "id": "arm_r",
+       "image": "night_aubergine_arm_r",
+       "z": 60,
+       "pivot": [
+        125.0,
+        173.26
+       ],
+       "frame": [
+        98.0,
+        167.5,
+        41.75,
+        46.0
+       ],
+       "parent": "body",
+       "motion": "drum_r",
+       "amp": 5,
+       "blend": "normal"
+      }
+     ],
+     "faces": [
+      {
+       "id": "main",
+       "parent": "body",
+       "z": 40,
+       "eyes": {
+        "open": {
+         "image": "night_aubergine_eyes_open",
+         "frame": [
+          51.0,
+          121.0,
+          64.5,
+          46.0
+         ]
+        },
+        "half": {
+         "image": "night_aubergine_eyes_half",
+         "frame": [
+          51.0,
+          121.5,
+          65.25,
+          45.75
+         ]
+        },
+        "closed": {
+         "image": "night_aubergine_eyes_closed",
+         "frame": [
+          51.5,
+          123.5,
+          65.0,
+          42.75
+         ]
+        },
+        "happy": {
+         "image": "night_aubergine_eyes_happy",
+         "frame": [
+          51.5,
+          119.0,
+          64.5,
+          47.0
+         ]
+        }
+       },
+       "mouth": {
+        "a": {
+         "image": "night_aubergine_mouth_a",
+         "frame": [
+          69.0,
+          170.0,
+          29.25,
+          19.75
+         ]
+        },
+        "o": {
+         "image": "night_aubergine_mouth_o",
+         "frame": [
+          72.5,
+          167.0,
+          21.25,
+          22.5
+         ]
+        },
+        "m": {
+         "image": "night_aubergine_mouth_m",
+         "frame": [
+          75.5,
+          173.5,
+          15.25,
+          9.0
+         ]
+        },
+        "smile": {
+         "image": "night_aubergine_mouth_smile",
+         "frame": [
+          70.0,
+          169.0,
+          26.5,
+          14.75
+         ]
+        }
+       }
+      }
+     ]
+    },
+    "greenhouse": {
+     "layers": [
+      {
+       "id": "glow",
+       "image": "greenhouse_aubergine_glow",
+       "z": 0,
+       "pivot": [
+        80,
+        196
+       ],
+       "frame": [
+        -30,
+        -20,
+        220,
+        280
+       ],
+       "parent": "body",
+       "motion": "glow",
+       "amp": 1,
+       "blend": "screen"
+      },
+      {
+       "id": "body",
+       "image": "greenhouse_aubergine_body",
+       "z": 20,
+       "pivot": [
+        80,
+        196
+       ],
+       "frame": [
+        29.0,
+        90.0,
+        101.75,
+        126.5
+       ],
+       "parent": null,
+       "motion": "body",
+       "amp": 0,
+       "blend": "normal"
+      },
+      {
+       "id": "leaves",
+       "image": "greenhouse_aubergine_leaves",
+       "z": 45,
+       "pivot": [
+        90.0,
+        93.4
+       ],
+       "frame": [
+        56.0,
+        59.0,
+        66.5,
+        68.0
+       ],
+       "parent": "body",
+       "motion": "sway",
+       "amp": 3,
+       "blend": "normal"
+      },
+      {
+       "id": "outfit",
+       "image": "greenhouse_aubergine_outfit",
+       "z": 50,
+       "pivot": [
+        90.0,
+        108.01
+       ],
+       "frame": [
+        43.5,
+        134.5,
+        79.25,
+        37.0
+       ],
+       "parent": "body",
+       "motion": "bob",
+       "amp": 2,
+       "blend": "normal"
+      },
+      {
+       "id": "arm_l",
+       "image": "greenhouse_aubergine_arm_l",
+       "z": 60,
+       "pivot": [
+        38.0,
+        173.26
+       ],
+       "frame": [
+        23.5,
+        169.0,
+        41.25,
+        44.5
+       ],
+       "parent": "body",
+       "motion": "drum_l",
+       "amp": 5,
+       "blend": "normal"
+      },
+      {
+       "id": "arm_r",
+       "image": "greenhouse_aubergine_arm_r",
+       "z": 60,
+       "pivot": [
+        125.0,
+        173.26
+       ],
+       "frame": [
+        98.0,
+        167.5,
+        41.75,
+        46.0
+       ],
+       "parent": "body",
+       "motion": "drum_r",
+       "amp": 5,
+       "blend": "normal"
+      }
+     ],
+     "faces": [
+      {
+       "id": "main",
+       "parent": "body",
+       "z": 40,
+       "eyes": {
+        "open": {
+         "image": "greenhouse_aubergine_eyes_open",
+         "frame": [
+          51.0,
+          121.0,
+          64.5,
+          46.0
+         ]
+        },
+        "half": {
+         "image": "greenhouse_aubergine_eyes_half",
+         "frame": [
+          51.0,
+          121.5,
+          65.25,
+          45.75
+         ]
+        },
+        "closed": {
+         "image": "greenhouse_aubergine_eyes_closed",
+         "frame": [
+          51.5,
+          123.5,
+          65.0,
+          42.75
+         ]
+        },
+        "happy": {
+         "image": "greenhouse_aubergine_eyes_happy",
+         "frame": [
+          51.5,
+          119.0,
+          64.5,
+          47.0
+         ]
+        }
+       },
+       "mouth": {
+        "a": {
+         "image": "greenhouse_aubergine_mouth_a",
+         "frame": [
+          69.0,
+          170.0,
+          29.25,
+          19.75
+         ]
+        },
+        "o": {
+         "image": "greenhouse_aubergine_mouth_o",
+         "frame": [
+          72.5,
+          167.0,
+          21.25,
+          22.5
+         ]
+        },
+        "m": {
+         "image": "greenhouse_aubergine_mouth_m",
+         "frame": [
+          75.5,
+          173.5,
+          15.25,
+          9.0
+         ]
+        },
+        "smile": {
+         "image": "greenhouse_aubergine_mouth_smile",
+         "frame": [
+          70.0,
+          169.0,
+          26.5,
+          14.75
+         ]
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  "chili": {
+   "color": "#E0261C",
+   "glow": "#FF7A4D",
+   "body_pivot": [
+    80,
+    196
+   ],
+   "gardens": {
+    "morning": {
+     "layers": [
+      {
+       "id": "glow",
+       "image": "morning_chili_glow",
+       "z": 0,
+       "pivot": [
+        80,
+        196
+       ],
+       "frame": [
+        -30,
+        -20,
+        220,
+        280
+       ],
+       "parent": "body",
+       "motion": "glow",
+       "amp": 1,
+       "blend": "screen"
+      },
+      {
+       "id": "body",
+       "image": "morning_chili_body",
+       "z": 20,
+       "pivot": [
+        80,
+        196
+       ],
+       "frame": [
+        37.5,
+        47.5,
+        103.75,
+        169.0
+       ],
+       "parent": null,
+       "motion": "body",
+       "amp": 0,
+       "blend": "normal"
+      },
+      {
+       "id": "leaves",
+       "image": "morning_chili_leaves",
+       "z": 48,
+       "pivot": [
+        80.0,
+        208.35
+       ],
+       "frame": [
+        36.0,
+        184.5,
+        91.75,
+        32.0
+       ],
+       "parent": "body",
+       "motion": "sway",
+       "amp": 2,
+       "blend": "normal"
+      },
+      {
+       "id": "outfit",
+       "image": "morning_chili_outfit",
+       "z": 50,
+       "pivot": [
+        80.0,
+        114.52
+       ],
+       "frame": [
+        26.0,
+        106.5,
+        87.75,
+        29.0
+       ],
+       "parent": "body",
+       "motion": "bob",
+       "amp": 1.5,
+       "blend": "normal"
+      },
+      {
+       "id": "arm_l",
+       "image": "morning_chili_arm_l",
+       "z": 60,
+       "pivot": [
+        42.0,
+        171.49
+       ],
+       "frame": [
+        12.0,
+        161.0,
+        32.5,
+        29.0
+       ],
+       "parent": "body",
+       "motion": "drum_l",
+       "amp": 12,
+       "blend": "normal"
+      },
+      {
+       "id": "arm_r",
+       "image": "morning_chili_arm_r",
+       "z": 60,
+       "pivot": [
+        113.0,
+        171.49
+       ],
+       "frame": [
+        109.5,
+        156.0,
+        37.0,
+        31.0
+       ],
+       "parent": "body",
+       "motion": "drum_r",
+       "amp": 12,
+       "blend": "normal"
+      }
+     ],
+     "faces": [
+      {
+       "id": "main",
+       "parent": "body",
+       "z": 40,
+       "eyes": {
+        "open": {
+         "image": "morning_chili_eyes_open",
+         "frame": [
+          47.5,
+          115.5,
+          57.0,
+          45.0
+         ]
+        },
+        "half": {
+         "image": "morning_chili_eyes_half",
+         "frame": [
+          47.0,
+          115.5,
+          57.25,
+          45.25
+         ]
+        },
+        "closed": {
+         "image": "morning_chili_eyes_closed",
+         "frame": [
+          47.5,
+          123.5,
+          56.75,
+          35.75
+         ]
+        },
+        "happy": {
+         "image": "morning_chili_eyes_happy",
+         "frame": [
+          47.5,
+          115.5,
+          56.75,
+          43.75
+         ]
+        }
+       },
+       "mouth": {
+        "a": {
+         "image": "morning_chili_mouth_a",
+         "frame": [
+          61.0,
+          160.5,
+          30.75,
+          22.25
+         ]
+        },
+        "o": {
+         "image": "morning_chili_mouth_o",
+         "frame": [
+          65.0,
+          158.5,
+          22.75,
+          24.25
+         ]
+        },
+        "m": {
+         "image": "morning_chili_mouth_m",
+         "frame": [
+          67.0,
+          165.0,
+          17.25,
+          9.5
+         ]
+        },
+        "smile": {
+         "image": "morning_chili_mouth_smile",
+         "frame": [
+          59.0,
+          159.0,
+          33.0,
+          17.25
+         ]
+        }
+       }
+      }
+     ]
+    },
+    "night": {
+     "layers": [
+      {
+       "id": "glow",
+       "image": "night_chili_glow",
+       "z": 0,
+       "pivot": [
+        80,
+        196
+       ],
+       "frame": [
+        -30,
+        -20,
+        220,
+        280
+       ],
+       "parent": "body",
+       "motion": "glow",
+       "amp": 1,
+       "blend": "screen"
+      },
+      {
+       "id": "body",
+       "image": "night_chili_body",
+       "z": 20,
+       "pivot": [
+        80,
+        196
+       ],
+       "frame": [
+        37.5,
+        47.5,
+        103.75,
+        169.0
+       ],
+       "parent": null,
+       "motion": "body",
+       "amp": 0,
+       "blend": "normal"
+      },
+      {
+       "id": "leaves",
+       "image": "night_chili_leaves",
+       "z": 48,
+       "pivot": [
+        80.0,
+        208.35
+       ],
+       "frame": [
+        36.0,
+        184.5,
+        91.75,
+        32.0
+       ],
+       "parent": "body",
+       "motion": "sway",
+       "amp": 2,
+       "blend": "normal"
+      },
+      {
+       "id": "outfit",
+       "image": "night_chili_outfit",
+       "z": 50,
+       "pivot": [
+        80.0,
+        114.52
+       ],
+       "frame": [
+        35.0,
+        173.5,
+        88.75,
+        43.0
+       ],
+       "parent": "body",
+       "motion": "bob",
+       "amp": 1.5,
+       "blend": "normal"
+      },
+      {
+       "id": "arm_l",
+       "image": "night_chili_arm_l",
+       "z": 60,
+       "pivot": [
+        42.0,
+        171.49
+       ],
+       "frame": [
+        12.0,
+        161.0,
+        32.5,
+        29.0
+       ],
+       "parent": "body",
+       "motion": "drum_l",
+       "amp": 12,
+       "blend": "normal"
+      },
+      {
+       "id": "arm_r",
+       "image": "night_chili_arm_r",
+       "z": 60,
+       "pivot": [
+        113.0,
+        171.49
+       ],
+       "frame": [
+        109.5,
+        156.0,
+        37.0,
+        31.0
+       ],
+       "parent": "body",
+       "motion": "drum_r",
+       "amp": 12,
+       "blend": "normal"
+      }
+     ],
+     "faces": [
+      {
+       "id": "main",
+       "parent": "body",
+       "z": 40,
+       "eyes": {
+        "open": {
+         "image": "night_chili_eyes_open",
+         "frame": [
+          46.0,
+          117.5,
+          57.5,
+          41.25
+         ]
+        },
+        "half": {
+         "image": "night_chili_eyes_half",
+         "frame": [
+          46.0,
+          121.5,
+          57.5,
+          37.25
+         ]
+        },
+        "closed": {
+         "image": "night_chili_eyes_closed",
+         "frame": [
+          46.0,
+          123.5,
+          57.25,
+          34.25
+         ]
+        },
+        "happy": {
+         "image": "night_chili_eyes_happy",
+         "frame": [
+          46.0,
+          117.5,
+          57.25,
+          40.25
+         ]
+        }
+       },
+       "mouth": {
+        "a": {
+         "image": "night_chili_mouth_a",
+         "frame": [
+          61.0,
+          160.5,
+          30.75,
+          22.25
+         ]
+        },
+        "o": {
+         "image": "night_chili_mouth_o",
+         "frame": [
+          65.0,
+          158.5,
+          22.75,
+          24.25
+         ]
+        },
+        "m": {
+         "image": "night_chili_mouth_m",
+         "frame": [
+          67.0,
+          165.0,
+          17.25,
+          9.5
+         ]
+        },
+        "smile": {
+         "image": "night_chili_mouth_smile",
+         "frame": [
+          59.0,
+          159.0,
+          33.0,
+          17.25
+         ]
+        }
+       }
+      }
+     ]
+    },
+    "greenhouse": {
+     "layers": [
+      {
+       "id": "glow",
+       "image": "greenhouse_chili_glow",
+       "z": 0,
+       "pivot": [
+        80,
+        196
+       ],
+       "frame": [
+        -30,
+        -20,
+        220,
+        280
+       ],
+       "parent": "body",
+       "motion": "glow",
+       "amp": 1,
+       "blend": "screen"
+      },
+      {
+       "id": "body",
+       "image": "greenhouse_chili_body",
+       "z": 20,
+       "pivot": [
+        80,
+        196
+       ],
+       "frame": [
+        37.5,
+        47.5,
+        103.75,
+        169.0
+       ],
+       "parent": null,
+       "motion": "body",
+       "amp": 0,
+       "blend": "normal"
+      },
+      {
+       "id": "leaves",
+       "image": "greenhouse_chili_leaves",
+       "z": 48,
+       "pivot": [
+        80.0,
+        208.35
+       ],
+       "frame": [
+        36.0,
+        184.5,
+        91.75,
+        32.0
+       ],
+       "parent": "body",
+       "motion": "sway",
+       "amp": 2,
+       "blend": "normal"
+      },
+      {
+       "id": "outfit",
+       "image": "greenhouse_chili_outfit",
+       "z": 50,
+       "pivot": [
+        80.0,
+        114.52
+       ],
+       "frame": [
+        41.5,
+        101.0,
+        72.0,
+        22.0
+       ],
+       "parent": "body",
+       "motion": "bob",
+       "amp": 1.5,
+       "blend": "normal"
+      },
+      {
+       "id": "arm_l",
+       "image": "greenhouse_chili_arm_l",
+       "z": 60,
+       "pivot": [
+        42.0,
+        171.49
+       ],
+       "frame": [
+        12.0,
+        161.0,
+        32.5,
+        29.0
+       ],
+       "parent": "body",
+       "motion": "drum_l",
+       "amp": 12,
+       "blend": "normal"
+      },
+      {
+       "id": "arm_r",
+       "image": "greenhouse_chili_arm_r",
+       "z": 60,
+       "pivot": [
+        113.0,
+        171.49
+       ],
+       "frame": [
+        109.5,
+        156.0,
+        37.0,
+        31.0
+       ],
+       "parent": "body",
+       "motion": "drum_r",
+       "amp": 12,
+       "blend": "normal"
+      }
+     ],
+     "faces": [
+      {
+       "id": "main",
+       "parent": "body",
+       "z": 40,
+       "eyes": {
+        "open": {
+         "image": "greenhouse_chili_eyes_open",
+         "frame": [
+          47.5,
+          115.5,
+          59.75,
+          44.5
+         ]
+        },
+        "half": {
+         "image": "greenhouse_chili_eyes_half",
+         "frame": [
+          47.0,
+          117.5,
+          60.75,
+          42.5
+         ]
+        },
+        "closed": {
+         "image": "greenhouse_chili_eyes_closed",
+         "frame": [
+          47.5,
+          119.0,
+          60.25,
+          39.75
+         ]
+        },
+        "happy": {
+         "image": "greenhouse_chili_eyes_happy",
+         "frame": [
+          47.5,
+          115.5,
+          60.0,
+          43.0
+         ]
+        }
+       },
+       "mouth": {
+        "a": {
+         "image": "greenhouse_chili_mouth_a",
+         "frame": [
+          61.0,
+          160.5,
+          30.75,
+          22.25
+         ]
+        },
+        "o": {
+         "image": "greenhouse_chili_mouth_o",
+         "frame": [
+          65.0,
+          158.5,
+          22.75,
+          24.25
+         ]
+        },
+        "m": {
+         "image": "greenhouse_chili_mouth_m",
+         "frame": [
+          67.0,
+          165.0,
+          17.25,
+          9.5
+         ]
+        },
+        "smile": {
+         "image": "greenhouse_chili_mouth_smile",
+         "frame": [
+          59.0,
+          159.0,
+          33.0,
+          17.25
+         ]
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  "mushroom": {
+   "color": "#1FB0A6",
+   "glow": "#8CF5E4",
+   "body_pivot": [
+    80,
+    196
+   ],
+   "gardens": {
+    "morning": {
+     "layers": [
+      {
+       "id": "glow",
+       "image": "morning_mushroom_glow",
+       "z": 0,
+       "pivot": [
+        80,
+        196
+       ],
+       "frame": [
+        -30,
+        -20,
+        220,
+        280
+       ],
+       "parent": "body",
+       "motion": "glow",
+       "amp": 1,
+       "blend": "screen"
+      },
+      {
+       "id": "body",
+       "image": "morning_mushroom_body",
+       "z": 20,
+       "pivot": [
+        80,
+        196
+       ],
+       "frame": [
+        38.0,
+        111.5,
+        83.5,
+        105.0
+       ],
+       "parent": null,
+       "motion": "body",
+       "amp": 0,
+       "blend": "normal"
+      },
+      {
+       "id": "cap",
+       "image": "morning_mushroom_cap",
+       "z": 45,
+       "pivot": [
+        80.0,
+        129.45
+       ],
+       "frame": [
+        10.0,
+        68.5,
+        141.75,
+        76.0
+       ],
+       "parent": "body",
+       "motion": "bob",
+       "amp": 6,
+       "blend": "normal"
+      },
+      {
+       "id": "arm_l",
+       "image": "morning_mushroom_arm_l",
+       "z": 60,
+       "pivot": [
+        49.0,
+        181.19
+       ],
+       "frame": [
+        10.5,
+        141.5,
+        43.5,
+        54.25
+       ],
+       "parent": "body",
+       "motion": "drum_l",
+       "amp": 18,
+       "blend": "normal"
+      },
+      {
+       "id": "arm_r",
+       "image": "morning_mushroom_arm_r",
+       "z": 60,
+       "pivot": [
+        111.0,
+        181.19
+       ],
+       "frame": [
+        106.0,
+        141.5,
+        43.5,
+        54.25
+       ],
+       "parent": "body",
+       "motion": "drum_r",
+       "amp": 18,
+       "blend": "normal"
+      }
+     ],
+     "faces": [
+      {
+       "id": "main",
+       "parent": "body",
+       "z": 40,
+       "eyes": {
+        "open": {
+         "image": "morning_mushroom_eyes_open",
+         "frame": [
+          48.5,
+          139.0,
+          59.0,
+          35.75
+         ]
+        },
+        "half": {
+         "image": "morning_mushroom_eyes_half",
+         "frame": [
+          48.5,
+          137.0,
+          59.0,
+          39.25
+         ]
+        },
+        "closed": {
+         "image": "morning_mushroom_eyes_closed",
+         "frame": [
+          49.5,
+          138.5,
+          57.5,
+          36.5
+         ]
+        },
+        "happy": {
+         "image": "morning_mushroom_eyes_happy",
+         "frame": [
+          49.5,
+          138.0,
+          57.5,
+          37.0
+         ]
+        }
+       },
+       "mouth": {
+        "a": {
+         "image": "morning_mushroom_mouth_a",
+         "frame": [
+          66.0,
+          174.0,
+          28.0,
+          19.5
+         ]
+        },
+        "o": {
+         "image": "morning_mushroom_mouth_o",
+         "frame": [
+          69.5,
+          170.5,
+          21.25,
+          23.0
+         ]
+        },
+        "m": {
+         "image": "morning_mushroom_mouth_m",
+         "frame": [
+          73.0,
+          177.5,
+          14.25,
+          8.0
+         ]
+        },
+        "smile": {
+         "image": "morning_mushroom_mouth_smile",
+         "frame": [
+          67.5,
+          175.0,
+          25.25,
+          12.75
+         ]
+        }
+       }
+      }
+     ]
+    },
+    "night": {
+     "layers": [
+      {
+       "id": "glow",
+       "image": "night_mushroom_glow",
+       "z": 0,
+       "pivot": [
+        80,
+        196
+       ],
+       "frame": [
+        -30,
+        -20,
+        220,
+        280
+       ],
+       "parent": "body",
+       "motion": "glow",
+       "amp": 1,
+       "blend": "screen"
+      },
+      {
+       "id": "body",
+       "image": "night_mushroom_body",
+       "z": 20,
+       "pivot": [
+        80,
+        196
+       ],
+       "frame": [
+        38.0,
+        111.5,
+        83.5,
+        105.0
+       ],
+       "parent": null,
+       "motion": "body",
+       "amp": 0,
+       "blend": "normal"
+      },
+      {
+       "id": "cap",
+       "image": "night_mushroom_cap",
+       "z": 45,
+       "pivot": [
+        80.0,
+        129.45
+       ],
+       "frame": [
+        10.0,
+        68.5,
+        141.75,
+        78.5
+       ],
+       "parent": "body",
+       "motion": "bob",
+       "amp": 6,
+       "blend": "normal"
+      },
+      {
+       "id": "arm_l",
+       "image": "night_mushroom_arm_l",
+       "z": 60,
+       "pivot": [
+        49.0,
+        181.19
+       ],
+       "frame": [
+        10.5,
+        141.5,
+        43.5,
+        54.25
+       ],
+       "parent": "body",
+       "motion": "drum_l",
+       "amp": 18,
+       "blend": "normal"
+      },
+      {
+       "id": "arm_r",
+       "image": "night_mushroom_arm_r",
+       "z": 60,
+       "pivot": [
+        111.0,
+        181.19
+       ],
+       "frame": [
+        106.0,
+        141.5,
+        43.5,
+        54.25
+       ],
+       "parent": "body",
+       "motion": "drum_r",
+       "amp": 18,
+       "blend": "normal"
+      }
+     ],
+     "faces": [
+      {
+       "id": "main",
+       "parent": "body",
+       "z": 40,
+       "eyes": {
+        "open": {
+         "image": "night_mushroom_eyes_open",
+         "frame": [
+          48.5,
+          139.0,
+          59.0,
+          35.75
+         ]
+        },
+        "half": {
+         "image": "night_mushroom_eyes_half",
+         "frame": [
+          48.5,
+          137.0,
+          59.0,
+          39.25
+         ]
+        },
+        "closed": {
+         "image": "night_mushroom_eyes_closed",
+         "frame": [
+          49.5,
+          138.5,
+          57.5,
+          36.5
+         ]
+        },
+        "happy": {
+         "image": "night_mushroom_eyes_happy",
+         "frame": [
+          49.5,
+          138.0,
+          57.5,
+          37.0
+         ]
+        }
+       },
+       "mouth": {
+        "a": {
+         "image": "night_mushroom_mouth_a",
+         "frame": [
+          66.0,
+          174.0,
+          28.0,
+          19.5
+         ]
+        },
+        "o": {
+         "image": "night_mushroom_mouth_o",
+         "frame": [
+          69.5,
+          170.5,
+          21.25,
+          23.0
+         ]
+        },
+        "m": {
+         "image": "night_mushroom_mouth_m",
+         "frame": [
+          73.0,
+          177.5,
+          14.25,
+          8.0
+         ]
+        },
+        "smile": {
+         "image": "night_mushroom_mouth_smile",
+         "frame": [
+          67.5,
+          175.0,
+          25.25,
+          12.75
+         ]
+        }
+       }
+      }
+     ]
+    },
+    "greenhouse": {
+     "layers": [
+      {
+       "id": "glow",
+       "image": "greenhouse_mushroom_glow",
+       "z": 0,
+       "pivot": [
+        80,
+        196
+       ],
+       "frame": [
+        -30,
+        -20,
+        220,
+        280
+       ],
+       "parent": "body",
+       "motion": "glow",
+       "amp": 1,
+       "blend": "screen"
+      },
+      {
+       "id": "body",
+       "image": "greenhouse_mushroom_body",
+       "z": 20,
+       "pivot": [
+        80,
+        196
+       ],
+       "frame": [
+        38.0,
+        111.5,
+        83.5,
+        105.0
+       ],
+       "parent": null,
+       "motion": "body",
+       "amp": 0,
+       "blend": "normal"
+      },
+      {
+       "id": "cap",
+       "image": "greenhouse_mushroom_cap",
+       "z": 45,
+       "pivot": [
+        80.0,
+        129.45
+       ],
+       "frame": [
+        10.0,
+        68.5,
+        141.75,
+        76.0
+       ],
+       "parent": "body",
+       "motion": "bob",
+       "amp": 6,
+       "blend": "normal"
+      },
+      {
+       "id": "arm_l",
+       "image": "greenhouse_mushroom_arm_l",
+       "z": 60,
+       "pivot": [
+        49.0,
+        181.19
+       ],
+       "frame": [
+        10.5,
+        141.5,
+        43.5,
+        54.25
+       ],
+       "parent": "body",
+       "motion": "drum_l",
+       "amp": 18,
+       "blend": "normal"
+      },
+      {
+       "id": "arm_r",
+       "image": "greenhouse_mushroom_arm_r",
+       "z": 60,
+       "pivot": [
+        111.0,
+        181.19
+       ],
+       "frame": [
+        106.0,
+        141.5,
+        43.5,
+        54.25
+       ],
+       "parent": "body",
+       "motion": "drum_r",
+       "amp": 18,
+       "blend": "normal"
+      }
+     ],
+     "faces": [
+      {
+       "id": "main",
+       "parent": "body",
+       "z": 40,
+       "eyes": {
+        "open": {
+         "image": "greenhouse_mushroom_eyes_open",
+         "frame": [
+          48.5,
+          139.0,
+          59.0,
+          35.75
+         ]
+        },
+        "half": {
+         "image": "greenhouse_mushroom_eyes_half",
+         "frame": [
+          48.5,
+          137.0,
+          59.0,
+          39.25
+         ]
+        },
+        "closed": {
+         "image": "greenhouse_mushroom_eyes_closed",
+         "frame": [
+          49.5,
+          138.5,
+          57.5,
+          36.5
+         ]
+        },
+        "happy": {
+         "image": "greenhouse_mushroom_eyes_happy",
+         "frame": [
+          49.5,
+          138.0,
+          57.5,
+          37.0
+         ]
+        }
+       },
+       "mouth": {
+        "a": {
+         "image": "greenhouse_mushroom_mouth_a",
+         "frame": [
+          66.0,
+          174.0,
+          28.0,
+          19.5
+         ]
+        },
+        "o": {
+         "image": "greenhouse_mushroom_mouth_o",
+         "frame": [
+          69.5,
+          170.5,
+          21.25,
+          23.0
+         ]
+        },
+        "m": {
+         "image": "greenhouse_mushroom_mouth_m",
+         "frame": [
+          73.0,
+          177.5,
+          14.25,
+          8.0
+         ]
+        },
+        "smile": {
+         "image": "greenhouse_mushroom_mouth_smile",
+         "frame": [
+          67.5,
+          175.0,
+          25.25,
+          12.75
+         ]
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

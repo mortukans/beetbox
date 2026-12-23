@@ -1,0 +1,77 @@
+# key ¦ de ¦ fr ¦ es ¦ lv ¦ pl ¦ pt-BR        (tone: de du, fr vous, es tú, lv tu, pl ty, pt-BR você)
+%@ %lld ¦ %1$@ %2$lld ¦ %1$@ %2$lld ¦ %1$@ %2$lld ¦ %1$@ %2$lld ¦ %1$@ %2$lld ¦ %1$@ %2$lld
+%@ on tune %lld ¦ %1$@ mit Melodie %2$lld ¦ %1$@ sur l’air %2$lld ¦ %1$@ con la melodía %2$lld ¦ %1$@ ar %2$lld. melodiju ¦ %1$@ z melodią %2$lld ¦ %1$@ na melodia %2$lld
+%@ once ¦ %@ einmalig ¦ %@ une seule fois ¦ %@ una sola vez ¦ %@ vienreiz ¦ %@ jednorazowo ¦ %@ uma única vez
+%@ per month ¦ %@ pro Monat ¦ %@ par mois ¦ %@ al mes ¦ %@ mēnesī ¦ %@ miesięcznie ¦ %@ por mês
+%@ per month. Renews until cancelled. Cancel any time in your Apple account. ¦ %@ pro Monat. Verlängert sich bis zur Kündigung. Jederzeit in deinem Apple Account kündbar. ¦ %@ par mois. Se renouvelle jusqu’à résiliation. Résiliable à tout moment dans votre compte Apple. ¦ %@ al mes. Se renueva hasta que la canceles. Puedes cancelar cuando quieras en tu cuenta de Apple. ¦ %@ mēnesī. Atjaunojas, līdz atcelsi. Atcelt var jebkurā laikā savā Apple kontā. ¦ %@ miesięcznie. Odnawia się do anulowania. Anulujesz w każdej chwili na koncie Apple. ¦ %@ por mês. Renova até ser cancelada. Cancele quando quiser na sua conta Apple.
+%@ per year ¦ %@ pro Jahr ¦ %@ par an ¦ %@ al año ¦ %@ gadā ¦ %@ rocznie ¦ %@ por ano
+%@ per year. Renews until cancelled. Cancel any time in your Apple account. ¦ %@ pro Jahr. Verlängert sich bis zur Kündigung. Jederzeit in deinem Apple Account kündbar. ¦ %@ par an. Se renouvelle jusqu’à résiliation. Résiliable à tout moment dans votre compte Apple. ¦ %@ al año. Se renueva hasta que la canceles. Puedes cancelar cuando quieras en tu cuenta de Apple. ¦ %@ gadā. Atjaunojas, līdz atcelsi. Atcelt var jebkurā laikā savā Apple kontā. ¦ %@ rocznie. Odnawia się do anulowania. Anulujesz w każdej chwili na koncie Apple. ¦ %@ por ano. Renova até ser cancelada. Cancele quando quiser na sua conta Apple.
+%@, %@ ¦ %1$@, %2$@ ¦ %1$@, %2$@ ¦ %1$@, %2$@ ¦ %1$@, %2$@ ¦ %1$@, %2$@ ¦ %1$@, %2$@
+%lld of 8 free ¦ %lld von 8 frei ¦ %lld sur 8 gratuits ¦ %lld de 8 gratis ¦ %lld no 8 bez maksas ¦ %lld z 8 za darmo ¦ %lld de 8 grátis
+%lld of 9 pages found ¦ %lld von 9 Seiten gefunden ¦ Pages trouvées : %lld sur 9 ¦ Páginas encontradas: %lld de 9 ¦ Atrastas %lld no 9 lapām ¦ Znalezione strony: %lld z 9 ¦ Páginas encontradas: %lld de 9
+%lld s ¦ %lld s ¦ %lld s ¦ %lld s ¦ %lld s ¦ %lld s ¦ %lld s
+A drum, a glow and a yawn, and the windows steam up. ¦ Eine Trommel, ein Leuchten und ein Gähnen, schon beschlagen die Scheiben. ¦ Un tambour, une lueur et un bâillement, et les vitres s’embuent. ¦ Un tambor, un resplandor y un bostezo, y los cristales se empañan. ¦ Bungas, mirdzums un žāvas, un logi aizsvīst. ¦ Bęben, blask i ziewnięcie, a szyby zachodzą parą. ¦ Um tambor, um brilho e um bocejo, e os vidros embaçam.
+About ¦ Über Beetbox ¦ À propos ¦ Acerca de ¦ Par lietotni ¦ O aplikacji ¦ Sobre
+Ad choices ¦ Werbeeinstellungen ¦ Choix publicitaires ¦ Opciones de anuncios ¦ Reklāmu izvēles ¦ Ustawienia reklam ¦ Opções de anúncios
+Advertisement ¦ Werbung ¦ Publicité ¦ Anuncio ¦ Reklāma ¦ Reklama ¦ Anúncio
+All ¦ Alle ¦ Tous ¦ Todos ¦ Visi ¦ Wszyscy ¦ Todos
+All free spots are taken. Watch an ad for one more, or keep as many as you like with Pro. ¦ Alle freien Plätze sind belegt. Sieh dir eine Werbung für einen weiteren an oder behalte mit Pro so viele, wie du magst. ¦ Toutes les places gratuites sont prises. Regardez une pub pour en gagner une, ou gardez-en autant que vous voulez avec Pro. ¦ Todos los huecos gratis están ocupados. Mira un anuncio para ganar uno más o guarda los que quieras con Pro. ¦ Visas bezmaksas vietas ir aizņemtas. Noskaties reklāmu, lai iegūtu vēl vienu, vai ar Pro glabā, cik vien gribi. ¦ Wszystkie darmowe miejsca są zajęte. Obejrzyj reklamę i zyskaj jedno więcej albo z Pro zapisuj, ile chcesz. ¦ Todos os espaços grátis estão ocupados. Veja um anúncio para ganhar mais um ou guarde quantos quiser com o Pro.
+All gardens ¦ Alle Gärten ¦ Tous les jardins ¦ Todos los jardines ¦ Visi dārzi ¦ Wszystkie ogrody ¦ Todos os jardins
+All gardens are open and the ads are gone. ¦ Alle Gärten sind offen und die Werbung ist weg. ¦ Tous les jardins sont ouverts et les pubs ont disparu. ¦ Todos los jardines están abiertos y ya no hay anuncios. ¦ Visi dārzi ir vaļā, un reklāmu vairs nav. ¦ Wszystkie ogrody są otwarte, a reklamy zniknęły. ¦ Todos os jardins estão abertos e os anúncios sumiram.
+All gardens, all mixes, no ads ¦ Alle Gärten, alle Mixe, keine Werbung ¦ Tous les jardins, tous les mix, sans pub ¦ Todos los jardines, todas las mezclas, sin anuncios ¦ Visi dārzi, visi miksi, bez reklāmām ¦ Wszystkie ogrody, wszystkie miksy, bez reklam ¦ Todos os jardins, todos os mixes, sem anúncios
+Alone ¦ Allein ¦ Seul ¦ Solo ¦ Viens ¦ Solo ¦ Sozinho
+Answer ¦ Antwort ¦ Réponse ¦ Respuesta ¦ Atbilde ¦ Odpowiedź ¦ Resposta
+As many mixes as you like ¦ So viele Mixe, wie du magst ¦ Autant de mix que vous voulez ¦ Todas las mezclas que quieras ¦ Tik miksu, cik vien gribi ¦ Tyle miksów, ile chcesz ¦ Quantos mixes você quiser
+Ask a grown-up ¦ Hol einen Erwachsenen ¦ Demandez à un adulte ¦ Pregunta a una persona adulta ¦ Pasauc kādu pieaugušo ¦ Zawołaj kogoś dorosłego ¦ Chame um adulto
+Aubergine ¦ Aubergine ¦ Aubergine ¦ Berenjena ¦ Baklažāns ¦ Bakłażan ¦ Berinjela
+Aubergine dreams on its second tune, Mushroom wanders to its third, Chili keeps watch. ¦ Aubergine träumt bei ihrer zweiten Melodie, Pilz wandert zu seiner dritten, Chili hält Wache. ¦ Aubergine rêve sur son deuxième air, Champignon s’égare vers son troisième, Piment monte la garde. ¦ Berenjena sueña con su segunda melodía, Seta se va hasta la tercera y Chile vigila. ¦ Baklažāns sapņo pie otrās melodijas, Sēne aizklīst līdz trešajai, Čili stāv sardzē. ¦ Bakłażan śni przy drugiej melodii, Grzyb wędruje do trzeciej, Chili trzyma wartę. ¦ Berinjela sonha na segunda melodia, Cogumelo passeia até a terceira, Pimenta fica de guarda.
+Beet ¦ Rote Bete ¦ Betterave ¦ Remolacha ¦ Biete ¦ Burak ¦ Beterraba
+Beet, Peas and Chili. Count to three with each of them. ¦ Rote Bete, Erbsen und Chili. Zähl mit jedem bis drei. ¦ Betterave, Petits pois et Piment. Comptez jusqu’à trois avec chacun. ¦ Remolacha, Guisantes y Chile. Cuenta hasta tres con cada uno. ¦ Biete, Zirņi un Čili. Ar katru no viņiem saskaiti līdz trīs. ¦ Burak, Groszek i Chili. Z każdym policz do trzech. ¦ Beterraba, Ervilhas e Pimenta. Conte até três com cada um.
+Beetbox %@ ¦ Beetbox %@ ¦ Beetbox %@ ¦ Beetbox %@ ¦ Beetbox %@ ¦ Beetbox %@ ¦ Beetbox %@
+Beetbox Pro ¦ Beetbox Pro ¦ Beetbox Pro ¦ Beetbox Pro ¦ Beetbox Pro ¦ Beetbox Pro ¦ Beetbox Pro
+Beetbox Pro is active ¦ Beetbox Pro ist aktiv ¦ Beetbox Pro est actif ¦ Beetbox Pro está activo ¦ Beetbox Pro ir aktīvs ¦ Beetbox Pro jest aktywny ¦ O Beetbox Pro está ativo
+Beetbox Pro is active again ¦ Beetbox Pro ist wieder aktiv ¦ Beetbox Pro est de nouveau actif ¦ Beetbox Pro vuelve a estar activo ¦ Beetbox Pro atkal ir aktīvs ¦ Beetbox Pro znów jest aktywny ¦ O Beetbox Pro está ativo de novo
+Beetbox may not record the screen. You can still record the sound. ¦ Beetbox darf den Bildschirm nicht aufnehmen. Den Ton kannst du trotzdem aufnehmen. ¦ Beetbox n’a pas le droit d’enregistrer l’écran. Vous pouvez quand même enregistrer le son. ¦ Beetbox no tiene permiso para grabar la pantalla. Aun así puedes grabar el sonido. ¦ Beetbox nedrīkst ierakstīt ekrānu. Skaņu tomēr vari ierakstīt. ¦ Beetbox nie może nagrywać ekranu. Nadal możesz nagrać dźwięk. ¦ O Beetbox não pode gravar a tela. Você ainda pode gravar o som.
+Beetbox works without them for now. Restart your iPhone, then open the app again. ¦ Beetbox läuft vorerst ohne sie. Starte dein iPhone neu und öffne die App dann wieder. ¦ Beetbox fonctionne sans eux pour l’instant. Redémarrez votre iPhone, puis rouvrez l’app. ¦ Beetbox funciona sin ellas por ahora. Reinicia el iPhone y vuelve a abrir la app. ¦ Pagaidām Beetbox darbojas bez tiem. Pārstartē iPhone un atver lietotni vēlreiz. ¦ Na razie Beetbox działa bez nich. Uruchom ponownie iPhone’a i otwórz aplikację jeszcze raz. ¦ Por enquanto o Beetbox funciona sem eles. Reinicie o iPhone e abra o app de novo.
+Bring back the last band ¦ Letzte Band zurückholen ¦ Rappeler le dernier groupe ¦ Traer a la última banda ¦ Atsaukt pēdējo grupu ¦ Przywróć ostatni zespół ¦ Chamar a última banda
+Bring the old band back ¦ Alte Band zurückholen ¦ Rappeler l’ancien groupe ¦ Recuperar la banda anterior ¦ Atgriezt iepriekšējo grupu ¦ Przywróć poprzedni zespół ¦ Trazer a banda de volta
+Buy once for %@ ¦ Einmal kaufen für %@ ¦ Acheter une fois pour %@ ¦ Comprar una vez por %@ ¦ Pirkt vienreiz par %@ ¦ Kup raz za %@ ¦ Comprar uma vez por %@
+Cancel ¦ Abbrechen ¦ Annuler ¦ Cancelar ¦ Atcelt ¦ Anuluj ¦ Cancelar
+Carrot ¦ Karotte ¦ Carotte ¦ Zanahoria ¦ Burkāns ¦ Marchewka ¦ Cenoura
+Carrot digs down to its third tune, Chili climbs to its second, the Peas hold the ladder. ¦ Karotte gräbt sich bis zur dritten Melodie, Chili klettert zur zweiten, die Erbsen halten die Leiter. ¦ Carotte creuse jusqu’à son troisième air, Piment grimpe au deuxième, les Petits pois tiennent l’échelle. ¦ Zanahoria cava hasta su tercera melodía, Chile trepa a la segunda y los Guisantes sujetan la escalera. ¦ Burkāns izrokas līdz trešajai melodijai, Čili uzrāpjas pie otrās, Zirņi tur kāpnes. ¦ Marchewka kopie aż do trzeciej melodii, Chili wspina się na drugą, Groszek trzyma drabinę. ¦ Cenoura cava até a terceira melodia, Pimenta sobe até a segunda, as Ervilhas seguram a escada.
+Change the age answer ¦ Altersangabe ändern ¦ Modifier la réponse sur l’âge ¦ Cambiar la respuesta sobre la edad ¦ Mainīt atbildi par vecumu ¦ Zmień odpowiedź o wieku ¦ Mudar a resposta sobre idade
+Check your connection and try again in a minute. ¦ Prüfe deine Verbindung und versuch es in einer Minute noch einmal. ¦ Vérifiez votre connexion et réessayez dans une minute. ¦ Comprueba la conexión e inténtalo de nuevo en un minuto. ¦ Pārbaudi savienojumu un pēc minūtes mēģini vēlreiz. ¦ Sprawdź połączenie i spróbuj ponownie za minutę. ¦ Verifique a conexão e tente de novo em um minuto.
+Chili ¦ Chili ¦ Piment ¦ Chile ¦ Čili ¦ Chili ¦ Pimenta
+Close ¦ Schließen ¦ Fermer ¦ Cerrar ¦ Aizvērt ¦ Zamknij ¦ Fechar
+Compost dream ¦ Komposttraum ¦ Rêve de compost ¦ Sueño de compost ¦ Komposta sapnis ¦ Kompostowy sen ¦ Sonho de composteira
+Continue ¦ Weiter ¦ Continuer ¦ Continuar ¦ Turpināt ¦ Dalej ¦ Continuar
+Corn ¦ Mais ¦ Maïs ¦ Maíz ¦ Kukurūza ¦ Kukurydza ¦ Milho
+Delete ¦ Löschen ¦ Supprimer ¦ Eliminar ¦ Dzēst ¦ Usuń ¦ Apagar
+Delete this mix? ¦ Diesen Mix löschen? ¦ Supprimer ce mix ? ¦ ¿Eliminar esta mezcla? ¦ Dzēst šo miksu? ¦ Usunąć ten miks? ¦ Apagar este mix?
+Diary ¦ Tagebuch ¦ Journal ¦ Diario ¦ Dienasgrāmata ¦ Dziennik ¦ Diário
+Double tap for the next tune. ¦ Doppeltippen für die nächste Melodie. ¦ Touchez deux fois pour l’air suivant. ¦ Toca dos veces para la siguiente melodía. ¦ Pieskaries divreiz, lai pārietu uz nākamo melodiju. ¦ Stuknij dwukrotnie, aby zmienić melodię. ¦ Toque duas vezes para a próxima melodia.
+Dreamy synths under glass ¦ Verträumte Synthies unter Glas ¦ Synthés rêveurs sous verre ¦ Sintetizadores de ensueño bajo cristal ¦ Sapņaini sintezatori zem stikla ¦ Rozmarzone syntezatory pod szkłem ¦ Sintetizadores sonhadores sob o vidro
+Empty hole %lld ¦ Leeres Loch %lld ¦ Trou vide %lld ¦ Hoyo vacío %lld ¦ Tukša bedrīte %lld ¦ Pusty dołek %lld ¦ Buraco vazio %lld
+Empty the bed ¦ Beet leeren ¦ Vider le potager ¦ Vaciar el huerto ¦ Iztukšot dobi ¦ Opróżnij grządkę ¦ Esvaziar o canteiro
+Every mix as a song file ¦ Jeder Mix als Songdatei ¦ Chaque mix en fichier audio ¦ Cada mezcla como canción ¦ Katrs mikss kā dziesmas fails ¦ Każdy miks jako plik z piosenką ¦ Cada mix como arquivo de música
+Every seed fits. Plant one more ¦ Jeder Samen passt dazu. Pflanz noch einen ¦ Toutes les graines vont ensemble. Plantez-en une autre ¦ Todas las semillas combinan. Planta otra ¦ Der jebkura sēkla. Iestādi vēl vienu ¦ Każde nasionko pasuje. Posadź jeszcze jedno ¦ Toda semente combina. Plante mais uma
+Everybody sings ¦ Alle singen ¦ Tout le monde chante ¦ Que canten todos ¦ Dzied visi ¦ Śpiewają wszyscy ¦ Todos cantam
+Feel ¦ Gefühl ¦ Sensations ¦ Sensaciones ¦ Sajūtas ¦ Odczucia ¦ Sensações
+Films without the Beetbox mark ¦ Filme ohne Beetbox-Zeichen ¦ Films sans le logo Beetbox ¦ Vídeos sin la marca Beetbox ¦ Filmas bez Beetbox zīmes ¦ Filmy bez znaku Beetbox ¦ Vídeos sem a marca Beetbox
+First light ¦ Erstes Licht ¦ Première lueur ¦ Primera luz ¦ Pirmā gaisma ¦ Pierwsze światło ¦ Primeira luz
+Follow the silent switch ¦ Stummschalter beachten ¦ Respecter le mode silencieux ¦ Respetar el modo silencio ¦ Ievērot klusuma režīmu ¦ Uwzględniaj tryb cichy ¦ Respeitar o modo silencioso
+Found on %@ ¦ Gefunden am %@ ¦ Trouvée le %@ ¦ Encontrada el %@ ¦ Atrasta: %@ ¦ Znaleziona: %@ ¦ Encontrada em %@
+Free some space on your iPhone and try again. ¦ Schaff etwas Platz auf deinem iPhone und versuch es noch einmal. ¦ Libérez de l’espace sur votre iPhone et réessayez. ¦ Libera espacio en el iPhone e inténtalo de nuevo. ¦ Atbrīvo vietu iPhone atmiņā un mēģini vēlreiz. ¦ Zwolnij miejsce na iPhonie i spróbuj ponownie. ¦ Libere espaço no iPhone e tente de novo.
+Full house ¦ Volles Haus ¦ Salle comble ¦ Lleno total ¦ Pilna zāle ¦ Pełna sala ¦ Casa cheia
+Garden diary ¦ Gartentagebuch ¦ Journal du jardin ¦ Diario del jardín ¦ Dārza dienasgrāmata ¦ Dziennik ogrodu ¦ Diário do jardim
+Garden sounds ¦ Gartengeräusche ¦ Bruits du jardin ¦ Sonidos del jardín ¦ Dārza skaņas ¦ Odgłosy ogrodu ¦ Sons do jardim
+Gardens ¦ Gärten ¦ Jardins ¦ Jardines ¦ Dārzi ¦ Ogrody ¦ Jardins
+Go and look ¦ Suchen gehen ¦ Aller chercher ¦ Ir a buscar ¦ Doties meklēt ¦ Idź szukać ¦ Ir procurar
+Go to the gardens ¦ Zu den Gärten ¦ Voir les jardins ¦ Ir a los jardines ¦ Doties uz dārziem ¦ Przejdź do ogrodów ¦ Ir para os jardins
+Greenhouse ¦ Gewächshaus ¦ La Serre ¦ Invernadero ¦ Siltumnīca ¦ Szklarnia ¦ Estufa
+Greenhouse and all of Night Soil ¦ Gewächshaus und ganz Nachterde ¦ La Serre et toute la Terre de nuit ¦ El Invernadero y toda la Tierra nocturna ¦ Siltumnīca un visa Nakts zeme ¦ Szklarnia i cała Nocna gleba ¦ A Estufa e toda a Terra da noite
+Harvest ¦ Ernten ¦ Récolter ¦ Cosechar ¦ Novākt ¦ Zbierz ¦ Colher
+Hear it again ¦ Noch einmal hören ¦ Réécouter ¦ Escuchar otra vez ¦ Klausīties vēlreiz ¦ Posłuchaj jeszcze raz ¦ Ouvir de novo
+Help and contact ¦ Hilfe und Kontakt ¦ Aide et contact ¦ Ayuda y contacto ¦ Palīdzība un saziņa ¦ Pomoc i kontakt ¦ Ajuda e contato
+Hide ¦ Weg ¦ Cacher ¦ Esconder ¦ Paslēpt ¦ Ukryj ¦ Esconder
+It starts on the next bar. Keep playing, everything you do is part of it. ¦ Es startet mit dem nächsten Takt. Spiel weiter, alles, was du tust, gehört dazu. ¦ Ça commence à la mesure suivante. Continuez à jouer, tout ce que vous faites en fait partie. ¦ Empieza en el próximo compás. Sigue tocando, todo lo que hagas queda grabado. ¦ Sāksies ar nākamo takti. Spēlē tālāk, viss, ko dari, būs ierakstā. ¦ Zacznie się od następnego taktu. Graj dalej, wszystko, co robisz, trafi do nagrania. ¦ Começa no próximo compasso. Continue tocando, tudo o que você fizer entra.

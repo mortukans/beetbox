@@ -1,0 +1,5 @@
+READY 2026-12-23 16:33
+72 loops, 6 watering layers (fx/), 15 UI sounds (ui/), loops.json, 9 demo mixes. 42.7 MB to bundle: loops/ fx/ ui/ loops.json
+Verified on the delivered files with src/verify.py: no problems. Integration rules: CONTRACT.md. Numbers: MEASUREMENTS.md. Music: SCORE.md.
+Not bundled: demo/ pictures/ src/ build/. Rebuild with src/build_all.sh.
+Open: nobody has listened yet, and nothing has been played on an iPhone.

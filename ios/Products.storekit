@@ -1,0 +1,145 @@
+{
+  "appPolicies": {
+    "eula": "",
+    "policies": [
+      {
+        "locale": "en_US",
+        "policyText": "",
+        "policyURL": ""
+      }
+    ]
+  },
+  "identifier": "B33TB0X1",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "29.99",
+      "familyShareable": true,
+      "internalID": "6700000003",
+      "type": "NonConsumable",
+      "productID": "com.beetbox.app.pro.lifetime",
+      "referenceName": "Beetbox Pro lifetime",
+      "localizations": [
+        {
+          "locale": "en_US",
+          "displayName": "Beetbox Pro for life",
+          "description": "Everything in Pro, paid once"
+        },
+        {
+          "locale": "de",
+          "displayName": "Beetbox Pro für immer",
+          "description": "Alles aus Pro, einmal bezahlt"
+        },
+        {
+          "locale": "fr",
+          "displayName": "Beetbox Pro à vie",
+          "description": "Tout Pro, un seul paiement"
+        },
+        {
+          "locale": "es_ES",
+          "displayName": "Beetbox Pro para siempre",
+          "description": "Todo Pro, un solo pago"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "_applicationInternalID": "6700000000",
+    "_developerTeamID": "0000000000",
+    "_failTransactionsEnabled": false,
+    "_locale": "en_US",
+    "_storefront": "LVA",
+    "_storeKitErrors": []
+  },
+  "subscriptionGroups": [
+    {
+      "id": "21700001",
+      "localizations": [],
+      "name": "Beetbox Pro",
+      "subscriptions": [
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "14.99",
+          "familyShareable": true,
+          "groupNumber": 1,
+          "internalID": "6700000002",
+          "introductoryOffer": {
+            "internalID": "6700000012",
+            "paymentMode": "free",
+            "subscriptionPeriod": "P1W"
+          },
+          "localizations": [
+            {
+              "locale": "en_US",
+              "displayName": "Beetbox Pro yearly",
+              "description": "All gardens, unlimited mixes, no ads"
+            },
+            {
+              "locale": "de",
+              "displayName": "Beetbox Pro jährlich",
+              "description": "Alle Gärten, unbegrenzt Mixe, keine Werbung"
+            },
+            {
+              "locale": "fr",
+              "displayName": "Beetbox Pro annuel",
+              "description": "Tous les jardins, mix illimités, sans pub"
+            },
+            {
+              "locale": "es_ES",
+              "displayName": "Beetbox Pro anual",
+              "description": "Todos los jardines, mezclas sin límite"
+            }
+          ],
+          "productID": "com.beetbox.app.pro.yearly",
+          "recurringSubscriptionPeriod": "P1Y",
+          "referenceName": "Beetbox Pro yearly",
+          "subscriptionGroupID": "21700001",
+          "type": "RecurringSubscription",
+          "winbackOffers": []
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "2.99",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "6700000001",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "locale": "en_US",
+              "displayName": "Beetbox Pro monthly",
+              "description": "All gardens, unlimited mixes, no ads"
+            },
+            {
+              "locale": "de",
+              "displayName": "Beetbox Pro monatlich",
+              "description": "Alle Gärten, unbegrenzt Mixe, keine Werbung"
+            },
+            {
+              "locale": "fr",
+              "displayName": "Beetbox Pro mensuel",
+              "description": "Tous les jardins, mix illimités, sans pub"
+            },
+            {
+              "locale": "es_ES",
+              "displayName": "Beetbox Pro mensual",
+              "description": "Todos los jardines, mezclas sin límite"
+            }
+          ],
+          "productID": "com.beetbox.app.pro.monthly",
+          "recurringSubscriptionPeriod": "P1M",
+          "referenceName": "Beetbox Pro monthly",
+          "subscriptionGroupID": "21700001",
+          "type": "RecurringSubscription",
+          "winbackOffers": []
+        }
+      ]
+    }
+  ],
+  "version": {
+    "major": 4,
+    "minor": 0
+  }
+}

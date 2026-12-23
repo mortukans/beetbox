@@ -1,0 +1,2 @@
+All files of CONTRACT.md exist: rig.json, stage.json, colors.json, 24 character sets, 3 gardens, icons, packets, particles, app icon. 23 Dec 2026 17:57
+Validated: every image in rig.json opens and matches its frame (413 images).
