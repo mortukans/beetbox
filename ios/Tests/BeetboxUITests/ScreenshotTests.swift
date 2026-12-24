@@ -70,7 +70,12 @@ final class ScreenshotTests: XCTestCase {
     @MainActor
     func testMoments() {
         let full = ["-skipOnboarding", "-forcePro"]
-        shoot("05_stage_solo", screen: "morning", extra: full, wait: 0.6) { app in self.tap("hole_5", in: app, after: 6, hold: 1) }
+        shoot("05_stage_solo", screen: "morning", extra: full, wait: 2.5) { app in
+            // Hold opens the menu, "Alone" keeps the beet singing alone: the design shows the menu with "All".
+            self.tap("hole_5", in: app, after: 6, hold: 1)
+            let alone: XCUIElement = app.buttons["Alone"]
+            if alone.waitForExistence(timeout: 10) { alone.tap() }
+        }
         shoot("06_stage_water", screen: "morning", extra: full, wait: 1) { app in self.tap("water", in: app, after: 6) }
         // Seven singers are the third secret of the Greenhouse, found one bar after they came in.
         shoot("07_combo_found", screen: "greenhouse", extra: full, wait: 5.5)

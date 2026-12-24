@@ -33,6 +33,13 @@ final class BandGraph {
     private var sentGates: [Float]
     private var sentEffect: BandEffect?
     private var scheduledRun: WaterRun?
+    /// Build-up and drop sounds of `scheduledRun` that are not on the time line yet.
+    private var buildPending = false
+    private var dropPending = false
+    /// How long before it is due a watering sound goes on the time line. A buffer that waits on a silenced player is still
+    /// heard for a moment when it starts (the mixer glides to the volume only once the player renders), so a cancelled
+    /// watering must not have anything waiting.
+    private static let scheduleLead = 1.0
 
     /// Peaks may reach -1 dB: room for the conversion to compressed formats.
     static let ceiling: Float = 0.891
@@ -182,22 +189,38 @@ final class BandGraph {
         echo.wetDryMix = Float(effect.echo * 100)
     }
 
-    /// Puts the build-up and the drop on the exact sample. Their players started together with the loops, so their time line is the same.
+    /// Puts the build-up and the drop on the exact sample, each shortly before it is due. Their players started together with
+    /// the loops, so their time line is the same.
     private func schedule(_ run: WaterRun, beat: Double, transport: Transport) {
-        guard run != scheduledRun else { return }
-        if scheduledRun != nil { silenceWater() }
-        scheduledRun = run
-        // Too late for both, for example after an interruption: only the filter still moves.
-        guard run.drop >= beat else { return }
-        pair = 1 - pair
-        buildPlayers[pair].volume = 1
-        dropPlayers[pair].volume = 1
+        if run != scheduledRun {
+            if scheduledRun != nil { silenceWater() }
+            scheduledRun = run
+            buildPending = false
+            dropPending = false
+            // Too late for both, for example after an interruption: only the filter still moves.
+            guard run.drop >= beat else { return }
+            pair = 1 - pair
+            buildPlayers[pair].volume = 1
+            dropPlayers[pair].volume = 1
+            // In the middle of a build-up its sound stays away, the drop still comes.
+            buildPending = run.start >= beat
+            dropPending = true
+        }
         let rate: Double = transport.sampleRate
-        let build = AVAudioTime(sampleTime: AVAudioFramePosition(transport.frame(atBeat: run.start).rounded()), atRate: rate)
-        let drop = AVAudioTime(sampleTime: AVAudioFramePosition(transport.frame(atBeat: run.drop).rounded()), atRate: rate)
-        // In the middle of a build-up its sound stays away, the drop still comes.
-        if run.start >= beat { buildPlayers[pair].scheduleBuffer(audio.build, at: build, options: [], completionHandler: nil) }
-        dropPlayers[pair].scheduleBuffer(audio.drop, at: drop, options: [], completionHandler: nil)
+        if buildPending, beat >= run.start - Self.scheduleLead {
+            buildPending = false
+            if run.start >= beat {
+                let build = AVAudioTime(sampleTime: AVAudioFramePosition(transport.frame(atBeat: run.start).rounded()), atRate: rate)
+                buildPlayers[pair].scheduleBuffer(audio.build, at: build, options: [], completionHandler: nil)
+            }
+        }
+        if dropPending, beat >= run.drop - Self.scheduleLead {
+            dropPending = false
+            if run.drop >= beat {
+                let drop = AVAudioTime(sampleTime: AVAudioFramePosition(transport.frame(atBeat: run.drop).rounded()), atRate: rate)
+                dropPlayers[pair].scheduleBuffer(audio.drop, at: drop, options: [], completionHandler: nil)
+            }
+        }
     }
 
     /// Volume of everything, 0 to 1.

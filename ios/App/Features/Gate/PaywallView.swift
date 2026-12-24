@@ -23,14 +23,14 @@ struct PaywallView: View {
                     Image("paywall_band")
                         .resizable()
                         .scaledToFill()
-                        .frame(height: 250)
+                        .frame(height: 244)
                         .frame(maxWidth: .infinity)
                         .clipped()
                         .overlay(alignment: .bottom) {
                             LinearGradient(colors: [Theme.canvas.opacity(0), Theme.canvas], startPoint: .top, endPoint: .bottom).frame(height: 60)
                         }
                         .accessibilityHidden(true)
-                    VStack(alignment: .leading, spacing: 18) {
+                    VStack(alignment: .leading, spacing: 14) {
                         Text("The whole garden")
                             .font(Theme.display(32, .bold, relativeTo: .largeTitle))
                             .foregroundStyle(Theme.ink)
@@ -58,7 +58,7 @@ struct PaywallView: View {
     }
 
     private var benefits: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: 10) {
             BenefitRow(icon: "garden", text: "Greenhouse and all of Night Soil")
             BenefitRow(icon: "mixes", text: "As many mixes as you like")
             BenefitRow(icon: "audio", text: "Every mix as a song file")
@@ -136,7 +136,7 @@ struct PaywallView: View {
     }
 
     private var purchase: some View {
-        VStack(spacing: 10) {
+        VStack(spacing: 4) {
             Button { buy() } label: {
                 if isBuying { ProgressView().tint(Theme.onBeet) } else { Text(buttonTitle) }
             }

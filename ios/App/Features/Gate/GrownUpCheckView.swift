@@ -22,14 +22,14 @@ struct GrownUpCheckView: View {
                 Spacer()
                 RoundButton(icon: "close", label: "Close", action: cancelled).accessibilityIdentifier("closeCheck")
             }
-            Spacer(minLength: 0).frame(maxHeight: 28)
+            Spacer(minLength: 0).frame(maxHeight: 9)
             Icon("grownup", size: 56).foregroundStyle(Theme.beet)
             Text("Ask a grown-up")
                 .font(Theme.display(28, .bold, relativeTo: .largeTitle))
                 .foregroundStyle(Theme.ink)
                 .accessibilityAddTraits(.isHeader)
             Text("This part is for grown-ups. Solve the sum to go on.").font(.callout).foregroundStyle(Theme.inkSoft)
-            sum
+            sum.padding(.bottom, 10)
             Button { verify() } label: { Text("Continue") }
                 .buttonStyle(ClayButtonStyle())
                 .disabled(text.isEmpty)
