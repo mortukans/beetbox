@@ -20,9 +20,9 @@ concurrency:
 
 jobs:
   test:
-    # Apple silicon: the Intel simulators draw without a GPU and need minutes per garden.
-    runs-on: macos-15
-    timeout-minutes: 100
+    # Intel: Apple-silicon runners were not available. Its simulator draws without a GPU, so tests wait for loading.
+    runs-on: macos-15-intel
+    timeout-minutes: 180
     defaults:
       run:
         working-directory: ios
