@@ -22,7 +22,7 @@ struct GrownUpCheckView: View {
                 Spacer()
                 RoundButton(icon: "close", label: "Close", action: cancelled).accessibilityIdentifier("closeCheck")
             }
-            Spacer(minLength: 0)
+            Spacer(minLength: 0).frame(maxHeight: 28)
             Icon("grownup", size: 56).foregroundStyle(Theme.beet)
             Text("Ask a grown-up")
                 .font(Theme.display(28, .bold, relativeTo: .largeTitle))
@@ -30,12 +30,12 @@ struct GrownUpCheckView: View {
                 .accessibilityAddTraits(.isHeader)
             Text("This part is for grown-ups. Solve the sum to go on.").font(.callout).foregroundStyle(Theme.inkSoft)
             sum
-            Text("Not quite. Here is another one.").font(.footnote).foregroundStyle(Theme.beet).opacity(mistakes > 0 ? 1 : 0)
-                .accessibilityHidden(mistakes == 0)
             Button { verify() } label: { Text("Continue") }
                 .buttonStyle(ClayButtonStyle())
                 .disabled(text.isEmpty)
                 .accessibilityIdentifier("checkContinue")
+            Text("Not quite. Here is another one.").font(.footnote).foregroundStyle(Theme.beet).opacity(mistakes > 0 ? 1 : 0)
+                .accessibilityHidden(mistakes == 0)
             Spacer(minLength: 0)
         }
         .multilineTextAlignment(.center)
@@ -50,7 +50,7 @@ struct GrownUpCheckView: View {
                 .font(Theme.display(34, .bold, relativeTo: .largeTitle))
                 .foregroundStyle(Theme.ink)
                 .accessibilityIdentifier("sum")
-            TextField("Answer", text: $text)
+            TextField("Answer", text: $text, prompt: Text(verbatim: "?"))
                 .font(Theme.display(34, .bold, relativeTo: .largeTitle))
                 .foregroundStyle(Theme.ink)
                 .keyboardType(.numberPad)

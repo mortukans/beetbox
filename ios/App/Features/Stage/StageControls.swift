@@ -61,7 +61,7 @@ struct StageControls: View {
                 Task { await model.open() }
             }
         } else if model.phase == .loading {
-            ProgressView().tint(Theme.cream).controlSize(.large).padding(.top, 60)
+            ProgressView().tint(Theme.cream).controlSize(.large).padding(.top, 60).accessibilityIdentifier("stageLoading")
         } else if model.status == .interrupted {
             StageMessage(title: "The band is waiting", text: "Something else needed the speaker.", button: "Play") { model.playAgain() }
         } else if let page = model.newPage, !model.take.isActive {

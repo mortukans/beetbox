@@ -108,7 +108,7 @@ struct ComboSheet: View {
             .padding(.bottom, 16)
         }
         .scrollBounceBehavior(.basedOnSize)
-        .presentationDetents([.height(500), .large])
+        .presentationDetents([.height(440), .large])
         .presentationDragIndicator(.visible)
         .flatSheet()
     }

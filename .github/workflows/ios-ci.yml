@@ -20,7 +20,8 @@ concurrency:
 
 jobs:
   test:
-    runs-on: macos-15-intel
+    # Apple silicon: the Intel simulators draw without a GPU and need minutes per garden.
+    runs-on: macos-15
     timeout-minutes: 100
     defaults:
       run:
@@ -88,7 +89,22 @@ jobs:
           mkdir -p "$GITHUB_WORKSPACE/shots"
           xcrun xcresulttool export attachments --path "$RUNNER_TEMP/shots.xcresult" --output-path "$GITHUB_WORKSPACE/shots" || true
           python3 tools/name_screenshots.py "$GITHUB_WORKSPACE/shots" || true
+          # Keep only the named pictures: test videos and logs would make the download huge.
+          find "$GITHUB_WORKSPACE/shots" -type f ! -name '[0-9][0-9]_*.png' -delete || true
           ls "$GITHUB_WORKSPACE/shots" | head -60
+      - name: Dark screenshots (system appearance set by simctl)
+        if: always() && (github.event_name == 'push' || inputs.shots)
+        run: |
+          UDID=$(xcrun simctl list devices available | grep "${{ steps.sim.outputs.name }} (" | head -1 | grep -oE "[0-9A-F-]{36}")
+          mkdir -p "$GITHUB_WORKSPACE/shots"
+          xcrun simctl ui "$UDID" appearance dark || true
+          for S in gardens mixes diary paywall settings; do
+            xcrun simctl launch "$UDID" com.beetbox.app -demoData -noAds -skipOnboarding -forceFree -noPass -screen $S || true
+            sleep 8
+            xcrun simctl io "$UDID" screenshot "$GITHUB_WORKSPACE/shots/dark_$S.png" || true
+            xcrun simctl terminate "$UDID" com.beetbox.app || true
+          done
+          xcrun simctl ui "$UDID" appearance light || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:

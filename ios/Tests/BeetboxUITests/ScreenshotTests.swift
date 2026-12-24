@@ -16,6 +16,14 @@ final class ScreenshotTests: XCTestCase {
 
     override func tearDown() { session = nil }
 
+    /// Waits until the garden has loaded its pictures and sounds. Slow simulators need far longer than a phone.
+    @MainActor
+    private func waitForStage(_ app: XCUIApplication, timeout: TimeInterval = 120) {
+        let loading: XCUIElement = app.descendants(matching: .any)["stageLoading"].firstMatch
+        let gone = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: loading)
+        _ = XCTWaiter().wait(for: [gone], timeout: timeout)
+    }
+
     @MainActor
     private func shoot(_ name: String, screen: String, dark: Bool = false, extra: [String] = [], wait: TimeInterval = 2.5,
                        prepare: (@MainActor (XCUIApplication) -> Void)? = nil) {
@@ -25,6 +33,10 @@ final class ScreenshotTests: XCTestCase {
         app.launchArguments = ["-demoData", "-noAds", "-screen", screen, "-AppleLanguages", "(\(environment["SHOT_LANGUAGE"] ?? "en"))",
                                "-AppleLocale", environment["SHOT_LOCALE"] ?? "en_US"] + extra
         app.launch()
+        if ["morning", "night", "greenhouse"].contains(screen) {
+            _ = app.descendants(matching: .any)["leaveStage"].firstMatch.waitForExistence(timeout: 60)
+            waitForStage(app)
+        }
         prepare?(app)
         _ = app.wait(for: .runningForeground, timeout: 5)
         // The band needs a bar or two until everybody has come up.

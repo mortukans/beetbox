@@ -171,9 +171,32 @@ struct SettingsSwitch: View {
                 Text(title).font(.callout.weight(.medium)).foregroundStyle(Theme.ink)
             }
         }
-        .tint(Theme.leaf)
+        .toggleStyle(ClayToggleStyle())
         .padding(.horizontal, 16)
         .frame(minHeight: 52)
         .overlay(alignment: .bottom) { if !isLast { Theme.line.frame(height: 1).padding(.leading, 52) } }
+    }
+}
+
+/// The system switch cannot colour its off track. Same size and motion, tan when off as in the design.
+struct ClayToggleStyle: ToggleStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        HStack {
+            configuration.label
+            Spacer(minLength: 12)
+            Capsule()
+                .fill(configuration.isOn ? Theme.leaf : Theme.sunken)
+                .frame(width: 51, height: 31)
+                .overlay(alignment: configuration.isOn ? .trailing : .leading) {
+                    Circle().fill(.white).shadow(color: .black.opacity(0.15), radius: 2, y: 1).padding(2)
+                }
+                .animation(.snappy(duration: 0.2), value: configuration.isOn)
+        }
+        .contentShape(Rectangle())
+        .onTapGesture { configuration.isOn.toggle() }
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isToggle)
+        .accessibilityValue(configuration.isOn ? Text("On") : Text("Off"))
+        .accessibilityAction { configuration.isOn.toggle() }
     }
 }

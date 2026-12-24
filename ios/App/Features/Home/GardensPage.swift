@@ -165,7 +165,7 @@ struct UnlockSheet: View {
             .padding(.bottom, 16)
         }
         .scrollBounceBehavior(.basedOnSize)
-        .presentationDetents([.height(520), .large])
+        .presentationDetents([.height(505), .large])
         .presentationDragIndicator(.visible)
         .flatSheet()
         .noticeAlert($notice)

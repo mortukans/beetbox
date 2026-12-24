@@ -4,6 +4,14 @@ import XCTest
 final class FlowTests: XCTestCase {
     override func setUp() { continueAfterFailure = false }
 
+    /// Waits until the garden has loaded its pictures and sounds. Slow simulators need far longer than a phone.
+    @MainActor
+    private func waitForStage(_ app: XCUIApplication, timeout: TimeInterval = 120) {
+        let loading: XCUIElement = app.descendants(matching: .any)["stageLoading"].firstMatch
+        let gone = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: loading)
+        _ = XCTWaiter().wait(for: [gone], timeout: timeout)
+    }
+
     @MainActor
     private func launch(_ arguments: [String]) -> XCUIApplication {
         let app = XCUIApplication()
@@ -16,7 +24,7 @@ final class FlowTests: XCTestCase {
     private func element(_ id: String, in app: XCUIApplication) -> XCUIElement { app.descendants(matching: .any)[id].firstMatch }
 
     @MainActor
-    private func waitForValue(_ element: XCUIElement, containing text: String, timeout: TimeInterval = 10) {
+    private func waitForValue(_ element: XCUIElement, containing text: String, timeout: TimeInterval = 20) {
         let expected = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value CONTAINS %@", text), object: element)
         XCTAssertEqual(XCTWaiter().wait(for: [expected], timeout: timeout), .completed, "\(element.label): \(String(describing: element.value))")
     }
@@ -26,7 +34,8 @@ final class FlowTests: XCTestCase {
     func testFirstSeed() {
         let app = launch(["-demoData", "-emptyStage", "-forceFree"])
         let beet: XCUIElement = element("packet_beet", in: app)
-        XCTAssertTrue(beet.waitForExistence(timeout: 20))
+        XCTAssertTrue(beet.waitForExistence(timeout: 60))
+        waitForStage(app)
         XCTAssertTrue(element("hint", in: app).waitForExistence(timeout: 10))
         beet.tap()
         waitForValue(beet, containing: "planted")
@@ -45,7 +54,8 @@ final class FlowTests: XCTestCase {
     func testSwipesPullAndHarvest() {
         let app = launch(["-demoData", "-emptyStage", "-skipOnboarding", "-forceFree", "-screen", "morning"])
         let beet: XCUIElement = element("packet_beet", in: app)
-        XCTAssertTrue(beet.waitForExistence(timeout: 20))
+        XCTAssertTrue(beet.waitForExistence(timeout: 60))
+        waitForStage(app)
         beet.tap()
         element("packet_corn", in: app).tap()
         let hole: XCUIElement = element("hole_5", in: app)
@@ -61,7 +71,8 @@ final class FlowTests: XCTestCase {
     func testSaveAMixAndPlayItAgain() {
         let app = launch(["-demoData", "-skipOnboarding", "-forcePro", "-screen", "morning"])
         let save: XCUIElement = app.buttons["saveMix"]
-        XCTAssertTrue(save.waitForExistence(timeout: 20))
+        XCTAssertTrue(save.waitForExistence(timeout: 60))
+        waitForStage(app)
         waitForValue(element("packet_beet", in: app), containing: "planted")
         save.tap()
         let confirm: XCUIElement = app.buttons["confirmSave"]

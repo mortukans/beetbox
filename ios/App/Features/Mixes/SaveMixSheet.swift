@@ -44,7 +44,7 @@ struct SaveMixSheet: View {
             .padding(.bottom, 16)
         }
         .scrollBounceBehavior(.basedOnSize)
-        .presentationDetents([.height(420), .large])
+        .presentationDetents([.height(hasSpot ? 366 : 420), .large])
         .presentationDragIndicator(.visible)
         .flatSheet()
         .noticeAlert($notice)

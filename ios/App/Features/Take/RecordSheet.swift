@@ -34,7 +34,8 @@ struct RecordSheet: View {
         .padding(.horizontal, Theme.margin)
         .padding(.top, 30)
         .padding(.bottom, 12)
-        .presentationDetents([.height(410), .large])
+        .frame(maxHeight: .infinity, alignment: .top)
+        .presentationDetents([.height(400), .large])
         .presentationDragIndicator(.visible)
         .flatSheet()
     }

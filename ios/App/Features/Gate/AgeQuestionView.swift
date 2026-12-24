@@ -11,7 +11,7 @@ struct AgeQuestionView: View {
 
     var body: some View {
         VStack(spacing: 16) {
-            Spacer(minLength: 12)
+            Spacer(minLength: 12).frame(maxHeight: 133)
             Text("When were you born?")
                 .font(Theme.display(30, .bold, relativeTo: .largeTitle))
                 .foregroundStyle(Theme.ink)
