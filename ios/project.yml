@@ -68,6 +68,7 @@ targets:
       - package: GoogleUserMessagingPlatform
     settings:
       base:
+        TARGETED_DEVICE_FAMILY: "1"
         PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID)
         PRODUCT_NAME: Beetbox
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
@@ -95,6 +96,8 @@ targets:
         UIApplicationSceneManifest:
           UIApplicationSupportsMultipleScenes: false
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        # iPhone only. XcodeGen's target preset can still mark it for iPad; full screen keeps validation from asking for all four orientations.
+        UIRequiresFullScreen: true
         # The design is clay and wood. Without this key iOS 26 puts glass behind system bars.
         # Newer SDKs may ignore it. Nothing depends on it, see docs/ARCHITECTURE.md.
         UIDesignRequiresCompatibility: true
