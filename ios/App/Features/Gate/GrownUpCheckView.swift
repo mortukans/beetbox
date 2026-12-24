@@ -22,7 +22,7 @@ struct GrownUpCheckView: View {
                 Spacer()
                 RoundButton(icon: "close", label: "Close", action: cancelled).accessibilityIdentifier("closeCheck")
             }
-            Spacer(minLength: 0).frame(maxHeight: 9)
+            Spacer(minLength: 0).frame(maxHeight: 0)
             Icon("grownup", size: 56).foregroundStyle(Theme.beet)
             Text("Ask a grown-up")
                 .font(Theme.display(28, .bold, relativeTo: .largeTitle))
