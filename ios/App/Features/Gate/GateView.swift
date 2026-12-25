@@ -35,7 +35,18 @@ struct GateView: View {
             case .grownUp:
                 GrownUpCheckView(passed: { proceed(after: .grownUp) }, cancelled: close)
             case .paywall: PaywallView(close: close)
-            case .working: ProgressView().controlSize(.large)
+            case .working:
+                ProgressView().controlSize(.large)
+                // Apple may take very long to answer. Nobody has to wait for it here.
+                VStack {
+                    HStack {
+                        Spacer()
+                        RoundButton(icon: "close", label: "Close", action: close).accessibilityIdentifier("closeRestore")
+                    }
+                    Spacer()
+                }
+                .padding(.horizontal, 20)
+                .padding(.top, 5)
             }
         }
         .animation(.easeInOut(duration: 0.25), value: step)

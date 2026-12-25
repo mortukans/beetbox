@@ -86,6 +86,9 @@ final class Store {
 
     /// Returns true when a purchase was found and restored.
     func restore() async -> Bool {
+        // What this phone already knows needs no sign-in.
+        await refreshEntitlements()
+        if isPro { return true }
         try? await AppStore.sync()
         await refreshEntitlements()
         return isPro

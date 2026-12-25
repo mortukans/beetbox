@@ -11,6 +11,7 @@ struct PaywallView: View {
     @Environment(Store.self) private var store
     @State private var plan: Plan = .yearly
     @State private var isBuying = false
+    @State private var isRestoring = false
     @State private var notice: Notice?
 
     /// iPhone SE: a lower picture and tighter lines, so the buy button and the renewal rule are seen without scrolling.
@@ -153,7 +154,8 @@ struct PaywallView: View {
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
             HStack(spacing: 10) {
-                Button("Restore") { restore() }
+                Button { restore() } label: { if isRestoring { ProgressView() } else { Text("Restore") } }
+                    .disabled(isRestoring)
                 Button("Terms") { openURL(AppConfig.termsURL) }
                 Button("Privacy") { openURL(AppConfig.privacyURL) }
             }
@@ -182,7 +184,9 @@ struct PaywallView: View {
     }
 
     private func restore() {
+        isRestoring = true
         Task {
+            defer { isRestoring = false }
             guard await !store.restore() else { return }
             notice = .nothingToRestore
         }
