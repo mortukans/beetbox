@@ -50,7 +50,8 @@ struct PaywallView: View {
                 .accessibilityIdentifier("closePaywall")
         }
         .background(Theme.canvas.ignoresSafeArea())
-        .task { if store.products.isEmpty { await store.loadProducts() } }
+        // Always: prices and the right to a free trial may have changed since the start of the app.
+        .task { await store.loadProducts() }
         .onChange(of: store.isPro) { _, isPro in
             if isPro { close() }
         }

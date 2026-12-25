@@ -57,6 +57,8 @@ struct RootView: View {
         case .active:
             // Something that covers the stage brings the band back itself when it closes.
             if app.stage?.takeResult == nil && !app.isEarning { app.stage?.setActive(true) }
+            // An expired subscription is not announced by StoreKit, and the app may stay in memory for days.
+            Task { await store.refreshEntitlements() }
         default: break
         }
     }
