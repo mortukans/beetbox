@@ -139,6 +139,8 @@ struct HintBubble: View {
             .padding(.horizontal, 18)
             .padding(.vertical, 11)
             .background(Theme.cream, in: Capsule())
+            // One shadow for the whole shape, not one more for every word on it.
+            .compositingGroup()
             .shadow(color: Theme.soil.opacity(0.3), radius: 8, y: 4)
             .padding(.horizontal, 30)
             .transition(.scale(scale: 0.9).combined(with: .opacity))
@@ -154,6 +156,8 @@ struct ChipButtonStyle: ButtonStyle {
             .padding(.horizontal, 20)
             .frame(minHeight: 46)
             .background(Theme.cream, in: Capsule())
+            // One shadow for the whole shape, not one more for every word on it.
+            .compositingGroup()
             .shadow(color: Theme.soil.opacity(0.3), radius: 8, y: 4)
             .scaleEffect(configuration.isPressed ? 0.95 : 1)
             .contentShape(Capsule())

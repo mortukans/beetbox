@@ -139,6 +139,8 @@ struct HoleMenu: View {
             }
             .padding(8)
             .background(Theme.surface, in: RoundedRectangle(cornerRadius: 26, style: .continuous))
+            // One shadow for the whole shape, not one more for every word on it.
+            .compositingGroup()
             .shadow(color: Theme.soil.opacity(0.35), radius: 14, y: 6)
         }
     }
