@@ -74,6 +74,7 @@ final class BandEngine: @unchecked Sendable {
             fade = FadeWindow(transport: audio.transport)
             plan = MixPlan()
             lastBeat = 0
+            wantsMusic = false
             isSuspended = false
             waitsForTap = false
             try? AudioSessionControl.chooseCategory(behaviour)

@@ -83,6 +83,8 @@ final class StageModel {
             for hole in 0 ..< Bed.holeCount where stage.holes[hole] != nil { updatePan(hole) }
             phase = .ready
             startClock()
+            // "Try again" after a failed engine: the vegetables are still in the bed and want to sing.
+            if !stage.isEmpty { engine.start(at: Transport.restartBase(after: renderedBeat), plan: stage.plan) }
         } catch {
             isOpen = false
             phase = .failed
