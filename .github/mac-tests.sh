@@ -39,6 +39,9 @@ newsim() { # label, device types...; sets UDID
   CREATED+=("$UDID"); xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b >/dev/null
   xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --batteryLevel 100 >/dev/null 2>&1
   xcrun simctl install "$UDID" "$APP"
+  # A new simulator is busy with itself for a while, and the first start of an app is the slowest.
+  xcrun simctl launch "$UDID" $BUNDLE -demoData -noAds -skipOnboarding -screen morning >/dev/null 2>&1; sleep 90
+  xcrun simctl terminate "$UDID" $BUNDLE >/dev/null 2>&1
 }
 runtests() { # log name (used once per run), test identifiers...
   local log=$1; shift; local only=(); for t in "$@"; do only+=("-only-testing:$t"); done
@@ -49,7 +52,7 @@ runtests() { # log name (used once per run), test identifiers...
   local rc=$?
   grep -E "DIAG|error:|Test Case .*(passed|failed|skipped)|Executed [0-9]+ test|[*][*] TEST" "$W/$log.txt" > "$OUT/logs/$log.txt"
   xcrun xcresulttool get test-results summary --path "$W/$log.xcresult" > "$OUT/logs/$log-summary.json" 2>/dev/null
-  [ $rc = 0 ] || { FAILED="$FAILED $log"; tail -c 200000 "$W/$log.txt" > "$OUT/logs/$log-full.txt"; }
+  [ $rc = 0 ] || { FAILED="$FAILED $log"; xcrun xcresulttool export attachments --only-failures --path "$W/$log.xcresult" --output-path "$OUT/failures-$log" >/dev/null 2>&1; tail -c 200000 "$W/$log.txt" > "$OUT/logs/$log-full.txt"; }
 }
 pictures() { # log name, folder
   mkdir -p "$W/att-$1" "$2"

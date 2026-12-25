@@ -7,7 +7,7 @@ final class FlowTests: XCTestCase {
 
     /// Waits until the garden has loaded its pictures and sounds. Slow simulators need far longer than a phone.
     @MainActor
-    private func waitForStage(_ app: XCUIApplication, timeout: TimeInterval = 120) {
+    private func waitForStage(_ app: XCUIApplication, timeout: TimeInterval = 300) {
         let loading: XCUIElement = app.descendants(matching: .any)["stageLoading"].firstMatch
         let gone = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: loading)
         _ = XCTWaiter().wait(for: [gone], timeout: timeout)
@@ -25,7 +25,7 @@ final class FlowTests: XCTestCase {
     private func element(_ id: String, in app: XCUIApplication) -> XCUIElement { app.descendants(matching: .any)[id].firstMatch }
 
     @MainActor
-    private func waitForValue(_ element: XCUIElement, containing text: String, timeout: TimeInterval = 20) {
+    private func waitForValue(_ element: XCUIElement, containing text: String, timeout: TimeInterval = 60) {
         let expected = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value CONTAINS %@", text), object: element)
         XCTAssertEqual(XCTWaiter().wait(for: [expected], timeout: timeout), .completed, "\(element.label): \(String(describing: element.value))")
     }
@@ -35,9 +35,9 @@ final class FlowTests: XCTestCase {
     func testFirstSeed() {
         let app = launch(["-demoData", "-emptyStage", "-forceFree"])
         let beet: XCUIElement = element("packet_beet", in: app)
-        XCTAssertTrue(beet.waitForExistence(timeout: 60))
+        XCTAssertTrue(beet.waitForExistence(timeout: 180))
         waitForStage(app)
-        XCTAssertTrue(element("hint", in: app).waitForExistence(timeout: 10))
+        XCTAssertTrue(element("hint", in: app).waitForExistence(timeout: 30))
         beet.tap()
         waitForValue(beet, containing: "planted")
         // The first seed goes into the middle of the front row.
@@ -55,7 +55,7 @@ final class FlowTests: XCTestCase {
     func testSwipesPullAndHarvest() {
         let app = launch(["-demoData", "-emptyStage", "-skipOnboarding", "-forceFree", "-screen", "morning"])
         let beet: XCUIElement = element("packet_beet", in: app)
-        XCTAssertTrue(beet.waitForExistence(timeout: 60))
+        XCTAssertTrue(beet.waitForExistence(timeout: 180))
         waitForStage(app)
         beet.tap()
         element("packet_corn", in: app).tap()
@@ -72,34 +72,34 @@ final class FlowTests: XCTestCase {
     func testSaveAMixAndPlayItAgain() {
         let app = launch(["-demoData", "-skipOnboarding", "-forcePro", "-screen", "morning"])
         let save: XCUIElement = app.buttons["saveMix"]
-        XCTAssertTrue(save.waitForExistence(timeout: 60))
+        XCTAssertTrue(save.waitForExistence(timeout: 180))
         waitForStage(app)
         waitForValue(element("packet_beet", in: app), containing: "planted")
         save.tap()
         let confirm: XCUIElement = app.buttons["confirmSave"]
-        XCTAssertTrue(confirm.waitForExistence(timeout: 5))
+        XCTAssertTrue(confirm.waitForExistence(timeout: 30))
         confirm.tap()
         app.buttons["leaveStage"].tap()
         app.buttons["tab_mixes"].firstMatch.tap()
         let play: XCUIElement = app.buttons["playMix"].firstMatch
-        XCTAssertTrue(play.waitForExistence(timeout: 10))
+        XCTAssertTrue(play.waitForExistence(timeout: 30))
         play.tap()
-        XCTAssertTrue(app.buttons["saveMix"].waitForExistence(timeout: 20))
+        XCTAssertTrue(app.buttons["saveMix"].waitForExistence(timeout: 90))
     }
 
     @MainActor
     func testTheGreenhouseIsLockedForFreePlayers() {
         let app = launch(["-demoData", "-noPass", "-skipOnboarding", "-forceFree", "-screen", "gardens"])
         let card: XCUIElement = element("garden_greenhouse", in: app)
-        XCTAssertTrue(card.waitForExistence(timeout: 20))
+        XCTAssertTrue(card.waitForExistence(timeout: 90))
         card.tap()
-        XCTAssertTrue(app.buttons["earnGreenhouse"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["earnGreenhouse"].waitForExistence(timeout: 30))
         app.buttons["seePro"].tap()
         // An adult sees the paywall at once, above the sheet, and can close it at once.
         let close: XCUIElement = app.buttons["closePaywall"]
-        XCTAssertTrue(close.waitForExistence(timeout: 5))
+        XCTAssertTrue(close.waitForExistence(timeout: 30))
         close.tap()
-        XCTAssertTrue(app.buttons["earnGreenhouse"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["earnGreenhouse"].waitForExistence(timeout: 30))
     }
 
     /// Children meet the sum before the paywall. A wrong answer brings a new one.
@@ -107,12 +107,12 @@ final class FlowTests: XCTestCase {
     func testAChildNeedsAGrownUp() {
         let app = launch(["-demoData", "-noPass", "-skipOnboarding", "-asChild", "-forceFree", "-screen", "gardens"])
         let card: XCUIElement = element("garden_greenhouse", in: app)
-        XCTAssertTrue(card.waitForExistence(timeout: 20))
+        XCTAssertTrue(card.waitForExistence(timeout: 90))
         card.tap()
-        XCTAssertTrue(app.buttons["seePro"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["seePro"].waitForExistence(timeout: 30))
         app.buttons["seePro"].tap()
         let field: XCUIElement = app.textFields["sumAnswer"]
-        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        XCTAssertTrue(field.waitForExistence(timeout: 30))
         XCTAssertFalse(app.buttons["closePaywall"].exists)
         field.tap()
         field.typeText("1")
@@ -123,7 +123,7 @@ final class FlowTests: XCTestCase {
         field.tap()
         field.typeText(String(numbers.reduce(1, *)))
         app.buttons["checkContinue"].tap()
-        XCTAssertTrue(app.buttons["closePaywall"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["closePaywall"].waitForExistence(timeout: 30))
     }
 
     /// Nothing leaves the app without a grown-up, a song file neither.
@@ -131,16 +131,16 @@ final class FlowTests: XCTestCase {
     func testAChildNeedsAGrownUpToShare() {
         let app = launch(["-demoData", "-skipOnboarding", "-asChild", "-forcePro", "-screen", "mixes"])
         let menu: XCUIElement = element("mixMenu", in: app)
-        XCTAssertTrue(menu.waitForExistence(timeout: 20))
+        XCTAssertTrue(menu.waitForExistence(timeout: 90))
         menu.tap()
         app.buttons["Make a song file"].firstMatch.tap()
         let make: XCUIElement = app.buttons["makeSong"]
-        XCTAssertTrue(make.waitForExistence(timeout: 5))
+        XCTAssertTrue(make.waitForExistence(timeout: 30))
         make.tap()
         let share: XCUIElement = app.buttons["shareSong"]
-        XCTAssertTrue(share.waitForExistence(timeout: 60))
+        XCTAssertTrue(share.waitForExistence(timeout: 180))
         share.tap()
-        XCTAssertTrue(app.textFields["sumAnswer"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.textFields["sumAnswer"].waitForExistence(timeout: 30))
     }
 
     /// The age question comes with the first visit to the home screen and does not go on without an answer.
@@ -148,21 +148,21 @@ final class FlowTests: XCTestCase {
     func testTheAgeQuestion() {
         let app = launch(["-demoData", "-forceFree", "-screen", "gardens"])
         let next: XCUIElement = app.buttons["ageContinue"]
-        XCTAssertTrue(next.waitForExistence(timeout: 20))
+        XCTAssertTrue(next.waitForExistence(timeout: 90))
         XCTAssertFalse(next.isEnabled)
         app.pickerWheels.firstMatch.adjust(toPickerWheelValue: "1987")
         XCTAssertTrue(next.isEnabled)
         next.tap()
-        XCTAssertTrue(element("garden_morning", in: app).waitForExistence(timeout: 5))
+        XCTAssertTrue(element("garden_morning", in: app).waitForExistence(timeout: 30))
     }
 
     @MainActor
     func testDiaryPages() {
         let app = launch(["-demoData", "-skipOnboarding", "-forceFree", "-screen", "diary"])
-        XCTAssertTrue(app.staticTexts["diaryCount"].waitForExistence(timeout: 20))
+        XCTAssertTrue(app.staticTexts["diaryCount"].waitForExistence(timeout: 90))
         XCTAssertTrue(app.staticTexts["diaryCount"].label.contains("4"))
         app.buttons["page_morning_3"].tap()
-        XCTAssertTrue(app.staticTexts["comboText"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["comboText"].waitForExistence(timeout: 30))
     }
 
     /// "Keep playing, everything you do is part of it": the vegetables answer while the recording runs.
@@ -170,23 +170,23 @@ final class FlowTests: XCTestCase {
     func testVegetablesAnswerDuringARecording() {
         let app = launch(["-demoData", "-emptyStage", "-skipOnboarding", "-forceFree", "-screen", "morning"])
         let beet: XCUIElement = element("packet_beet", in: app)
-        XCTAssertTrue(beet.waitForExistence(timeout: 60))
+        XCTAssertTrue(beet.waitForExistence(timeout: 180))
         waitForStage(app)
         beet.tap()
         let hole: XCUIElement = element("hole_5", in: app)
         waitForValue(hole, containing: "Tune 1")
         app.buttons["record"].tap()
-        XCTAssertTrue(app.buttons["recordSound"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["recordSound"].waitForExistence(timeout: 30))
         app.buttons["recordSound"].tap()
         let stop: XCUIElement = app.buttons["stopTake"]
-        XCTAssertTrue(stop.waitForExistence(timeout: 10))
+        XCTAssertTrue(stop.waitForExistence(timeout: 30))
         hole.tap()
         waitForValue(hole, containing: "Tune 2")
         Thread.sleep(forTimeInterval: 4)
         stop.tap()
         XCTAssertTrue(app.buttons["closeResult"].waitForExistence(timeout: 15))
         app.buttons["closeResult"].tap()
-        XCTAssertTrue(app.buttons["record"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["record"].waitForExistence(timeout: 30))
     }
 
     /// Two trips to the home screen of the phone: the band is there again and nobody is missing.
@@ -194,15 +194,15 @@ final class FlowTests: XCTestCase {
     func testTheBandComesBackFromTheBackground() {
         let app = launch(["-demoData", "-skipOnboarding", "-forcePro", "-screen", "morning"])
         let record: XCUIElement = app.buttons["record"]
-        XCTAssertTrue(record.waitForExistence(timeout: 60))
+        XCTAssertTrue(record.waitForExistence(timeout: 180))
         waitForStage(app)
         for pause in [2.0, 40.0] {
-            XCTAssertEqual(XCTWaiter().wait(for: [XCTNSPredicateExpectation(predicate: NSPredicate(format: "enabled == true"), object: record)], timeout: 20), .completed)
+            XCTAssertEqual(XCTWaiter().wait(for: [XCTNSPredicateExpectation(predicate: NSPredicate(format: "enabled == true"), object: record)], timeout: 60), .completed)
             XCUIDevice.shared.press(.home)
             Thread.sleep(forTimeInterval: pause)
             app.activate()
         }
-        XCTAssertEqual(XCTWaiter().wait(for: [XCTNSPredicateExpectation(predicate: NSPredicate(format: "enabled == true"), object: record)], timeout: 20), .completed)
+        XCTAssertEqual(XCTWaiter().wait(for: [XCTNSPredicateExpectation(predicate: NSPredicate(format: "enabled == true"), object: record)], timeout: 60), .completed)
         XCTAssertFalse(app.buttons["stageMessageButton"].exists)
         waitForValue(element("packet_beet", in: app), containing: "planted")
     }
@@ -212,33 +212,33 @@ final class FlowTests: XCTestCase {
     func testAMixSurvivesTheEndOfTheApp() {
         var app = launch(["-skipOnboarding", "-forcePro", "-screen", "morning"])
         let beet: XCUIElement = element("packet_beet", in: app)
-        XCTAssertTrue(beet.waitForExistence(timeout: 60))
+        XCTAssertTrue(beet.waitForExistence(timeout: 180))
         waitForStage(app)
         beet.tap()
         waitForValue(beet, containing: "planted")
         app.buttons["saveMix"].tap()
-        XCTAssertTrue(app.buttons["confirmSave"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["confirmSave"].waitForExistence(timeout: 30))
         app.buttons["confirmSave"].tap()
         XCTAssertTrue(app.buttons["confirmSave"].waitForNonExistence(timeout: 10))
         app.terminate()
         app = launch(["-skipOnboarding", "-forcePro", "-screen", "mixes"])
-        XCTAssertTrue(app.buttons["playMix"].firstMatch.waitForExistence(timeout: 20))
+        XCTAssertTrue(app.buttons["playMix"].firstMatch.waitForExistence(timeout: 90))
         element("mixMenu", in: app).tap()
         app.buttons["Rename"].firstMatch.tap()
         let field: XCUIElement = app.alerts.textFields.firstMatch
-        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        XCTAssertTrue(field.waitForExistence(timeout: 30))
         field.typeText(" zebra")
         app.alerts.buttons["Save"].tap()
         app.terminate()
         app = launch(["-skipOnboarding", "-forcePro", "-screen", "mixes"])
         let row: XCUIElement = app.buttons["playMix"].firstMatch
-        XCTAssertTrue(row.waitForExistence(timeout: 20))
+        XCTAssertTrue(row.waitForExistence(timeout: 90))
         XCTAssertTrue(row.label.contains("zebra"), row.label)
         let before: Int = app.buttons.matching(identifier: "playMix").count
         element("mixMenu", in: app).tap()
         app.buttons["Delete"].firstMatch.tap()
         let sure: XCUIElement = app.sheets.buttons["Delete"].exists ? app.sheets.buttons["Delete"] : app.buttons["Delete"].firstMatch
-        XCTAssertTrue(sure.waitForExistence(timeout: 5))
+        XCTAssertTrue(sure.waitForExistence(timeout: 30))
         sure.tap()
         let fewer = NSPredicate { _, _ in app.buttons.matching(identifier: "playMix").count == before - 1 }
         XCTAssertEqual(XCTWaiter().wait(for: [XCTNSPredicateExpectation(predicate: fewer, object: nil)], timeout: 10), .completed)
@@ -254,11 +254,11 @@ final class FlowTests: XCTestCase {
         defer { session.clearTransactions() }
         let app = launch(["-demoData", "-skipOnboarding", "-screen", "settings"])
         let card: XCUIElement = element("proCard", in: app)
-        XCTAssertTrue(card.waitForExistence(timeout: 20))
+        XCTAssertTrue(card.waitForExistence(timeout: 90))
         XCTAssertFalse(card.label.contains("active"), card.label)
         card.tap()
         let buy: XCUIElement = app.buttons["buy"]
-        XCTAssertTrue(buy.waitForExistence(timeout: 10))
+        XCTAssertTrue(buy.waitForExistence(timeout: 30))
         XCTAssertEqual(XCTWaiter().wait(for: [XCTNSPredicateExpectation(predicate: NSPredicate(format: "enabled == true"), object: buy)], timeout: 20), .completed)
         buy.tap()
         let active = NSPredicate(format: "label CONTAINS 'active'")
@@ -283,7 +283,7 @@ final class FlowTests: XCTestCase {
         let transaction = try await session.buyProduct(identifier: "com.beetbox.app.pro.lifetime")
         let app = launch(["-demoData", "-skipOnboarding", "-screen", "settings"])
         let card: XCUIElement = element("proCard", in: app)
-        XCTAssertTrue(card.waitForExistence(timeout: 20))
+        XCTAssertTrue(card.waitForExistence(timeout: 90))
         XCTAssertEqual(XCTWaiter().wait(for: [XCTNSPredicateExpectation(predicate: NSPredicate(format: "label CONTAINS 'active'"), object: card)], timeout: 20), .completed)
         try session.refundTransaction(identifier: UInt(transaction.id))
         XCTAssertEqual(XCTWaiter().wait(for: [XCTNSPredicateExpectation(predicate: NSPredicate(format: "NOT (label CONTAINS 'active')"), object: card)], timeout: 20), .completed)

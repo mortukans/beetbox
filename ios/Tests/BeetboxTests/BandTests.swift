@@ -79,6 +79,8 @@ final class BandTests: XCTestCase {
         try await playSome()
         let before: Double = model.renderedBeat
         NotificationCenter.default.post(name: AVAudioSession.mediaServicesWereResetNotification, object: AVAudioSession.sharedInstance())
+        // The band never says that it stopped, only its clock is empty until the new engine runs.
+        try await wait("the old engine is gone") { self.model.audibleBeat == nil }
         try await playsAgain(after: before)
     }
 
