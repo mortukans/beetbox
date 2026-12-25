@@ -14,7 +14,7 @@ struct GardensPage: View {
                 ForEach(GardenID.allCases) { garden in
                     // The time is read again every minute, so an ended visit closes the door by itself.
                     TimelineView(.everyMinute) { timeline in
-                        GardenCard(garden: garden, status: status(of: garden, now: timeline.date)) { open(garden) }
+                        GardenCard(garden: garden, status: status(of: garden, now: max(timeline.date, Date()))) { open(garden) }
                     }
                 }
             }
