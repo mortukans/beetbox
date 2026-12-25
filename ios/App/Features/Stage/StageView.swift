@@ -81,7 +81,8 @@ struct StageView: View {
 
     /// Only when the sheet is really gone, not when the paywall covers it for a moment.
     private func resultClosed() {
-        model.setActive(true)
+        // Closed while an ad was still loading: the band comes back when the ad is over.
+        if !app.isEarning { model.setActive(true) }
         if app.settings.ageBracket == .sixteenOrOlder && ReviewPrompter().recordWinAndShouldAsk(threshold: 2) { requestReview() }
     }
 

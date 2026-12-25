@@ -47,6 +47,7 @@ struct SaveMixSheet: View {
         .presentationDetents([.height(hasSpot ? 366 : 420), .large])
         .presentationDragIndicator(.visible)
         .flatSheet()
+        .interactiveDismissDisabled(isBusy)
         .noticeAlert($notice)
         .onAppear {
             guard mix == nil else { return }

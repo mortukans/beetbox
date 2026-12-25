@@ -168,6 +168,7 @@ struct UnlockSheet: View {
         .presentationDetents([.height(505), .large])
         .presentationDragIndicator(.visible)
         .flatSheet()
+        .interactiveDismissDisabled(isBusy)
         .noticeAlert($notice)
         .onChange(of: store.isPro) { _, isPro in
             guard isPro else { return }

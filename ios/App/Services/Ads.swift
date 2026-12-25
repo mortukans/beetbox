@@ -31,10 +31,13 @@ final class Ads: NSObject {
     @ObservationIgnored private var isPro = false
     @ObservationIgnored private let defaults = UserDefaults.standard
     @ObservationIgnored private var onDismiss: (() -> Void)?
+    @ObservationIgnored private var didFailToPresent = false
 
     #if canImport(GoogleMobileAds)
     @ObservationIgnored private var interstitial: InterstitialAd?
     @ObservationIgnored private var rewarded: RewardedAd?
+    @ObservationIgnored private var interstitialLoadedAt = Date.distantPast
+    @ObservationIgnored private var rewardedLoadedAt = Date.distantPast
     #endif
 
     private enum Key {
@@ -176,6 +179,7 @@ final class Ads: NSObject {
     func recordActionAndMaybeShowInterstitial(then: @escaping () -> Void = {}) {
         defaults.set(defaults.integer(forKey: Key.actions) + 1, forKey: Key.actions)
         #if canImport(GoogleMobileAds)
+        if Self.isTooOld(interstitialLoadedAt) { interstitial = nil }
         guard canShowAds, currentPolicy().allowsInterstitial(now: Date(), isPro: isPro),
               let ad = interstitial, let controller = Self.topController() else {
             // A load that failed earlier (no network, no fill) gets another chance here.
@@ -221,7 +225,10 @@ final class Ads: NSObject {
         let asked: AgeBracket? = bracket
         let loaded = try? await InterstitialAd.load(with: AppConfig.AdUnit.interstitial, request: Request())
         // An ad that was requested for the other age group is not kept.
-        if asked == bracket { interstitial = loaded }
+        if asked == bracket {
+            interstitial = loaded
+            interstitialLoadedAt = Date()
+        }
     }
 
     private func loadRewarded() async {
@@ -230,33 +237,42 @@ final class Ads: NSObject {
         let loaded = try? await RewardedAd.load(with: AppConfig.AdUnit.rewarded, request: Request())
         guard asked == bracket else { return }
         rewarded = loaded
+        rewardedLoadedAt = Date()
         rewardedReady = rewarded != nil
     }
     #endif
 
     // MARK: Rewarded
 
-    /// Shows a rewarded ad. Returns true only when the reward was earned.
-    func showRewarded() async -> Bool {
+    /// Shows a rewarded ad and says how it ended.
+    /// - Parameter mayShow: asked again when the ad is there, because loading takes time and the person may have moved on.
+    func showRewarded(mayShow: @MainActor () -> Bool) async -> RewardOutcome {
         #if canImport(GoogleMobileAds)
+        if Self.isTooOld(rewardedLoadedAt) { rewarded = nil }
         if rewarded == nil { await loadRewarded() }
-        guard let ad = rewarded, let controller = Self.topController() else { return false }
+        guard let ad = rewarded, let controller = Self.topController() else { return .noAd }
+        guard mayShow() else { return .closedEarly }
         rewarded = nil
         rewardedReady = false
+        didFailToPresent = false
         var earned = false
         await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
             onDismiss = { continuation.resume() }
             ad.fullScreenContentDelegate = self
             ad.present(from: controller) { earned = true }
         }
+        let failed: Bool = didFailToPresent
         Task { await loadRewarded() }
-        return earned
+        return earned ? .earned : failed ? .noAd : .closedEarly
         #else
-        return false
+        return .noAd
         #endif
     }
 
     // MARK: Helpers
+
+    /// Google drops loaded ads after an hour. Somebody who plays longer than that would get an error instead of the reward.
+    nonisolated static func isTooOld(_ loadedAt: Date, now: Date = Date()) -> Bool { abs(now.timeIntervalSince(loadedAt)) > 55 * 60 }
 
     static func topController() -> UIViewController? {
         let scene = UIApplication.shared.connectedScenes
@@ -281,6 +297,7 @@ final class Ads: NSObject {
 extension Ads: FullScreenContentDelegate {
     func adDidDismissFullScreenContent(_ ad: FullScreenPresentingAd) { finishFullScreen() }
     func ad(_ ad: FullScreenPresentingAd, didFailToPresentFullScreenContentWithError error: Error) {
+        didFailToPresent = true
         finishFullScreen()
     }
 }

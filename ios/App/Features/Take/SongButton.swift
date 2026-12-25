@@ -21,6 +21,7 @@ struct SongButton: View {
     @Environment(Store.self) private var store
     @State private var work: Work = .idle
     @State private var asksForAd = false
+    @State private var isEarning = false
     @State private var notice: Notice?
     @State private var task: Task<Void, Never>?
 
@@ -41,6 +42,7 @@ struct SongButton: View {
                 Button("Cancel", role: .cancel) {}
             }
             .noticeAlert($notice)
+            .interactiveDismissDisabled(isEarning)
             .onDisappear { task?.cancel() }
     }
 
@@ -49,9 +51,10 @@ struct SongButton: View {
         switch work {
         case .idle:
             Button { if isAllowed { render() } else { asksForAd = true } } label: {
-                ButtonLabel(title: "Make a song file", icon: isAllowed ? "audio" : "lock")
+                if isEarning { ProgressView() } else { ButtonLabel(title: "Make a song file", icon: isAllowed ? "audio" : "lock") }
             }
             .buttonStyle(ClayButtonStyle(kind: .plain))
+            .disabled(isEarning)
             .accessibilityIdentifier("makeSong")
         case .rendering(let part):
             HStack(spacing: 14) {
@@ -68,8 +71,11 @@ struct SongButton: View {
     }
 
     private func earn() {
+        isEarning = true
         Task {
-            switch await app.earn(.song) {
+            let outcome: RewardOutcome = await app.earn(.song)
+            isEarning = false
+            switch outcome {
             case .earned: render()
             case .closedEarly: break
             case .noAd: notice = .noAd

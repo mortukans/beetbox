@@ -209,7 +209,10 @@ final class AppServices {
         // On the stage nobody may have been asked yet, and without an age there is no ad.
         if settings.ageBracket == nil { await askForAge() }
         guard settings.ageBracket != nil else { return .noAd }
+        // One ad at a time, however often the button is pressed while it loads.
+        guard !isEarning else { return .closedEarly }
         isEarning = true
+        let place: StageModel? = stage
         stage?.setActive(false)
         defer {
             isEarning = false
@@ -219,8 +222,12 @@ final class AppServices {
         // Give the music a moment to fade.
         if stage != nil { try? await Task.sleep(for: .milliseconds(200)) }
         await startAds()
-        let wasReady: Bool = ads.rewardedReady
-        guard await ads.showRewarded() else { return wasReady ? .closedEarly : .noAd }
+        // Never above music or the paywall: whoever went somewhere else in the meantime is left alone.
+        let outcome: RewardOutcome = await ads.showRewarded { [weak self] in
+            guard let self else { return false }
+            return self.stage === place && !self.isGateOpen
+        }
+        guard outcome == .earned else { return outcome }
         switch reward {
         case .greenhouse: settings.passEnds = Date().addingTimeInterval(Access.passDuration)
         case .mixSlot: settings.extraMixes += 1
