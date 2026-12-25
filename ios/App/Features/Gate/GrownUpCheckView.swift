@@ -27,8 +27,10 @@ struct GrownUpCheckView: View {
             Text("Ask a grown-up")
                 .font(Theme.display(28, .bold, relativeTo: .largeTitle))
                 .foregroundStyle(Theme.ink)
+                .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)
             Text("This part is for grown-ups. Solve the sum to go on.").font(.callout).foregroundStyle(Theme.inkSoft)
+                .fixedSize(horizontal: false, vertical: true)
             sum.padding(.bottom, 10)
             Button { verify() } label: { Text("Continue") }
                 .buttonStyle(ClayButtonStyle())
@@ -42,6 +44,7 @@ struct GrownUpCheckView: View {
         .padding(.horizontal, Theme.margin)
         .padding(.top, 5)
         .padding(.bottom, 12)
+        .fillsOrScrolls()
         .onAppear { isTyping = true }
     }
 

@@ -118,6 +118,7 @@ private struct ProCard: View {
         }
         .foregroundStyle(Theme.soil)
         .multilineTextAlignment(.leading)
+        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
         .padding(.horizontal, 16)
         .frame(minHeight: 84)
         .background(Theme.corn, in: RoundedRectangle(cornerRadius: Theme.cardRadius, style: .continuous))

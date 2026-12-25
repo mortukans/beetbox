@@ -62,8 +62,10 @@ private struct DiaryLeaf: View {
                 Text(verbatim: isFound ? ComboText(combo.id).name : "?")
                     .font(Theme.display(14, .medium, relativeTo: .footnote))
                     .foregroundStyle(isFound ? Theme.ink : Theme.inkSoft)
-                    .lineLimit(1)
+                    .lineLimit(2)
+                    .multilineTextAlignment(.center)
                     .minimumScaleFactor(0.7)
+                    .dynamicTypeSize(...DynamicTypeSize.accessibility2)
             }
             .contentShape(Rectangle())
         }

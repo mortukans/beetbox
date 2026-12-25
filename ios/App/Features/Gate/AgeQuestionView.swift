@@ -15,6 +15,7 @@ struct AgeQuestionView: View {
             Text("When were you born?")
                 .font(Theme.display(30, .bold, relativeTo: .largeTitle))
                 .foregroundStyle(Theme.ink)
+                .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)
             Text("Turn the wheel to your year. Beetbox remembers only an age group, not the year.")
                 .font(.callout)
@@ -30,6 +31,7 @@ struct AgeQuestionView: View {
         .multilineTextAlignment(.center)
         .padding(.horizontal, Theme.margin)
         .padding(.bottom, 16)
+        .fillsOrScrolls()
     }
 
     private var wheel: some View {
@@ -42,8 +44,10 @@ struct AgeQuestionView: View {
         }
         .pickerStyle(.wheel)
         .frame(height: 210)
+        // The rows of the system wheel do not grow, larger years would lie on top of each other.
+        .dynamicTypeSize(...DynamicTypeSize.xxLarge)
         // The band of the design. The system lays its own light grey one on top.
-        .background { RoundedRectangle(cornerRadius: 10, style: .continuous).fill(Theme.sunken).frame(height: 34).padding(.horizontal, 9) }
+        .background { RoundedRectangle(cornerRadius: 10, style: .continuous).fill(Theme.sunken.opacity(0.7)).frame(height: 34).padding(.horizontal, 9) }
         .card()
         .accessibilityIdentifier("yearWheel")
     }

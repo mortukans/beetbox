@@ -39,6 +39,7 @@ struct StageControls: View {
                 .foregroundStyle(Theme.cream)
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
+                .dynamicTypeSize(...DynamicTypeSize.accessibility1)
                 .padding(.horizontal, 16)
                 .padding(.vertical, 4)
                 .background(Theme.soil.opacity(0.62), in: RoundedRectangle(cornerRadius: 18, style: .continuous))

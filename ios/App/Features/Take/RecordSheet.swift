@@ -9,6 +9,16 @@ struct RecordSheet: View {
 
     var body: some View {
         @Bindable var settings = model.settings
+        ScrollView {
+            choices(length: $settings.takeLength)
+        }
+        .scrollBounceBehavior(.basedOnSize)
+        .presentationDetents([.height(411), .large])
+        .presentationDragIndicator(.visible)
+        .flatSheet()
+    }
+
+    private func choices(length selected: Binding<TakeLength>) -> some View {
         VStack(spacing: 18) {
             Text("Record the band")
                 .font(Theme.display(26, .bold, relativeTo: .title))
@@ -20,7 +30,7 @@ struct RecordSheet: View {
                 .fixedSize(horizontal: false, vertical: true)
             HStack(spacing: 10) {
                 ForEach(TakeLength.allCases) { length in
-                    LengthButton(length: length, isOn: settings.takeLength == length) { settings.takeLength = length }
+                    LengthButton(length: length, isOn: selected.wrappedValue == length) { selected.wrappedValue = length }
                 }
             }
             Button { begin(withFilm: true) } label: { ButtonLabel(title: "Record a film", icon: "video") }
@@ -34,10 +44,6 @@ struct RecordSheet: View {
         .padding(.horizontal, Theme.margin)
         .padding(.top, 30)
         .padding(.bottom, 12)
-        .frame(maxHeight: .infinity, alignment: .top)
-        .presentationDetents([.height(411), .large])
-        .presentationDragIndicator(.visible)
-        .flatSheet()
     }
 
     private func begin(withFilm: Bool) {

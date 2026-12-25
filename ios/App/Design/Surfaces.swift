@@ -10,6 +10,13 @@ extension View {
         )
     }
 
+    /// Fills the screen as designed, and scrolls when a small phone or large text needs more room.
+    func fillsOrScrolls() -> some View {
+        GeometryReader { proxy in
+            ScrollView { self.frame(maxWidth: .infinity, minHeight: proxy.size.height) }.scrollBounceBehavior(.basedOnSize)
+        }
+    }
+
     /// Opaque sheet in the page colour. The system default may be glass, depending on the iOS version and the SDK.
     func flatSheet() -> some View {
         presentationBackground(Theme.canvas).presentationCornerRadius(32)

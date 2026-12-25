@@ -72,6 +72,9 @@ struct GardenCard: View {
                 .contentShape(Rectangle())
         }
         .buttonStyle(PressStyle())
+        // The card keeps its height, so its words may only grow as far as they fit.
+        .minimumScaleFactor(0.7)
+        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(.isButton)
         .accessibilityIdentifier("garden_\(garden.rawValue)")

@@ -104,6 +104,7 @@ private struct MixRow: View {
                             .font(Theme.display(18, .semibold, relativeTo: .headline))
                             .foregroundStyle(Theme.ink)
                             .lineLimit(1)
+                            .minimumScaleFactor(0.7)
                         MixFaces(mix: item.mix)
                         Text(verbatim: item.createdAt.formatted(date: .abbreviated, time: .omitted)).font(.caption).foregroundStyle(Theme.inkSoft)
                     }
@@ -133,6 +134,14 @@ struct ShareMixSheet: View {
     let item: MixItem
 
     var body: some View {
+        ScrollView { content }
+            .scrollBounceBehavior(.basedOnSize)
+            .presentationDetents([.height(330), .large])
+            .presentationDragIndicator(.visible)
+            .flatSheet()
+    }
+
+    private var content: some View {
         VStack(spacing: 16) {
             Text(verbatim: item.name)
                 .font(Theme.display(26, .bold, relativeTo: .title))
@@ -149,8 +158,5 @@ struct ShareMixSheet: View {
         .padding(.horizontal, Theme.margin)
         .padding(.top, 30)
         .padding(.bottom, 12)
-        .presentationDetents([.height(330), .large])
-        .presentationDragIndicator(.visible)
-        .flatSheet()
     }
 }
