@@ -13,6 +13,9 @@ struct PaywallView: View {
     @State private var isBuying = false
     @State private var notice: Notice?
 
+    /// iPhone SE: a lower picture and tighter lines, so the buy button and the renewal rule are seen without scrolling.
+    private let isShort: Bool = UIScreen.main.bounds.height < 700
+
     init(close: @escaping () -> Void) { self.close = close }
 
     var body: some View {
@@ -23,14 +26,14 @@ struct PaywallView: View {
                     Image("paywall_band")
                         .resizable()
                         .scaledToFill()
-                        .frame(height: 244)
+                        .frame(height: isShort ? 118 : 244)
                         .frame(maxWidth: .infinity)
                         .clipped()
                         .overlay(alignment: .bottom) {
                             LinearGradient(colors: [Theme.canvas.opacity(0), Theme.canvas], startPoint: .top, endPoint: .bottom).frame(height: 60)
                         }
                         .accessibilityHidden(true)
-                    VStack(alignment: .leading, spacing: 14) {
+                    VStack(alignment: .leading, spacing: isShort ? 8 : 14) {
                         Text("The whole garden")
                             .font(Theme.display(32, .bold, relativeTo: .largeTitle))
                             .foregroundStyle(Theme.ink)
@@ -59,7 +62,7 @@ struct PaywallView: View {
     }
 
     private var benefits: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: isShort ? 4 : 10) {
             BenefitRow(icon: "garden", text: "Greenhouse and all of Night Soil")
             BenefitRow(icon: "mixes", text: "As many mixes as you like")
             BenefitRow(icon: "audio", text: "Every mix as a song file")
@@ -84,7 +87,7 @@ struct PaywallView: View {
             .frame(maxWidth: .infinity, minHeight: 140)
             .card()
         } else {
-            VStack(spacing: 12) {
+            VStack(spacing: isShort ? 9 : 12) {
                 if let product = store.yearly {
                     PlanRow(title: "Yearly", price: "\(product.displayPrice) per year", note: yearlyNote, isOn: plan == .yearly) { plan = .yearly }
                 }
