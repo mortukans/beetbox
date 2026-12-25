@@ -65,7 +65,7 @@ shots() { # label, device types
   newsim "$@"
   runtests "shots-$1" $T/testStages $T/testMoments $T/testHome; pictures "shots-$1" "$W/screens/$1"
   xcrun simctl ui "$UDID" appearance dark
-  runtests "dark-$1" $T/testHome; pictures "dark-$1" "$W/screens/$1-dark"
+  TEST_RUNNER_SHOT_DARK=1 runtests "dark-$1" $T/testHome; pictures "dark-$1" "$W/screens/$1-dark"
 }
 has shots-pro && shots pro $PRO
 has shots-se && shots se $SE

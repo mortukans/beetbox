@@ -25,11 +25,10 @@ final class ScreenshotTests: XCTestCase {
     }
 
     @MainActor
-    private func shoot(_ name: String, screen: String, dark: Bool = false, extra: [String] = [], wait: TimeInterval = 2.5,
+    private func shoot(_ name: String, screen: String, extra: [String] = [], wait: TimeInterval = 2.5,
                        prepare: (@MainActor (XCUIApplication) -> Void)? = nil) {
         let environment = ProcessInfo.processInfo.environment
         let app = XCUIApplication()
-        XCUIDevice.shared.appearance = dark ? .dark : .light
         app.launchArguments = ["-demoData", "-noAds", "-screen", screen] + extra
         if !extra.contains("-AppleLanguages") {
             app.launchArguments += ["-AppleLanguages", "(\(environment["SHOT_LANGUAGE"] ?? "en"))", "-AppleLocale", environment["SHOT_LOCALE"] ?? "en_US"]
@@ -97,13 +96,12 @@ final class ScreenshotTests: XCTestCase {
     @MainActor
     func testHome() {
         let free = ["-skipOnboarding", "-forceFree", "-noPass"]
-        for dark in [false, true] {
-            let end: String = dark ? "_dark" : ""
-            shoot("08_gardens" + end, screen: "gardens", dark: dark, extra: free)
-            shoot("09_my_mixes" + end, screen: "mixes", dark: dark, extra: free)
-            shoot("10_diary" + end, screen: "diary", dark: dark, extra: free)
-            shoot("17_paywall" + end, screen: "paywall", dark: dark, extra: free, wait: 4)
-        }
+        // Dark mode is switched on from outside (`simctl ui appearance dark`), here it only changes the names.
+        let end: String = ProcessInfo.processInfo.environment["SHOT_DARK"] == nil ? "" : "_dark"
+        shoot("08_gardens" + end, screen: "gardens", extra: free)
+        shoot("09_my_mixes" + end, screen: "mixes", extra: free)
+        shoot("10_diary" + end, screen: "diary", extra: free)
+        shoot("17_paywall" + end, screen: "paywall", extra: free, wait: 4)
         shoot("11_diary_page", screen: "diary", extra: free, wait: 1) { app in self.tap("page_morning_1", in: app) }
         shoot("18_settings", screen: "settings", extra: free)
         shoot("19_visit_greenhouse", screen: "gardens", extra: free, wait: 1) { app in self.tap("garden_greenhouse", in: app) }
