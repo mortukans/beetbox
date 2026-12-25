@@ -34,7 +34,8 @@ struct MixesPage: View {
                     }
                 }
                 .padding(.horizontal, Theme.margin)
-                .padding(.vertical, 14)
+                .padding(.top, 5)
+                .padding(.bottom, 14)
             }
             // The list ends 24 points above an ad.
             if !app.library.items.isEmpty { AdBanner() }
@@ -117,7 +118,7 @@ private struct MixRow: View {
                 Button(action: share) { Text("Make a song file") }
                 Button(role: .destructive, action: delete) { Text("Delete") }
             } label: {
-                Image(systemName: "ellipsis").font(.title3.weight(.bold)).foregroundStyle(Theme.inkSoft).frame(width: 44, height: 44)
+                Image(systemName: "ellipsis").font(.title.weight(.bold)).foregroundStyle(Theme.inkSoft).frame(width: 44, height: 44)
             }
             .accessibilityLabel(Text("More for \(item.name)"))
             .accessibilityIdentifier("mixMenu")

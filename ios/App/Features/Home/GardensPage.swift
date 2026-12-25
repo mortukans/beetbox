@@ -19,7 +19,8 @@ struct GardensPage: View {
                 }
             }
             .padding(.horizontal, Theme.margin)
-            .padding(.vertical, 14)
+            .padding(.top, 5)
+            .padding(.bottom, 14)
         }
         .sheet(isPresented: $showsUnlock) {
             UnlockSheet { enter(.greenhouse) }

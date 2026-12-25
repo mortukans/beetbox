@@ -17,12 +17,13 @@ struct DiaryPage: View {
         VStack(spacing: 0) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
-                    PageTitle(title: "Garden diary")
+                    PageTitle(title: "Garden diary").padding(.bottom, -6)
                     Text("\(found) of 9 pages found").font(.callout).foregroundStyle(Theme.inkSoft).accessibilityIdentifier("diaryCount")
                     ForEach(GardenID.allCases) { garden in section(garden) }
                 }
                 .padding(.horizontal, Theme.margin)
-                .padding(.vertical, 14)
+                .padding(.top, 5)
+                .padding(.bottom, 14)
             }
             AdBanner()
         }
@@ -36,7 +37,6 @@ struct DiaryPage: View {
             Text(verbatim: garden.title)
                 .font(Theme.display(20, .semibold, relativeTo: .title3))
                 .foregroundStyle(Theme.ink)
-                .padding(.top, 8)
                 .accessibilityAddTraits(.isHeader)
             LazyVGrid(columns: columns, spacing: 12) {
                 ForEach(Combo.combos(in: garden)) { combo in

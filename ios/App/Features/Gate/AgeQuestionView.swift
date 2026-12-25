@@ -35,13 +35,15 @@ struct AgeQuestionView: View {
     private var wheel: some View {
         Picker("Year of birth", selection: $year) {
             // Nothing is chosen at the start, so nobody can just tap through.
-            Text(verbatim: "– – – –").tag(0)
+            Text(verbatim: "– – – –").font(Theme.display(24, .semibold)).tag(0)
             ForEach(years, id: \.self) { year in
                 Text(verbatim: String(year)).font(Theme.display(24, .semibold)).tag(year)
             }
         }
         .pickerStyle(.wheel)
         .frame(height: 210)
+        // The band of the design. The system lays its own light grey one on top.
+        .background { RoundedRectangle(cornerRadius: 10, style: .continuous).fill(Theme.sunken).frame(height: 34).padding(.horizontal, 9) }
         .card()
         .accessibilityIdentifier("yearWheel")
     }

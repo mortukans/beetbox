@@ -20,7 +20,8 @@ struct SettingsPage: View {
                 Text("Beetbox \(version)").font(.footnote).foregroundStyle(Theme.inkSoft).padding(.horizontal, 4).padding(.bottom, 20)
             }
             .padding(.horizontal, Theme.margin)
-            .padding(.vertical, 14)
+            .padding(.top, 5)
+            .padding(.bottom, 14)
         }
         .manageSubscriptionsSheet(isPresented: $managesSubscription)
         .onChange(of: app.settings.haptics) { _, isOn in app.haptics.isOn = isOn }
@@ -75,12 +76,12 @@ struct SettingsPage: View {
             line(icon: "terms", title: "Terms") { app.openLink(AppConfig.termsURL, with: openURL) }
             line(icon: "restore", title: "Restore purchases") { app.open(.restore) }
             if let mail = Self.mailURL { line(icon: "mail", title: "Help and contact") { app.openLink(mail, with: openURL) } }
-            if let review = Self.reviewURL { line(icon: "star", title: "Rate Beetbox") { app.openLink(review, with: openURL) } }
+            if let review = Self.reviewURL { line(icon: "star", title: "Rate Beetbox", isLast: true) { app.openLink(review, with: openURL) } }
         }
     }
 
-    private func line(icon: String, title: LocalizedStringKey, action: @escaping () -> Void) -> some View {
-        Button(action: action) { SettingsLine(icon: icon, title: title) }.buttonStyle(.plain)
+    private func line(icon: String, title: LocalizedStringKey, isLast: Bool = false, action: @escaping () -> Void) -> some View {
+        Button(action: action) { SettingsLine(icon: icon, title: title, isLast: isLast) }.buttonStyle(.plain)
     }
 
     // MARK: Values
@@ -144,16 +145,18 @@ struct SettingsGroup<Content: View>: View {
 struct SettingsLine: View {
     let icon: String
     let title: LocalizedStringKey
+    var isLast = false
 
     var body: some View {
         HStack(spacing: 12) {
             Icon(icon, size: 24).foregroundStyle(Theme.link)
             Text(title).font(.callout.weight(.medium)).foregroundStyle(Theme.ink).multilineTextAlignment(.leading)
             Spacer(minLength: 8)
-            Icon("chevron", size: 16).foregroundStyle(Theme.inkSoft)
+            Icon("chevron", size: 16).foregroundStyle(Theme.link)
         }
         .padding(.horizontal, 16)
         .frame(minHeight: 52)
+        .overlay(alignment: .bottom) { if !isLast { Theme.line.frame(height: 1).padding(.leading, 52) } }
         .contentShape(Rectangle())
     }
 }
@@ -185,7 +188,7 @@ struct ClayToggleStyle: ToggleStyle {
             configuration.label
             Spacer(minLength: 12)
             Capsule()
-                .fill(configuration.isOn ? Theme.leaf : Theme.sunken)
+                .fill(configuration.isOn ? Theme.leaf : Theme.line)
                 .frame(width: 51, height: 31)
                 .overlay(alignment: configuration.isOn ? .trailing : .leading) {
                     Circle().fill(.white).shadow(color: .black.opacity(0.15), radius: 2, y: 1).padding(2)

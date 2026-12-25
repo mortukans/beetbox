@@ -40,7 +40,8 @@ struct GrownUpCheckView: View {
         }
         .multilineTextAlignment(.center)
         .padding(.horizontal, Theme.margin)
-        .padding(.vertical, 12)
+        .padding(.top, 5)
+        .padding(.bottom, 12)
         .onAppear { isTyping = true }
     }
 
