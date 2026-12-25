@@ -1,11 +1,11 @@
 #!/bin/bash
 # Runs on the owner's Mac mini when a commit is pushed to refs/heads/mac-test/<name>.
-# On GitHub .github/workflows/checks.yml runs every part on its own machine (PART).
+# A plus joins parts that share a machine. On GitHub .github/workflows/checks.yml runs every part on its own machine (PART).
 # Line 1 of .github/mac-part.txt: which parts run: core unit flow shots-pro shots-se shots-max xxl languages films. Line 2 (optional): only these unit tests or films.
 # Uses only simulators made here (by ID) and deletes them at the end. The results are public.
 set -uo pipefail
 cd "$(dirname "$0")/../ios" || exit 1
-PARTS=" ${PART:-$(head -1 ../.github/mac-part.txt)} "
+PARTS=" ${PART:-$(head -1 ../.github/mac-part.txt)} "; PARTS="${PARTS//+/ }"
 ONLY=$(sed -n 2p ../.github/mac-part.txt)
 OUT="${RESULTS_DIR:?}"; BUNDLE=com.beetbox.app; FAILED=""; CREATED=()
 mkdir -p "$OUT/logs"
