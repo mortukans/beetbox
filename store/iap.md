@@ -3,11 +3,11 @@ Subscription group: **Beetbox Pro** (one group, both subscriptions on level 1).
 
 | Reference name | Product ID | Type | US price | Trial |
 |---|---|---|---|---|
-| Pro monthly | `com.beetbox.app.pro.monthly` | Auto-renewable, 1 month | $2.99 | none |
-| Pro yearly | `com.beetbox.app.pro.yearly` | Auto-renewable, 1 year | $14.99 | 7 days free, new subscribers, all regions |
-| Pro lifetime | `com.beetbox.app.pro.lifetime` | Non-consumable | $29.99 | none |
+| Pro monthly | `com.beetbox.app.pro.monthly` | Auto-renewable, 1 month | $9.99 | none |
+| Pro yearly | `com.beetbox.app.pro.yearly` | Auto-renewable, 1 year | $49.99 | 7 days free, new subscribers, all regions |
+| Pro lifetime | `com.beetbox.app.pro.lifetime` | Non-consumable | $99.99 | none |
 
-Let App Store Connect calculate the other storefronts, then set Latvia and Germany to 2.99, 14.99 and 29.99 EUR. Family Sharing: **on** for yearly and lifetime. This is a family app and it is a strong argument. It cannot be switched off again.
+Prices set by the owner on 2026-12-25: 9.99 / 49.99 / 99.99. Base territory USA, App Store Connect equalises the rest. Family Sharing: **on** for yearly and lifetime. This is a family app and it is a strong argument. It cannot be switched off again.
 
 ## Display names (30) and descriptions (45)
 | Locale | monthly | yearly | lifetime |

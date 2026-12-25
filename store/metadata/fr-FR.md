@@ -12,7 +12,7 @@ Posez une graine en terre et un légume chanteur surgit en rythme. Tout s’acco
 ## Keywords (97/100)
 beat,maker,boucle,mixeur,rythme,chanson,son,mix,lofi,synthe,funk,drum,famille,jouet,jardin,legume
 
-## Description (2574/4000)
+## Description (2589/4000)
 Plantez une graine. Une mesure plus tard, un légume sort de terre et chante. Plantez-en un autre. Il s’accorde, car ici tout s’accorde toujours.
 
 Beetbox est un jouet musical pour tout le monde. Pas besoin de lire les notes, de tenir le rythme ni de savoir ce qu’est un synthé.
@@ -53,12 +53,12 @@ BEETBOX PRO
 Tous les jardins, tous les légumes, mix illimités, chaque mix en fichier audio, films sans notre marque, aucune pub. Au mois, à l’année avec 7 jours gratuits, ou en un seul paiement. Les abonnements se renouvellent jusqu’à résiliation, possible à tout moment dans votre compte Apple.
 
 POUR TOUS LES ÂGES
-Pas de chat, pas de compte, pas de profil. Nous demandons une fois l’année de naissance et ne gardons que la tranche d’âge. Avant 16 ans : réglages publicitaires pour enfants, pas de demande de suivi, et une question pour adultes avant les achats et les liens.
+Pas de chat, pas de compte, pas de profil. Nous demandons une fois l’année de naissance et ne gardons que la tranche d’âge. Publicités adaptées aux enfants pour tous, jamais de demande de suivi, et avant 16 ans une question pour adultes avant les achats et les liens.
 
 Tous les personnages et tous les sons ont été créés pour Beetbox.
 
 Conditions : https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
-Confidentialité : https://example.com/beetbox/privacy.html
+Confidentialité : https://mortukans.github.io/beetbox/privacy.html
 
 ## What's new (78)
 La première récolte : trois jardins, huit légumes, 72 boucles et neuf secrets.

@@ -12,9 +12,11 @@ import argparse, base64, io, os, sys
 from PIL import Image
 from playwright.sync_api import sync_playwright
 H = os.path.dirname(os.path.abspath(__file__)); D = os.path.normpath(H+'/../../design'); sys.path.insert(0, D+'/src')
+if os.name == 'nt':  # file:// URLs need /D:/... on Windows
+    H = H.replace('\\', '/'); D = D.replace('\\', '/')
 import compose as rig          # design/src/compose.py puts a vegetable together from its layers
 ap = argparse.ArgumentParser(); ap.add_argument('--captures'); ap.add_argument('--lang', choices=['en', 'de']); ap.add_argument('--png', action='store_true', help='PNG instead of JPEG'); o = ap.parse_args()
-CHROME = os.environ.get('CHROME') or next((p for p in ['/usr/bin/google-chrome', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'] if os.path.exists(p)), None)
+CHROME = os.environ.get('CHROME') or next((p for p in ['/usr/bin/google-chrome', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', 'C:/Program Files/Google/Chrome/Application/chrome.exe'] if os.path.exists(p)), None)
 LOC = dict(en='en-US', de='de-DE'); L = 'en'; missing = set()
 T = dict(en=[('Plant a seed.<br>Hear it sing.', 'Everything always sounds good together'), ('Meet the band', 'Eight vegetables, eight jobs'), ('Water them.<br>Wait for the drop.', 'Build up, hold your breath, jump'), ('Slow beats<br>by moonlight', 'Night Soil, 84 BPM'), ('Find nine<br>secret shows', 'Each one fills a page in your diary'), ('Neon grows in<br>the Greenhouse', 'Free for a day with one ad, or with Pro'), ('Film your band', 'And never an ad while music plays')],
          de=[('Säen.<br>Und es singt.', 'Hier passt immer alles zusammen'), ('Das ist die Band', 'Acht Gemüse, acht Aufgaben'), ('Gieß die Band.<br>Warte auf den Drop.', 'Spannung, Luft anhalten, springen'), ('Langsame Beats<br>im Mondlicht', 'Nachterde, 84 BPM'), ('Finde neun<br>geheime Shows', 'Jede füllt eine Seite im Tagebuch'), ('Neon wächst im<br>Gewächshaus', 'Einen Tag frei mit einer Werbung oder mit Pro'), ('Film deine Band', 'Und nie Werbung, während Musik läuft')])

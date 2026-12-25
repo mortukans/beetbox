@@ -25,5 +25,5 @@ for l,m in M.items():
     d=f'{H}/../fastlane/'+('metadata_not_in_app_store_connect' if l=='lv' else 'metadata')+f'/{l}'; os.makedirs(d,exist_ok=True)
     for f,v in dict(name=m['name'],subtitle=m['subtitle'],promotional_text=m['promo'],keywords=m['keywords'],description=m['desc'],release_notes=m['new'],privacy_url=PRIV,support_url=PRIV.replace('privacy','support'),marketing_url=PRIV.replace('privacy.html','')).items(): open(f'{d}/{f}.txt','w').write(v+'\n')
 r=f'{H}/../fastlane/metadata'
-for f,v in dict(primary_category='MUSIC',secondary_category='ENTERTAINMENT',copyright='2027 TODO(owner)').items(): open(f'{r}/{f}.txt','w').write(v+'\n')
+for f,v in dict(primary_category='MUSIC',secondary_category='ENTERTAINMENT',copyright='2026 Martins Mortukans').items(): open(f'{r}/{f}.txt','w').write(v+'\n')
 print('\n'.join('FAIL '+b for b in bad) or 'All limits and rules pass'); sys.exit(bool(bad))

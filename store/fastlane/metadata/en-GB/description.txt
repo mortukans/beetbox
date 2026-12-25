@@ -38,9 +38,9 @@ BEETBOX PRO
 All gardens, all vegetables, unlimited mixes, every mix as a song file, films without our mark, no ads. Monthly, yearly with a 7-day free trial, or one payment for life. Subscriptions renew until cancelled. You can cancel any time in your Apple account.
 
 FOR ALL AGES
-No chat, no accounts, no profiles. We ask once for a year of birth and keep only the age group. People under 16 get child-safe ad settings, no tracking question, and a grown-up check before purchases and links.
+No chat, no accounts, no profiles. We ask once for a year of birth and keep only the age group. Ads are child-safe for everyone, there is never a tracking question, and under 16 a grown-up check comes before purchases and links.
 
 All characters and all sounds were made for Beetbox.
 
 Terms: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
-Privacy: https://example.com/beetbox/privacy.html
+Privacy: https://mortukans.github.io/beetbox/privacy.html

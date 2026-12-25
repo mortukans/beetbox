@@ -12,7 +12,7 @@ Coloque uma semente na terra e um legume cantor salta no ritmo. Tudo sempre comb
 ## Keywords (97/100)
 beat,maker,loop,mixer,ritmo,criar,som,mix,lofi,sintetizador,funk,bateria,família,brinquedo,jardim
 
-## Description (2384/4000)
+## Description (2409/4000)
 Plante uma semente. Um compasso depois um legume salta da terra e canta. Plante outra. Combina, porque aqui tudo sempre combina.
 
 Beetbox é um brinquedo musical para todo mundo. Você não precisa ler notas, manter o ritmo nem saber o que é um sintetizador.
@@ -53,12 +53,12 @@ BEETBOX PRO
 Todos os jardins e legumes, mixes sem limite, cada mix como arquivo de som, filmes sem a nossa marca, sem anúncios. Por mês, por ano com 7 dias grátis ou em um pagamento único. As assinaturas se renovam até serem canceladas. Cancele quando quiser na sua conta Apple.
 
 PARA TODAS AS IDADES
-Sem chat, sem contas, sem perfis. Perguntamos uma vez o ano de nascimento e guardamos só a faixa de idade. Antes dos 16: ajustes de anúncios para crianças, sem pergunta de rastreamento e uma conta para adultos antes de compras e links.
+Sem chat, sem contas, sem perfis. Perguntamos uma vez o ano de nascimento e guardamos só a faixa de idade. Anúncios adequados para crianças para todos, nunca uma pergunta de rastreamento e, antes dos 16, uma conta para adultos antes de compras e links.
 
 Todos os personagens e todos os sons foram feitos para o Beetbox.
 
 Termos: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
-Privacidade: https://example.com/beetbox/privacy.html
+Privacidade: https://mortukans.github.io/beetbox/privacy.html
 
 ## What's new (74)
 A primeira colheita: três jardins, oito legumes, 72 loops e nove segredos.

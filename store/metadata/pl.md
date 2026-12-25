@@ -12,7 +12,7 @@ Włóż nasiono do ziemi, a śpiewające warzywo wyskoczy w rytm. Wszystko zawsz
 ## Keywords (98/100)
 beat,maker,loop,mikser,rytm,piosenka,dźwięk,mix,lofi,synth,funk,perkusja,rodzina,zabawka,ogród,jam
 
-## Description (2294/4000)
+## Description (2324/4000)
 Zasiej nasiono. Takt później warzywo wyskakuje z ziemi i śpiewa. Zasiej następne. Pasuje, bo tutaj zawsze wszystko pasuje.
 
 Beetbox to muzyczna zabawka dla każdego. Nie musisz czytać nut, trzymać rytmu ani wiedzieć, czym jest syntezator.
@@ -53,12 +53,12 @@ BEETBOX PRO
 Wszystkie ogrody i warzywa, miksy bez limitu, każdy miks jako plik, filmy bez naszego znaku, zero reklam. Miesięcznie, rocznie z 7 dniami za darmo albo raz na zawsze. Subskrypcje odnawiają się do anulowania. Anulujesz w każdej chwili na koncie Apple.
 
 DLA KAŻDEGO WIEKU
-Bez czatu, kont i profili. Raz pytamy o rok urodzenia i zapisujemy tylko grupę wiekową. Poniżej 16 lat: ustawienia reklam dla dzieci, bez pytania o śledzenie i zadanie dla dorosłych przed zakupami i linkami.
+Bez czatu, kont i profili. Raz pytamy o rok urodzenia i zapisujemy tylko grupę wiekową. Reklamy dla wszystkich w ustawieniach dla dzieci, nigdy pytania o śledzenie, a poniżej 16 lat zadanie dla dorosłych przed zakupami i linkami.
 
 Wszystkie postacie i dźwięki powstały dla Beetbox.
 
 Warunki: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
-Prywatność: https://example.com/beetbox/privacy.html
+Prywatność: https://mortukans.github.io/beetbox/privacy.html
 
 ## What's new (73)
 Pierwsze zbiory: trzy ogrody, osiem warzyw, 72 pętle i dziewięć sekretów.

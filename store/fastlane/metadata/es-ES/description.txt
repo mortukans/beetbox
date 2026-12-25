@@ -38,9 +38,9 @@ BEETBOX PRO
 Todos los jardines, todas las verduras, mezclas sin límite, cada mezcla como archivo de audio, vídeos sin nuestra marca y sin anuncios. Al mes, al año con 7 días gratis o con un solo pago. Las suscripciones se renuevan hasta que las canceles, cuando quieras, en tu cuenta de Apple.
 
 PARA TODAS LAS EDADES
-Sin chat, sin cuentas, sin perfiles. Preguntamos una vez el año de nacimiento y guardamos solo el grupo de edad. Con menos de 16 años: ajustes de anuncios para menores, sin pregunta de rastreo y una pregunta para adultos antes de compras y enlaces.
+Sin chat, sin cuentas, sin perfiles. Preguntamos una vez el año de nacimiento y guardamos solo el grupo de edad. Anuncios aptos para menores para todos, nunca una pregunta de rastreo y, con menos de 16 años, una pregunta para adultos antes de compras y enlaces.
 
 Todos los personajes y todos los sonidos se han hecho para Beetbox.
 
 Condiciones: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
-Privacidad: https://example.com/beetbox/privacy.html
+Privacidad: https://mortukans.github.io/beetbox/privacy.html

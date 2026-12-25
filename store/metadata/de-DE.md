@@ -12,7 +12,7 @@ Leg einen Samen in die Erde und im Takt springt ein singendes Gemüse heraus. Al
 ## Keywords (96/100)
 beat,maker,loop,mixer,rhythmus,song,mix,lofi,synth,funk,drums,familie,spielzeug,garten,klang,jam
 
-## Description (2565/4000)
+## Description (2582/4000)
 Leg einen Samen in die Erde. Einen Takt später springt ein Gemüse heraus und singt. Pflanz noch eins. Es passt, denn hier passt immer alles.
 
 Beetbox ist ein Musikspielzeug für alle. Du musst keine Noten lesen, keinen Takt halten und nicht wissen, was ein Synthesizer ist.
@@ -53,12 +53,12 @@ BEETBOX PRO
 Alle Gärten, alle Gemüse, unbegrenzt viele Mixe, jeder Mix als Songdatei, Filme ohne unser Zeichen, keine Werbung. Monatlich, jährlich mit 7 Tagen gratis oder einmal bezahlen. Abos verlängern sich bis zur Kündigung. Kündigen kannst du jederzeit in deinem Apple Account.
 
 FÜR JEDES ALTER
-Kein Chat, keine Konten, keine Profile. Wir fragen einmal nach dem Geburtsjahr und merken uns nur die Altersgruppe. Unter 16 gelten kindgerechte Werbeeinstellungen, es gibt keine Tracking-Frage, und vor Käufen und Links kommt eine Aufgabe für Erwachsene.
+Kein Chat, keine Konten, keine Profile. Wir fragen einmal nach dem Geburtsjahr und merken uns nur die Altersgruppe. Werbung ist für alle kindgerecht eingestellt, eine Tracking-Frage gibt es nie, und unter 16 kommt vor Käufen und Links eine Aufgabe für Erwachsene.
 
 Alle Figuren und alle Klänge wurden für Beetbox gemacht.
 
 Nutzungsbedingungen: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
-Datenschutz: https://example.com/beetbox/privacy.html
+Datenschutz: https://mortukans.github.io/beetbox/privacy.html
 
 ## What's new (73)
 Die erste Ernte: drei Gärten, acht Gemüse, 72 Loops und neun Geheimnisse.

@@ -12,7 +12,7 @@ Drop a seed into the soil and a singing vegetable pops out on the beat. Everythi
 ## Keywords (98/100)
 beat,maker,loop,mixer,rhythm,mix,song,creator,jam,funk,lofi,synth,toy,drum,family,vegetable,garden
 
-## Description (2269/4000)
+## Description (2295/4000)
 Plant a seed. One bar later a vegetable pops out of the soil and sings. Plant another one. It fits, because everything here always fits.
 
 Beetbox is a music toy for everyone. You do not need to read notes, keep time or know what a synth is.
@@ -53,12 +53,12 @@ BEETBOX PRO
 All gardens, all vegetables, unlimited mixes, every mix as a song file, films without our mark, no ads. Monthly, yearly with a 7-day free trial, or one payment for life. Subscriptions renew until cancelled. You can cancel any time in your Apple account.
 
 FOR ALL AGES
-No chat, no accounts, no profiles. We ask once for a year of birth and keep only the age group. People under 16 get child-safe ad settings, no tracking question, and a grown-up check before purchases and links.
+No chat, no accounts, no profiles. We ask once for a year of birth and keep only the age group. Ads are child-safe for everyone, there is never a tracking question, and under 16 a grown-up check comes before purchases and links.
 
 All characters and all sounds were made for Beetbox.
 
 Terms: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
-Privacy: https://example.com/beetbox/privacy.html
+Privacy: https://mortukans.github.io/beetbox/privacy.html
 
 ## What's new (78)
 The first harvest: three gardens, eight vegetables, 72 loops and nine secrets.

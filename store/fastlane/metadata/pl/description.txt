@@ -38,9 +38,9 @@ BEETBOX PRO
 Wszystkie ogrody i warzywa, miksy bez limitu, każdy miks jako plik, filmy bez naszego znaku, zero reklam. Miesięcznie, rocznie z 7 dniami za darmo albo raz na zawsze. Subskrypcje odnawiają się do anulowania. Anulujesz w każdej chwili na koncie Apple.
 
 DLA KAŻDEGO WIEKU
-Bez czatu, kont i profili. Raz pytamy o rok urodzenia i zapisujemy tylko grupę wiekową. Poniżej 16 lat: ustawienia reklam dla dzieci, bez pytania o śledzenie i zadanie dla dorosłych przed zakupami i linkami.
+Bez czatu, kont i profili. Raz pytamy o rok urodzenia i zapisujemy tylko grupę wiekową. Reklamy dla wszystkich w ustawieniach dla dzieci, nigdy pytania o śledzenie, a poniżej 16 lat zadanie dla dorosłych przed zakupami i linkami.
 
 Wszystkie postacie i dźwięki powstały dla Beetbox.
 
 Warunki: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
-Prywatność: https://example.com/beetbox/privacy.html
+Prywatność: https://mortukans.github.io/beetbox/privacy.html

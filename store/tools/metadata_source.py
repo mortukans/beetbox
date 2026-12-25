@@ -1,5 +1,5 @@
 """Store texts. Edit here, then run build_metadata.py."""
-PRIV = 'https://example.com/beetbox/privacy.html'
+PRIV = 'https://mortukans.github.io/beetbox/privacy.html'
 END = {'en': '\nTerms: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/\nPrivacy: '+PRIV}
 M = {}
 EN = dict(name='Beetbox: Veggie Band Music', subtitle='Plant seeds, grow a groove', promo='Drop a seed into the soil and a singing vegetable pops out on the beat. Everything fits together, so every garden you plant is a real song.',
@@ -44,7 +44,7 @@ BEETBOX PRO
 All gardens, all vegetables, unlimited mixes, every mix as a song file, films without our mark, no ads. Monthly, yearly with a 7-day free trial, or one payment for life. Subscriptions renew until cancelled. You can cancel any time in your Apple account.
 
 FOR ALL AGES
-No chat, no accounts, no profiles. We ask once for a year of birth and keep only the age group. People under 16 get child-safe ad settings, no tracking question, and a grown-up check before purchases and links.
+No chat, no accounts, no profiles. We ask once for a year of birth and keep only the age group. Ads are child-safe for everyone, there is never a tracking question, and under 16 a grown-up check comes before purchases and links.
 
 All characters and all sounds were made for Beetbox.
 ''', new='The first harvest: three gardens, eight vegetables, 72 loops and nine secrets.')
@@ -92,7 +92,7 @@ BEETBOX PRO
 Alle Gärten, alle Gemüse, unbegrenzt viele Mixe, jeder Mix als Songdatei, Filme ohne unser Zeichen, keine Werbung. Monatlich, jährlich mit 7 Tagen gratis oder einmal bezahlen. Abos verlängern sich bis zur Kündigung. Kündigen kannst du jederzeit in deinem Apple Account.
 
 FÜR JEDES ALTER
-Kein Chat, keine Konten, keine Profile. Wir fragen einmal nach dem Geburtsjahr und merken uns nur die Altersgruppe. Unter 16 gelten kindgerechte Werbeeinstellungen, es gibt keine Tracking-Frage, und vor Käufen und Links kommt eine Aufgabe für Erwachsene.
+Kein Chat, keine Konten, keine Profile. Wir fragen einmal nach dem Geburtsjahr und merken uns nur die Altersgruppe. Werbung ist für alle kindgerecht eingestellt, eine Tracking-Frage gibt es nie, und unter 16 kommt vor Käufen und Links eine Aufgabe für Erwachsene.
 
 Alle Figuren und alle Klänge wurden für Beetbox gemacht.
 
@@ -140,7 +140,7 @@ BEETBOX PRO
 Tous les jardins, tous les légumes, mix illimités, chaque mix en fichier audio, films sans notre marque, aucune pub. Au mois, à l’année avec 7 jours gratuits, ou en un seul paiement. Les abonnements se renouvellent jusqu’à résiliation, possible à tout moment dans votre compte Apple.
 
 POUR TOUS LES ÂGES
-Pas de chat, pas de compte, pas de profil. Nous demandons une fois l’année de naissance et ne gardons que la tranche d’âge. Avant 16 ans : réglages publicitaires pour enfants, pas de demande de suivi, et une question pour adultes avant les achats et les liens.
+Pas de chat, pas de compte, pas de profil. Nous demandons une fois l’année de naissance et ne gardons que la tranche d’âge. Publicités adaptées aux enfants pour tous, jamais de demande de suivi, et avant 16 ans une question pour adultes avant les achats et les liens.
 
 Tous les personnages et tous les sons ont été créés pour Beetbox.
 
@@ -188,7 +188,7 @@ BEETBOX PRO
 Todos los jardines, todas las verduras, mezclas sin límite, cada mezcla como archivo de audio, vídeos sin nuestra marca y sin anuncios. Al mes, al año con 7 días gratis o con un solo pago. Las suscripciones se renuevan hasta que las canceles, cuando quieras, en tu cuenta de Apple.
 
 PARA TODAS LAS EDADES
-Sin chat, sin cuentas, sin perfiles. Preguntamos una vez el año de nacimiento y guardamos solo el grupo de edad. Con menos de 16 años: ajustes de anuncios para menores, sin pregunta de rastreo y una pregunta para adultos antes de compras y enlaces.
+Sin chat, sin cuentas, sin perfiles. Preguntamos una vez el año de nacimiento y guardamos solo el grupo de edad. Anuncios aptos para menores para todos, nunca una pregunta de rastreo y, con menos de 16 años, una pregunta para adultos antes de compras y enlaces.
 
 Todos los personajes y todos los sonidos se han hecho para Beetbox.
 
@@ -236,7 +236,7 @@ BEETBOX PRO
 Wszystkie ogrody i warzywa, miksy bez limitu, każdy miks jako plik, filmy bez naszego znaku, zero reklam. Miesięcznie, rocznie z 7 dniami za darmo albo raz na zawsze. Subskrypcje odnawiają się do anulowania. Anulujesz w każdej chwili na koncie Apple.
 
 DLA KAŻDEGO WIEKU
-Bez czatu, kont i profili. Raz pytamy o rok urodzenia i zapisujemy tylko grupę wiekową. Poniżej 16 lat: ustawienia reklam dla dzieci, bez pytania o śledzenie i zadanie dla dorosłych przed zakupami i linkami.
+Bez czatu, kont i profili. Raz pytamy o rok urodzenia i zapisujemy tylko grupę wiekową. Reklamy dla wszystkich w ustawieniach dla dzieci, nigdy pytania o śledzenie, a poniżej 16 lat zadanie dla dorosłych przed zakupami i linkami.
 
 Wszystkie postacie i dźwięki powstały dla Beetbox.
 
@@ -284,7 +284,7 @@ BEETBOX PRO
 Todos os jardins e legumes, mixes sem limite, cada mix como arquivo de som, filmes sem a nossa marca, sem anúncios. Por mês, por ano com 7 dias grátis ou em um pagamento único. As assinaturas se renovam até serem canceladas. Cancele quando quiser na sua conta Apple.
 
 PARA TODAS AS IDADES
-Sem chat, sem contas, sem perfis. Perguntamos uma vez o ano de nascimento e guardamos só a faixa de idade. Antes dos 16: ajustes de anúncios para crianças, sem pergunta de rastreamento e uma conta para adultos antes de compras e links.
+Sem chat, sem contas, sem perfis. Perguntamos uma vez o ano de nascimento e guardamos só a faixa de idade. Anúncios adequados para crianças para todos, nunca uma pergunta de rastreamento e, antes dos 16, uma conta para adultos antes de compras e links.
 
 Todos os personagens e todos os sons foram feitos para o Beetbox.
 
@@ -332,7 +332,7 @@ BEETBOX PRO
 Visi dārzi, visi dārzeņi, neierobežoti miksi, katrs mikss kā skaņas fails, filmas bez mūsu zīmes, bez reklāmām. Mēnesī, gadā ar 7 dienām bez maksas vai viens maksājums uz visiem laikiem. Abonementi atjaunojas, līdz tos atceļ. Atcelt var jebkurā laikā savā Apple kontā.
 
 VISIEM VECUMIEM
-Bez čata, kontiem un profiliem. Vienreiz pajautājam dzimšanas gadu un paturam tikai vecuma grupu. Līdz 16 gadiem: bērniem paredzēti reklāmu iestatījumi, bez izsekošanas jautājuma un uzdevums pieaugušajiem pirms pirkumiem un saitēm.
+Bez čata, kontiem un profiliem. Vienreiz pajautājam dzimšanas gadu un paturam tikai vecuma grupu. Reklāmas visiem ir bērniem piemērotas, izsekošanas jautājuma nav nekad, un līdz 16 gadiem pirms pirkumiem un saitēm ir uzdevums pieaugušajiem.
 
 Visi varoņi un visas skaņas ir radītas Beetbox.
 

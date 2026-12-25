@@ -14,7 +14,7 @@ Ieliec sēklu zemē, un taktī izlec dziedošs dārzenis. Viss vienmēr sader ko
 ## Keywords (96/100)
 bīts,cilpa,mikseris,ritms,dziesma,skaņa,mikss,lofi,sintezators,fanks,bungas,ģimenei,rotaļa,dārzs
 
-## Description (2244/4000)
+## Description (2261/4000)
 Iesēj sēklu. Pēc takts no zemes izlec dārzenis un dzied. Iesēj vēl vienu. Tas sader, jo te vienmēr viss sader.
 
 Beetbox ir mūzikas rotaļlieta visiem. Nav jāprot notis, nav jātur ritms un nav jāzina, kas ir sintezators.
@@ -55,12 +55,12 @@ BEETBOX PRO
 Visi dārzi, visi dārzeņi, neierobežoti miksi, katrs mikss kā skaņas fails, filmas bez mūsu zīmes, bez reklāmām. Mēnesī, gadā ar 7 dienām bez maksas vai viens maksājums uz visiem laikiem. Abonementi atjaunojas, līdz tos atceļ. Atcelt var jebkurā laikā savā Apple kontā.
 
 VISIEM VECUMIEM
-Bez čata, kontiem un profiliem. Vienreiz pajautājam dzimšanas gadu un paturam tikai vecuma grupu. Līdz 16 gadiem: bērniem paredzēti reklāmu iestatījumi, bez izsekošanas jautājuma un uzdevums pieaugušajiem pirms pirkumiem un saitēm.
+Bez čata, kontiem un profiliem. Vienreiz pajautājam dzimšanas gadu un paturam tikai vecuma grupu. Reklāmas visiem ir bērniem piemērotas, izsekošanas jautājuma nav nekad, un līdz 16 gadiem pirms pirkumiem un saitēm ir uzdevums pieaugušajiem.
 
 Visi varoņi un visas skaņas ir radītas Beetbox.
 
 Noteikumi: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
-Privātums: https://example.com/beetbox/privacy.html
+Privātums: https://mortukans.github.io/beetbox/privacy.html
 
 ## What's new (70)
 Pirmā raža: trīs dārzi, astoņi dārzeņi, 72 cilpas un deviņi noslēpumi.
