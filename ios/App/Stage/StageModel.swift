@@ -1,6 +1,7 @@
 import BeetboxCore
 import Foundation
 import Observation
+import UIKit
 
 /// One open garden: takes what fingers do, keeps the bed, feeds the audio engine and tells the picture what has happened.
 /// The rules are in `BeetboxCore.Stage`; this class adds the clock, sounds, haptics and what has to be remembered.
@@ -118,6 +119,8 @@ final class StageModel {
     private func statusChanged(_ value: BandEngine.Status) {
         status = value
         session.setPlaying(value == .playing, at: BandClock.now())
+        // There is no background audio: when the phone locks itself, the band and a running film would stop.
+        UIApplication.shared.isIdleTimerDisabled = value == .playing
         if value == .interrupted && take.isActive { finishTake(early: true) }
         if value == .failed {
             // "Try again" loads everything once more.
