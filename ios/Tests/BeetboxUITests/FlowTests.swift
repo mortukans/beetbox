@@ -229,6 +229,9 @@ final class FlowTests: XCTestCase {
         XCTAssertTrue(field.waitForExistence(timeout: 30))
         field.typeText(" zebra")
         app.alerts.buttons["Save"].tap()
+        // Seen on screen means written: the list is read back from the database after saving.
+        let renamed = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label CONTAINS 'zebra'"), object: app.buttons["playMix"].firstMatch)
+        XCTAssertEqual(XCTWaiter().wait(for: [renamed], timeout: 60), .completed)
         app.terminate()
         app = launch(["-skipOnboarding", "-forcePro", "-screen", "mixes"])
         let row: XCUIElement = app.buttons["playMix"].firstMatch
