@@ -44,6 +44,8 @@ struct ClayButtonStyle: ButtonStyle {
             .offset(y: isDown ? 4 : 0)
             .background(RoundedRectangle(cornerRadius: 22, style: .continuous).fill(edge).offset(y: 5))
             .padding(.bottom, 5)
+            // Fades as one piece, otherwise the edge shines through the face of the button.
+            .compositingGroup()
             .opacity(isEnabled ? 1 : 0.45)
             .contentShape(Rectangle())
             .animation(.easeOut(duration: 0.1), value: isDown)
