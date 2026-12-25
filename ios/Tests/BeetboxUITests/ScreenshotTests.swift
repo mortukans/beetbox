@@ -38,6 +38,7 @@ final class ScreenshotTests: XCTestCase {
             _ = app.descendants(matching: .any)["leaveStage"].firstMatch.waitForExistence(timeout: 60)
             waitForStage(app)
         }
+        if screen == "paywall" { _ = app.buttons["buy"].waitForExistence(timeout: 30) }
         prepare?(app)
         _ = app.wait(for: .runningForeground, timeout: 5)
         // The band needs a bar or two until everybody has come up.

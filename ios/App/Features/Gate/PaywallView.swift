@@ -158,6 +158,8 @@ struct PaywallView: View {
                 Button("Privacy") { openURL(AppConfig.privacyURL) }
             }
             .buttonStyle(QuietButtonStyle())
+            .lineLimit(1)
+            .minimumScaleFactor(0.7)
         }
         .frame(maxWidth: .infinity)
     }
