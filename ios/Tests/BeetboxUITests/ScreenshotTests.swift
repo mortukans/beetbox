@@ -72,7 +72,7 @@ final class ScreenshotTests: XCTestCase {
     @MainActor
     func testMoments() {
         let full = ["-skipOnboarding", "-forcePro"]
-        shoot("05_stage_solo", screen: "morning", extra: full, wait: 2.5) { app in
+        shoot("05_stage_solo", screen: "morning", extra: full, wait: 15) { app in
             // Hold opens the menu, "Alone" keeps the beet singing alone: the design shows the menu with "All".
             self.tap("hole_5", in: app, after: 6, hold: 1)
             let alone: XCUIElement = app.buttons["Alone"]

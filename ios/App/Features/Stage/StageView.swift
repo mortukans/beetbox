@@ -115,7 +115,7 @@ struct StageView: View {
             Color.clear.contentShape(Rectangle()).onTapGesture { closeMenu() }.accessibilityHidden(true)
         }
         if let hole = menuHole, model.scene.spots.indices.contains(hole), !model.take.isActive {
-            let top: CGPoint = frame.point(CGPoint(x: 0, y: model.scene.spots[hole].center.y - 178 * model.scene.spots[hole].scale))
+            let top: CGPoint = frame.point(CGPoint(x: 0, y: model.scene.spots[hole].center.y - 153 * model.scene.spots[hole].scale))
             HoleMenu(model: model, hole: hole, close: closeMenu)
                 .position(x: size.width / 2, y: max(top.y, 150))
                 .transition(.scale(scale: 0.8).combined(with: .opacity))
