@@ -102,7 +102,7 @@ struct StageView: View {
                     .position(x: rect.midX, y: rect.midY)
             }
         }
-        .allowsHitTesting(model.phase == .ready && !model.take.isActive)
+        .allowsHitTesting(model.phase == .ready && model.take != .finishing)
         .id(model.phase)
     }
 
@@ -147,6 +147,8 @@ struct StageView: View {
     }
 
     private func openMenu(_ hole: Int) {
+        // Only the garden belongs into a film. Holding still sings alone.
+        guard !model.take.isActive else { return }
         withAnimation(.spring(response: 0.3, dampingFraction: 0.75)) { menuHole = hole }
         menuTask?.cancel()
         menuTask = Task {

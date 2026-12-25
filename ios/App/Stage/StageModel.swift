@@ -180,7 +180,8 @@ final class StageModel {
         let watering: Bool = stage.plan.water.map { heard < $0.drop + WaterRun.shineBeats } ?? false
         if watering != isWatering { isWatering = watering }
         takeTick(heard: heard)
-        if status == .playing && stage.isSilent(at: heard) {
+        // A recording keeps its clock: without it the take would never reach its end.
+        if status == .playing && !take.isActive && stage.isSilent(at: heard) {
             stage.stopWater()
             engine.stopBand()
         }
@@ -224,7 +225,7 @@ final class StageModel {
     /// Runs a change of the bed. When nobody was singing, the band starts from the top, so the first note comes at once.
     private func change(_ edit: (inout Stage, Double, Double?) -> Void) {
         let now: Double = renderedBeat
-        if stage.isSilent(at: now) {
+        if stage.isSilent(at: now) && !take.isActive {
             let base: Double = Transport.restartBase(after: now)
             edit(&stage, now, base)
             for hole in 0 ..< Bed.holeCount { updatePan(hole) }
