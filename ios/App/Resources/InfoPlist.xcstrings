@@ -57,52 +57,6 @@
           }
         }
       }
-    },
-    "NSUserTrackingUsageDescription" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This lets Google show ads that fit you better. Beetbox works the same if you say no."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Damit kann Google passendere Werbung zeigen. Beetbox funktioniert genauso, wenn du ablehnst."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Google peut ainsi afficher des pubs plus adaptées. Beetbox fonctionne pareil si vous refusez."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Así Google puede mostrar anuncios más adecuados. Beetbox funciona igual si dices que no."
-          }
-        },
-        "lv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tas ļauj Google rādīt tev piemērotākas reklāmas. Beetbox darbojas tāpat, ja atbildi ar nē."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dzięki temu Google pokaże lepiej dopasowane reklamy. Beetbox działa tak samo, jeśli odmówisz."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Assim o Google mostra anúncios mais adequados. O Beetbox funciona igual se você disser não."
-          }
-        }
-      }
     }
   },
   "version" : "1.0"

@@ -1,7 +1,6 @@
 import SwiftUI
 import UIKit
 import Observation
-import AppTrackingTransparency
 import BeetboxCore
 #if canImport(GoogleMobileAds)
 import GoogleMobileAds
@@ -11,7 +10,7 @@ import UserMessagingPlatform
 #endif
 
 /// All advertising goes through this type.
-/// Order: age bracket -> request configuration -> Google consent form (EEA/UK/CH) -> Apple tracking prompt -> SDK start -> preload.
+/// Order: age bracket -> request configuration (child-directed for everybody) -> Google consent info -> SDK start -> preload. No tracking prompt.
 /// Changed from the shared kit, because children will use this app:
 /// * Nothing starts before the age question is answered.
 /// * Everybody gets ads rated G only.
@@ -90,10 +89,7 @@ final class Ads: NSObject {
         #if canImport(UserMessagingPlatform)
         guard ConsentInformation.shared.canRequestAds else { return }
         #endif
-        if bracket == .sixteenOrOlder {
-            guard mayAsk() else { return }
-            await requestTrackingIfNeeded()
-        }
+        // No tracking prompt: every ad request is child-directed (owner's decision, 2026-12-25), so there is nothing to ask for.
         // The answer may have been corrected in the meantime. That call starts again.
         guard self.bracket == bracket else { return }
         didStart = true
@@ -108,16 +104,13 @@ final class Ads: NSObject {
         #endif
     }
 
-    /// Rating G for everybody, child treatment below sixteen. Applies to every request that follows.
+    /// Rating G and child treatment for everybody, whatever the age answer (owner's decision, 2026-12-25: the app may count as
+    /// directed to children in the US). The age answer still decides the grown-up check. Applies to every request that follows.
     private func applyAudience(_ bracket: AgeBracket) {
         #if canImport(GoogleMobileAds)
         let configuration = MobileAds.shared.requestConfiguration
         configuration.maxAdContentRating = .general
-        if bracket == .underSixteen {
-            configuration.ageRestrictedTreatment = .child
-        } else {
-            configuration.ageRestrictedTreatment = .unspecified
-        }
+        configuration.ageRestrictedTreatment = .child
         #endif
     }
 
@@ -142,7 +135,7 @@ final class Ads: NSObject {
     private func gatherConsent(_ bracket: AgeBracket, mayAsk: @escaping @MainActor () -> Bool) async -> Bool {
         #if canImport(UserMessagingPlatform)
         let parameters = RequestParameters()
-        parameters.isTaggedForUnderAgeOfConsent = bracket == .underSixteen
+        parameters.isTaggedForUnderAgeOfConsent = true
         await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
             ConsentInformation.shared.requestConsentInfoUpdate(with: parameters) { _ in
                 continuation.resume()
@@ -155,13 +148,6 @@ final class Ads: NSObject {
         privacyOptionsRequired = ConsentInformation.shared.privacyOptionsRequirementStatus == .required
         #endif
         return true
-    }
-
-    private func requestTrackingIfNeeded() async {
-        guard ATTrackingManager.trackingAuthorizationStatus == .notDetermined else { return }
-        // The system drops the prompt when the scene is not active yet.
-        try? await Task.sleep(for: .milliseconds(600))
-        _ = await ATTrackingManager.requestTrackingAuthorization()
     }
 
     /// Settings > Privacy choices. Required for EEA/UK/CH users.

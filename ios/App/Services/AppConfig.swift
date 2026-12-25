@@ -3,8 +3,8 @@ import Foundation
 /// Every value that differs between test and production lives here.
 enum AppConfig {
     static let appStoreID = "6851346306"              // App Store Connect record "Beetbox: Veggie Band Music"
-    static let supportEmail = "support@example.com"   // TODO(owner)
-    static let privacyURL = URL(string: "https://example.com/beetbox/privacy.html")!  // TODO(owner)
+    static let supportEmail = "mortukans@gmail.com"
+    static let privacyURL = URL(string: "https://mortukans.github.io/beetbox/privacy.html")!
     static let termsURL = URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!
 
     enum ProductID {
@@ -14,16 +14,17 @@ enum AppConfig {
         static let all = [monthly, yearly, lifetime]
     }
 
-    /// Google's public TEST units. Release values come from the owner's AdMob account.
+    /// Google's public test units in Debug, the owner's AdMob units in Release (TestFlight and App Store).
     enum AdUnit {
         #if DEBUG
         static let banner = "ca-app-pub-3940256099942544/2435281174"
         static let interstitial = "ca-app-pub-3940256099942544/4411468910"
         static let rewarded = "ca-app-pub-3940256099942544/1712485313"
         #else
-        static let banner = "ca-app-pub-3940256099942544/2435281174"        // TODO(owner): production id
-        static let interstitial = "ca-app-pub-3940256099942544/4411468910"  // TODO(owner): production id
-        static let rewarded = "ca-app-pub-3940256099942544/1712485313"      // TODO(owner): production id
+        // AdMob app "Beetbox: Veggie Band Music" (ca-app-pub-8093231342012061~6883705484), created 2026-12-26.
+        static let banner = "ca-app-pub-8093231342012061/2523631957"
+        static let interstitial = "ca-app-pub-8093231342012061/9607594257"
+        static let rewarded = "ca-app-pub-8093231342012061/4547160068"
         #endif
     }
 

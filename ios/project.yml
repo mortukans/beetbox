@@ -107,9 +107,8 @@ targets:
           - DynaPuff_700Bold.ttf
         ITSAppUsesNonExemptEncryption: false
         NSPhotoLibraryAddUsageDescription: Beetbox saves the films of your garden to your photo library when you ask for it.
-        NSUserTrackingUsageDescription: This lets Google show ads that fit you better. Beetbox works the same if you say no.
-        # Google's public test app id. TODO(owner): the app id from AdMob before release.
-        GADApplicationIdentifier: ca-app-pub-3940256099942544~1458002511
+        # AdMob app "Beetbox: Veggie Band Music".
+        GADApplicationIdentifier: ca-app-pub-8093231342012061~6883705484
         # Google's list, read on 22 December 2026. Copy it again before release:
         # https://developers.google.com/admob/ios/3p-skadnetworks
         SKAdNetworkItems:

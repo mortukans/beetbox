@@ -9,8 +9,8 @@
 > 4. Tap the sprout button at the top left to leave the garden: gardens, my mixes, diary, settings.
 > 5. A secret combination: Beet, Carrot and Corn in Morning Bed for one bar.
 >
-> Age question: it appears with the first visit to the garden list, before any ad request. It is neutral on purpose. We store only "under 16" or "16 or older". Under 16, ad requests use child treatment, there is no tracking prompt, and paywall, links, restore, sharing and ad choices come after a multiplication. The app is not in the Kids category, but children will use it and we want to handle that properly.
-> Tracking: the App Tracking Transparency prompt appears only for 16 or older, after the consent form (EU) or directly (elsewhere). To see it, choose a year such as 1990 and wait on the garden list.
+> Age question: it appears with the first visit to the garden list, before any ad request. It is neutral on purpose. We store only "under 16" or "16 or older". Under 16, paywall, links, restore, sharing and ad choices come after a multiplication. The app is not in the Kids category, but children will use it and we want to handle that properly.
+> Tracking: none. Every ad request, for every age, is child-directed (tagForChildDirectedTreatment, rating G), the app never shows the App Tracking Transparency prompt and does not read the advertising identifier.
 > Ads: Google AdMob, rating G. Banner in My mixes and Diary, a full-screen ad at most after leaving a garden with three minutes of music, optional rewarded ads. Never while music plays.
 > Purchases: monthly, yearly (7 days free) and lifetime. Settings, Beetbox Pro. The paywall can be closed at once. Restore is on the paywall and in Settings.
 > All characters, pictures and sounds are our own work. The sounds are synthesised by our own code, no samples are used.
@@ -20,7 +20,7 @@
 - [ ] Production AdMob ids in the release build, test ids in debug, app id in `project.yml`
 - [ ] Current SKAdNetwork list from Google in `project.yml`
 - [ ] Privacy and support pages are online, no TODO left in them, `AppConfig` points to them
-- [ ] Contact name, phone and email: TODO(owner)
+- [x] Contact: copied from the owner's other apps in App Store Connect
 - [ ] Export compliance: only Apple's standard encryption, exempt
 - [ ] Content rights: no third-party content. Font DynaPuff is under the SIL Open Font License, keep the licence text in the project
 
