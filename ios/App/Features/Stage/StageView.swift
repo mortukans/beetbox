@@ -153,7 +153,7 @@ struct StageView: View {
         withAnimation(.spring(response: 0.3, dampingFraction: 0.75)) { menuHole = hole }
         menuTask?.cancel()
         menuTask = Task {
-            try? await Task.sleep(for: .seconds(8))
+            try? await Task.sleep(for: .seconds(LaunchOptions.demoData ? 60 : 8))
             if !Task.isCancelled { closeMenu() }
         }
     }
