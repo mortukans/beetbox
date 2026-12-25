@@ -189,8 +189,9 @@ final class FilmTests: XCTestCase {
         XCTAssertTrue(app.buttons["earnGreenhouse"].waitForExistence(timeout: 30))
         app.buttons["earnGreenhouse"].tap()
         pause(40)
-        print("DIAG buttons:", app.descendants(matching: .button).allElementsBoundByIndex.prefix(20).map { "\($0.identifier)|\($0.label)" })
-        for name in ["Close Advertisement", "Close ad", "Close"] where tapIfThere(app.buttons[name].firstMatch, within: 3) { break }
+        // "Reward granted" with its cross at the top right of Google's test ad. Nothing else on the ad is ever touched.
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.94, dy: 0.1)).tap()
+        pause(3)
         waitForStage(app)
         pause(4)
         app.buttons["leaveStage"].tap()

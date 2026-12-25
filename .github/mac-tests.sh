@@ -91,7 +91,7 @@ fi
 if has films; then
   mkdir -p "$OUT/recordings"; newsim film iPhone-17-Pro iPhone-16-Pro
   for t in ${ONLY:-$(grep -oE "func test[0-9][A-Za-z]+" Tests/BeetboxUITests/FilmTests.swift | awk '{print $2}')}; do
-    ready; xcrun simctl terminate "$UDID" $BUNDLE >/dev/null 2>&1; xcrun simctl uninstall "$UDID" $BUNDLE; xcrun simctl install "$UDID" "$APP"
+    ready; xcrun simctl terminate "$UDID" $BUNDLE >/dev/null 2>&1; xcrun simctl uninstall "$UDID" $BUNDLE; xcrun simctl install "$UDID" "$APP"; sleep 20
     xcrun simctl io "$UDID" recordVideo --codec h264 --force "$W/$t.mov" >/dev/null 2>&1 & R=$!
     runtests "film-$t" "BeetboxUITests/FilmTests/$t"
     kill -INT $R; wait $R
