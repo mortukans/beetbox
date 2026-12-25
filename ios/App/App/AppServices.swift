@@ -25,6 +25,17 @@ enum Reward: Equatable { case greenhouse, mixSlot, song }
 /// How asking for a rewarded ad ended.
 enum RewardOutcome: Equatable { case earned, closedEarly, noAd }
 
+@MainActor
+private protocol CoverController: AnyObject {
+    var hasPicture: Bool { get set }
+}
+
+/// The time and the battery are white on the picture of the paywall, as in the design. Black drowned in the violet.
+private final class CoverHost<Content: View>: UIHostingController<Content>, CoverController {
+    var hasPicture = false { didSet { setNeedsStatusBarAppearanceUpdate() } }
+    override var preferredStatusBarStyle: UIStatusBarStyle { hasPicture ? .lightContent : .default }
+}
+
 /// The long-lived objects of the app and the few decisions that several screens share.
 @MainActor
 @Observable
@@ -134,15 +145,15 @@ final class AppServices {
     /// Returns false when UIKit refused.
     private func cover(_ purpose: Gate.Purpose, on top: UIViewController) -> Bool {
         var host: UIViewController?
-        let content = GateView(gate: Gate(purpose: purpose)) { [weak self] in
+        let content = GateView(gate: Gate(purpose: purpose), close: { [weak self] in
             host?.dismiss(animated: true) { self?.gateClosed() }
             host = nil
-        }
+        }, picture: { isPicture in (host as? any CoverController)?.hasPicture = isPicture })
         .environment(self)
         .environment(store)
         .environment(ads)
         .tint(Theme.beet)
-        let controller = UIHostingController(rootView: content)
+        let controller = CoverHost(rootView: content)
         // Full screen, so it can only be left through its own buttons.
         controller.modalPresentationStyle = .fullScreen
         host = controller

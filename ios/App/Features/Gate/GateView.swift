@@ -8,6 +8,8 @@ struct GateView: View {
 
     let gate: Gate
     let close: () -> Void
+    /// True while a dark picture lies behind the status bar.
+    let picture: (Bool) -> Void
 
     @Environment(AppServices.self) private var app
     @Environment(\.openURL) private var openURL
@@ -15,9 +17,10 @@ struct GateView: View {
     @State private var didStart = false
     @State private var notice: Notice?
 
-    init(gate: Gate, close: @escaping () -> Void) {
+    init(gate: Gate, close: @escaping () -> Void, picture: @escaping (Bool) -> Void) {
         self.gate = gate
         self.close = close
+        self.picture = picture
     }
 
     var body: some View {
@@ -36,6 +39,7 @@ struct GateView: View {
             }
         }
         .animation(.easeInOut(duration: 0.25), value: step)
+        .onChange(of: step) { _, step in picture(step == .paywall) }
         .onAppear {
             guard !didStart else { return }
             didStart = true
