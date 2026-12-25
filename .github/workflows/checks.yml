@@ -1,0 +1,54 @@
+name: Checks
+
+# The parts of .github/mac-tests.sh side by side on GitHub. Runs when a commit is pushed to ci-test/<name>;
+# line 1 of .github/mac-part.txt says which parts, for example: core unit flow shots-pro shots-se shots-max xxl languages films
+on:
+  push:
+    branches: ["ci-test/**"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      parts: ${{ steps.read.outputs.parts }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: .github }
+      - id: read
+        run: echo "parts=$(head -1 .github/mac-part.txt | xargs -n1 | jq -Rnc '[inputs]')" >> "$GITHUB_OUTPUT"
+  part:
+    needs: plan
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJson(needs.plan.outputs.parts) }}
+    # Intel: Apple-silicon runners were never assigned to this repository.
+    runs-on: macos-15-intel
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tools
+        run: |
+          X=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1); sudo xcode-select -s "$X"
+          brew install xcodegen
+          case "${{ matrix.part }}" in films*) brew install ffmpeg ;; esac
+      - name: Run
+        env:
+          RESULTS_DIR: ${{ runner.temp }}/results
+          DERIVED_DATA: ${{ runner.temp }}/dd
+          PACKAGES_DIR: ${{ runner.temp }}/packages
+          PART: ${{ matrix.part }}
+        run: mkdir -p "$RESULTS_DIR"; bash .github/mac-tests.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.part }}
+          path: ${{ runner.temp }}/results
+          retention-days: 10

@@ -1,10 +1,11 @@
 #!/bin/bash
 # Runs on the owner's Mac mini when a commit is pushed to refs/heads/mac-test/<name>.
-# Line 1 of .github/mac-part.txt: which parts run: core unit flow shots films. Line 2 (optional): only these unit tests or films.
+# On GitHub .github/workflows/checks.yml runs every part on its own machine (PART).
+# Line 1 of .github/mac-part.txt: which parts run: core unit flow shots-pro shots-se shots-max xxl languages films. Line 2 (optional): only these unit tests or films.
 # Uses only simulators made here (by ID) and deletes them at the end. The results are public.
 set -uo pipefail
 cd "$(dirname "$0")/../ios" || exit 1
-PARTS=" $(head -1 ../.github/mac-part.txt) "
+PARTS=" ${PART:-$(head -1 ../.github/mac-part.txt)} "
 ONLY=$(sed -n 2p ../.github/mac-part.txt)
 OUT="${RESULTS_DIR:?}"; BUNDLE=com.beetbox.app; FAILED=""; CREATED=()
 mkdir -p "$OUT/logs"
@@ -21,9 +22,11 @@ RT=$(xcrun simctl list runtimes -j | python3 -c "import json,sys; r=[x for x in 
 if has core; then
   stamp core; (cd Core && swift test --scratch-path "$W/core") > "$OUT/logs/core.txt" 2>&1 || FAILED="$FAILED core"
 fi
+[ "$PARTS" = " core " ] && { stamp "end, failed:${FAILED:- none}"; [ -z "$FAILED" ]; exit; }
 xcodegen generate || exit 1
+BUILDFOR="generic/platform=iOS Simulator"; [ -n "${SIMULATOR_ID:-}" ] && BUILDFOR="id=$SIMULATOR_ID"
 stamp build
-xcodebuild build-for-testing -project Beetbox.xcodeproj -scheme Beetbox -configuration Debug -destination "id=$SIMULATOR_ID" \
+xcodebuild build-for-testing -project Beetbox.xcodeproj -scheme Beetbox -configuration Debug -destination "$BUILDFOR" \
   -derivedDataPath "$DERIVED_DATA" -clonedSourcePackagesDirPath "$PACKAGES_DIR" CODE_SIGNING_ALLOWED=NO > "$OUT/logs/build.txt" 2>&1
 grep -E "(error|warning):" "$OUT/logs/build.txt" | sort -u > "$OUT/logs/build-problems.txt"
 grep -qF "** TEST BUILD SUCCEEDED **" "$OUT/logs/build.txt" || { grep "error:" "$OUT/logs/build-problems.txt"; exit 1; }
@@ -57,25 +60,25 @@ pictures() { # log name, folder
 
 if has unit; then newsim unit iPhone-17-Pro iPhone-16-Pro; runtests unit ${ONLY:-BeetboxTests}; fi
 if has flow; then newsim flow iPhone-17-Pro iPhone-16-Pro; runtests flow BeetboxUITests/FlowTests; fi
-if has shots; then
-  SET="BeetboxUITests/ScreenshotTests/testStages BeetboxUITests/ScreenshotTests/testMoments BeetboxUITests/ScreenshotTests/testHome"
-  for d in "pro iPhone-17-Pro iPhone-16-Pro" "se iPhone-SE-3rd-generation" "max iPhone-17-Pro-Max iPhone-16-Pro-Max"; do
-    newsim $d; L=${d%% *}
-    runtests "shots-$L" $SET; pictures "shots-$L" "$OUT/screens/$L"
-    xcrun simctl ui "$UDID" appearance dark
-    runtests "dark-$L" BeetboxUITests/ScreenshotTests/testHome; pictures "dark-$L" "$OUT/screens/$L-dark"
-    xcrun simctl ui "$UDID" appearance light
-    if [ "$L" = se ]; then runtests xxl BeetboxUITests/ScreenshotTests/testLargeText; pictures xxl "$OUT/screens/xxl"; fi
-    if [ "$L" = pro ]; then runtests languages BeetboxUITests/ScreenshotTests/testLanguages; pictures languages "$OUT/screens/languages"; fi
-    xcrun simctl shutdown "$UDID"
-  done
+PRO="iPhone-17-Pro iPhone-16-Pro"; SE="iPhone-SE-3rd-generation"; MAX="iPhone-17-Pro-Max iPhone-16-Pro-Max"; T=BeetboxUITests/ScreenshotTests
+shots() { # label, device types
+  newsim "$@"
+  runtests "shots-$1" $T/testStages $T/testMoments $T/testHome; pictures "shots-$1" "$W/screens/$1"
+  xcrun simctl ui "$UDID" appearance dark
+  runtests "dark-$1" $T/testHome; pictures "dark-$1" "$W/screens/$1-dark"
+}
+has shots-pro && shots pro $PRO
+has shots-se && shots se $SE
+has shots-max && shots max $MAX
+if has xxl; then newsim xxl $SE; runtests xxl $T/testLargeText; pictures xxl "$W/screens/xxl"; fi
+if has languages; then newsim languages $PRO; runtests languages $T/testLanguages; pictures languages "$W/screens/languages"; fi
+if [ -d "$W/screens" ]; then
   # Smaller files of the same width, the upload is shared.
   mkdir -p "$OUT/pictures"
-  for p in "$OUT"/screens/*/*.png; do
+  for p in "$W"/screens/*/*.png; do
     d="$OUT/pictures/$(basename "$(dirname "$p")")"; mkdir -p "$d"
     sips -s format jpeg -s formatOptions 82 "$p" --out "$d/$(basename "$p" .png).jpg" >/dev/null 2>&1
   done
-  mv "$OUT/screens" "$W/screens"
 fi
 if has films; then
   mkdir -p "$OUT/recordings"; newsim film iPhone-17-Pro iPhone-16-Pro
