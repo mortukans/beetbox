@@ -1,1 +1,1 @@
-core+unit+flow shots-pro+languages shots-se+xxl films shots-max
+core unit flow
