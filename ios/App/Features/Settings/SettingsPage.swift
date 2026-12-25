@@ -197,9 +197,7 @@ struct ClayToggleStyle: ToggleStyle {
         }
         .contentShape(Rectangle())
         .onTapGesture { configuration.isOn.toggle() }
-        .accessibilityElement(children: .combine)
-        .accessibilityAddTraits(.isToggle)
-        .accessibilityValue(configuration.isOn ? Text("On") : Text("Off"))
-        .accessibilityAction { configuration.isOn.toggle() }
+        // VoiceOver meets the system switch, which says "on" and "off" in every language.
+        .accessibilityRepresentation { Toggle(isOn: configuration.$isOn) { configuration.label }.toggleStyle(.switch) }
     }
 }
