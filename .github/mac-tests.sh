@@ -22,7 +22,8 @@ RT=$(xcrun simctl list runtimes -j | python3 -c "import json,sys; r=[x for x in 
 if has core; then
   stamp core; (cd Core && swift test --scratch-path "$W/core") > "$OUT/logs/core.txt" 2>&1 || FAILED="$FAILED core"
 fi
-[ "$PARTS" = " core " ] && { stamp "end, failed:${FAILED:- none}"; [ -z "$FAILED" ]; exit; }
+[ "$PARTS" = " core " ] && { mkdir -p "$OUT/crashes"; cp ~/Library/Logs/DiagnosticReports/Beetbox-* "$OUT/crashes/" 2>/dev/null
+stamp "end, failed:${FAILED:- none}"; [ -z "$FAILED" ]; exit; }
 xcodegen generate || exit 1
 BUILDFOR="generic/platform=iOS Simulator"; [ -n "${SIMULATOR_ID:-}" ] && BUILDFOR="id=$SIMULATOR_ID"
 stamp build
@@ -43,8 +44,12 @@ newsim() { # label, device types...; sets UDID
   xcrun simctl launch "$UDID" $BUNDLE -demoData -noAds -skipOnboarding -screen morning >/dev/null 2>&1; sleep 90
   xcrun simctl terminate "$UDID" $BUNDLE >/dev/null 2>&1
 }
+ready() { # xcodebuild shuts the simulator down after some runs
+  xcrun simctl boot "$UDID" 2>/dev/null; xcrun simctl bootstatus "$UDID" -b >/dev/null
+  xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --batteryLevel 100 >/dev/null 2>&1
+}
 runtests() { # log name (used once per run), test identifiers...
-  local log=$1; shift; local only=(); for t in "$@"; do only+=("-only-testing:$t"); done
+  local log=$1 t; shift; local only=(); for t in "$@"; do only+=("-only-testing:$t"); done
   stamp "$log $*"
   xcodebuild test-without-building -project Beetbox.xcodeproj -scheme Beetbox -configuration Debug -destination "id=$UDID" \
     -derivedDataPath "$DERIVED_DATA" -clonedSourcePackagesDirPath "$PACKAGES_DIR" -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO \
@@ -67,7 +72,7 @@ PRO="iPhone-17-Pro iPhone-16-Pro"; SE="iPhone-SE-3rd-generation"; MAX="iPhone-17
 shots() { # label, device types
   newsim "$@"
   runtests "shots-$1" $T/testStages $T/testMoments $T/testHome; pictures "shots-$1" "$W/screens/$1"
-  xcrun simctl ui "$UDID" appearance dark
+  ready; xcrun simctl ui "$UDID" appearance dark
   TEST_RUNNER_SHOT_DARK=1 runtests "dark-$1" $T/testHome; pictures "dark-$1" "$W/screens/$1-dark"
 }
 has shots-pro && shots pro $PRO
@@ -86,7 +91,7 @@ fi
 if has films; then
   mkdir -p "$OUT/recordings"; newsim film iPhone-17-Pro iPhone-16-Pro
   for t in ${ONLY:-$(grep -oE "func test[0-9][A-Za-z]+" Tests/BeetboxUITests/FilmTests.swift | awk '{print $2}')}; do
-    xcrun simctl terminate "$UDID" $BUNDLE >/dev/null 2>&1; xcrun simctl uninstall "$UDID" $BUNDLE; xcrun simctl install "$UDID" "$APP"
+    ready; xcrun simctl terminate "$UDID" $BUNDLE >/dev/null 2>&1; xcrun simctl uninstall "$UDID" $BUNDLE; xcrun simctl install "$UDID" "$APP"
     xcrun simctl io "$UDID" recordVideo --codec h264 --force "$W/$t.mov" >/dev/null 2>&1 & R=$!
     runtests "film-$t" "BeetboxUITests/FilmTests/$t"
     kill -INT $R; wait $R
@@ -95,5 +100,6 @@ if has films; then
     else mv "$W/$t.mov" "$OUT/recordings/"; fi
   done
 fi
+[ -n "${GITHUB_ACTIONS:-}" ] && mkdir -p "$OUT/crashes" && cp ~/Library/Logs/DiagnosticReports/Beetbox-* "$OUT/crashes/" 2>/dev/null
 stamp "end, failed:${FAILED:- none}"
 [ -z "$FAILED" ]

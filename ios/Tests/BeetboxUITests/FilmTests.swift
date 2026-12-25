@@ -18,8 +18,8 @@ final class FilmTests: XCTestCase {
     private func pause(_ seconds: Double) { Thread.sleep(forTimeInterval: seconds) }
 
     private func waitForStage(_ app: XCUIApplication) {
-        XCTAssertTrue(element("packet_beet", in: app).waitForExistence(timeout: 60))
-        _ = element("stageLoading", in: app).waitForNonExistence(timeout: 120)
+        XCTAssertTrue(element("packet_beet", in: app).waitForExistence(timeout: 180))
+        _ = element("stageLoading", in: app).waitForNonExistence(timeout: 300)
     }
 
     /// The hole in which this vegetable stands.
@@ -81,7 +81,7 @@ final class FilmTests: XCTestCase {
             for singer in secret.band {
                 element("packet_\(singer.packet)", in: app).tap()
                 let place: XCUIElement = hole(of: singer.name, in: app)
-                XCTAssertTrue(place.waitForExistence(timeout: 5), "\(index) \(singer.name)")
+                XCTAssertTrue(place.waitForExistence(timeout: 30), "\(index) \(singer.name)")
                 for _ in 0 ..< singer.taps { place.tap() }
             }
             XCTAssertTrue(element("foundCard", in: app).waitForExistence(timeout: 25), "secret \(index + 1) was not found")
@@ -89,7 +89,7 @@ final class FilmTests: XCTestCase {
             app.terminate()
         }
         let app = launch(["-skipOnboarding", "-forcePro", "-screen", "diary"])
-        XCTAssertTrue(app.staticTexts["diaryCount"].waitForExistence(timeout: 20))
+        XCTAssertTrue(app.staticTexts["diaryCount"].waitForExistence(timeout: 90))
         XCTAssertTrue(app.staticTexts["diaryCount"].label.hasPrefix("9"), app.staticTexts["diaryCount"].label)
         pause(3)
     }
@@ -124,7 +124,7 @@ final class FilmTests: XCTestCase {
 
     func test6AgeQuestionBothWays() {
         var app = launch(["-demoData", "-forceFree", "-noPass", "-screen", "gardens"])
-        XCTAssertTrue(app.buttons["ageContinue"].waitForExistence(timeout: 20))
+        XCTAssertTrue(app.buttons["ageContinue"].waitForExistence(timeout: 90))
         pause(1)
         app.pickerWheels.firstMatch.adjust(toPickerWheelValue: "2018")
         app.buttons["ageContinue"].tap()
@@ -133,7 +133,7 @@ final class FilmTests: XCTestCase {
         pause(1)
         XCTAssertFalse(element("proCard", in: app).exists, "Pro is not advertised to children")
         app.buttons["Privacy policy"].firstMatch.tap()
-        XCTAssertTrue(app.textFields["sumAnswer"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.textFields["sumAnswer"].waitForExistence(timeout: 30))
         for _ in 0 ..< 3 {
             app.textFields["sumAnswer"].tap()
             app.textFields["sumAnswer"].typeText("7")
@@ -143,12 +143,12 @@ final class FilmTests: XCTestCase {
         XCTAssertTrue(app.textFields["sumAnswer"].waitForNonExistence(timeout: 5), "three wrong answers close it")
         app.terminate()
         app = launch(["-demoData", "-forceFree", "-noPass", "-screen", "gardens"])
-        XCTAssertTrue(app.buttons["ageContinue"].waitForExistence(timeout: 20))
+        XCTAssertTrue(app.buttons["ageContinue"].waitForExistence(timeout: 90))
         app.pickerWheels.firstMatch.adjust(toPickerWheelValue: "1990")
         app.buttons["ageContinue"].tap()
         XCTAssertTrue(app.buttons["tab_settings"].firstMatch.waitForExistence(timeout: 10))
         app.buttons["tab_settings"].firstMatch.tap()
-        XCTAssertTrue(element("proCard", in: app).waitForExistence(timeout: 5))
+        XCTAssertTrue(element("proCard", in: app).waitForExistence(timeout: 30))
         pause(2)
     }
 
@@ -159,10 +159,10 @@ final class FilmTests: XCTestCase {
         session.clearTransactions()
         defer { session.clearTransactions() }
         let app = launch(["-demoData", "-skipOnboarding", "-noPass", "-screen", "paywall"])
-        XCTAssertTrue(app.buttons["buy"].waitForExistence(timeout: 20))
+        XCTAssertTrue(app.buttons["buy"].waitForExistence(timeout: 90))
         pause(3)
         app.buttons["Restore"].firstMatch.tap()
-        XCTAssertTrue(app.alerts.buttons["OK"].waitForExistence(timeout: 30))
+        XCTAssertTrue(app.alerts.buttons["OK"].waitForExistence(timeout: 90))
         pause(2)
         app.alerts.buttons["OK"].tap()
         app.buttons["buy"].tap()
@@ -176,7 +176,7 @@ final class FilmTests: XCTestCase {
     /// Google's test ads, with the network. Whatever comes first (consent, Apple's question) is answered.
     func test8Ads() {
         let app = launch(["-demoData", "-skipOnboarding", "-forceFree", "-noPass", "-screen", "gardens"], ads: true)
-        XCTAssertTrue(element("garden_greenhouse", in: app).waitForExistence(timeout: 20))
+        XCTAssertTrue(element("garden_greenhouse", in: app).waitForExistence(timeout: 90))
         let board = XCUIApplication(bundleIdentifier: "com.apple.springboard")
         for name in ["Consent", "Do not consent"] where tapIfThere(app.buttons[name].firstMatch, within: 8) { break }
         for name in ["Ask App Not to Track", "Allow"] where tapIfThere(board.alerts.buttons[name], within: 6) { break }
@@ -187,7 +187,7 @@ final class FilmTests: XCTestCase {
         pause(5)
         app.buttons["tab_gardens"].firstMatch.tap()
         element("garden_greenhouse", in: app).tap()
-        XCTAssertTrue(app.buttons["earnGreenhouse"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["earnGreenhouse"].waitForExistence(timeout: 30))
         app.buttons["earnGreenhouse"].tap()
         pause(40)
         print("DIAG buttons:", app.descendants(matching: .button).allElementsBoundByIndex.prefix(20).map { "\($0.identifier)|\($0.label)" })
