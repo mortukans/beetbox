@@ -38,7 +38,6 @@ jobs:
         run: |
           X=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1); sudo xcode-select -s "$X"
           brew install xcodegen
-          case "${{ matrix.part }}" in *films*) brew install ffmpeg ;; esac
       - name: Run
         env:
           RESULTS_DIR: ${{ runner.temp }}/results
