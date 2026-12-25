@@ -197,4 +197,52 @@ final class FilmTests: XCTestCase {
         app.buttons["leaveStage"].tap()
         pause(3)
     }
+
+    /// The menu of a vegetable is open and it sings alone: the garden goes on moving and the others fade.
+    func test9TheGardenMovesUnderTheMenu() {
+        let app = launch(["-demoData", "-skipOnboarding", "-forcePro", "-screen", "morning"])
+        waitForStage(app)
+        pause(8)
+        let hole: XCUIElement = element("hole_5", in: app)
+        let before: Double = change(over: 3, name: "a_before")
+        hole.press(forDuration: 1.5)
+        XCTAssertTrue(app.buttons["Harvest"].waitForExistence(timeout: 20), "the menu opens")
+        print("DIAG menu:", ["Alone", "All"].map { "\($0)=\(app.buttons[$0].exists)" }, "hole:", hole.value ?? "nil")
+        let withMenu: Double = change(over: 3, name: "b_menu")
+        if app.buttons["Alone"].exists { app.buttons["Alone"].tap() }
+        pause(3)
+        print("DIAG after Alone:", ["Alone", "All"].map { "\($0)=\(app.buttons[$0].exists)" }, "hole:", hole.value ?? "nil")
+        let alone: Double = change(over: 6, name: "c_alone")
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.2)).tap()
+        pause(3)
+        print("DIAG closed: menu", app.buttons["Harvest"].exists, "hole:", hole.value ?? "nil")
+        let closed: Double = change(over: 6, name: "d_closed")
+        print("DIAG movement before \(before), menu \(withMenu), alone \(alone), closed \(closed)")
+        XCTAssertGreaterThan(before, 0.2)
+        XCTAssertGreaterThan(withMenu, 0.2, "the picture stands still under the menu")
+    }
+
+    /// Mean difference (0 to 255) of the back row between two pictures.
+    private func change(over seconds: Double, name: String) -> Double {
+        func row(_ suffix: String) -> [UInt8] {
+            let shot: XCUIScreenshot = XCUIScreen.main.screenshot()
+            let attachment = XCTAttachment(screenshot: shot)
+            attachment.name = "\(name)_\(suffix).png"
+            attachment.lifetime = .keepAlways
+            add(attachment)
+            guard let image = shot.image.cgImage else { return [] }
+            let area = CGRect(x: 0, y: Double(image.height) * 0.36, width: Double(image.width), height: Double(image.height) * 0.12)
+            var pixels = [UInt8](repeating: 0, count: 200 * 50 * 4)
+            guard let part = image.cropping(to: area), let context = CGContext(
+                data: &pixels, width: 200, height: 50, bitsPerComponent: 8, bytesPerRow: 800, space: CGColorSpaceCreateDeviceRGB(),
+                bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
+            ) else { return [] }
+            context.draw(part, in: CGRect(x: 0, y: 0, width: 200, height: 50))
+            return pixels
+        }
+        let first: [UInt8] = row("1")
+        pause(seconds)
+        let second: [UInt8] = row("2")
+        return zip(first, second).map { abs(Double($0) - Double($1)) }.reduce(0, +) / Double(max(1, first.count))
+    }
 }

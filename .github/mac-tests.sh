@@ -95,6 +95,7 @@ if has films; then
     xcrun simctl io "$UDID" recordVideo --codec h264 --force "$W/$t.mov" >/dev/null 2>&1 & R=$!
     runtests "film-$t" "BeetboxUITests/FilmTests/$t"
     kill -INT $R; wait $R
+    pictures "film-$t" "$OUT/film-pictures"
     if command -v ffmpeg >/dev/null; then
       ffmpeg -nostdin -loglevel error -y -i "$W/$t.mov" -vf "fps=30,scale=590:-2" -c:v libx264 -preset fast -crf 27 -pix_fmt yuv420p -movflags +faststart -an "$OUT/recordings/$t.mp4"
     else mv "$W/$t.mov" "$OUT/recordings/"; fi
