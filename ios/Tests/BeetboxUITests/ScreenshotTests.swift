@@ -30,8 +30,10 @@ final class ScreenshotTests: XCTestCase {
         let environment = ProcessInfo.processInfo.environment
         let app = XCUIApplication()
         XCUIDevice.shared.appearance = dark ? .dark : .light
-        app.launchArguments = ["-demoData", "-noAds", "-screen", screen, "-AppleLanguages", "(\(environment["SHOT_LANGUAGE"] ?? "en"))",
-                               "-AppleLocale", environment["SHOT_LOCALE"] ?? "en_US"] + extra
+        app.launchArguments = ["-demoData", "-noAds", "-screen", screen] + extra
+        if !extra.contains("-AppleLanguages") {
+            app.launchArguments += ["-AppleLanguages", "(\(environment["SHOT_LANGUAGE"] ?? "en"))", "-AppleLocale", environment["SHOT_LOCALE"] ?? "en_US"]
+        }
         app.launch()
         if ["morning", "night", "greenhouse"].contains(screen) {
             _ = app.descendants(matching: .any)["leaveStage"].firstMatch.waitForExistence(timeout: 60)
@@ -108,5 +110,36 @@ final class ScreenshotTests: XCTestCase {
         shoot("21_empty_mixes", screen: "mixes", extra: free + ["-noMixes"])
         shoot("15_age_question", screen: "gardens", extra: ["-forceFree"])
         shoot("16_grown_up_check", screen: "changeAge", extra: ["-skipOnboarding", "-asChild", "-forceFree"])
+    }
+
+    /// Main screens at the largest accessibility text but two (AX XXL), light.
+    @MainActor
+    func testLargeText() {
+        let big = ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXL"]
+        let free = ["-skipOnboarding", "-forceFree", "-noPass"] + big
+        shoot("xxl_01_first_seed", screen: "morning", extra: ["-emptyStage", "-forceFree"] + big)
+        shoot("xxl_02_stage_morning", screen: "morning", extra: ["-skipOnboarding", "-forcePro"] + big, wait: 8)
+        shoot("xxl_08_gardens", screen: "gardens", extra: free)
+        shoot("xxl_09_my_mixes", screen: "mixes", extra: free)
+        shoot("xxl_10_diary", screen: "diary", extra: free)
+        shoot("xxl_11_diary_page", screen: "diary", extra: free, wait: 1) { app in self.tap("page_morning_1", in: app) }
+        shoot("xxl_12_record_sheet", screen: "morning", extra: ["-skipOnboarding", "-forcePro"] + big, wait: 1) { app in self.tap("record", in: app, after: 5) }
+        shoot("xxl_15_age_question", screen: "gardens", extra: ["-forceFree"] + big)
+        shoot("xxl_16_grown_up_check", screen: "changeAge", extra: ["-skipOnboarding", "-asChild", "-forceFree"] + big)
+        shoot("xxl_17_paywall", screen: "paywall", extra: free, wait: 4)
+        shoot("xxl_18_settings", screen: "settings", extra: free)
+        shoot("xxl_19_visit_greenhouse", screen: "gardens", extra: free, wait: 1) { app in self.tap("garden_greenhouse", in: app) }
+        shoot("xxl_20_save_mix", screen: "morning", extra: ["-skipOnboarding", "-forcePro"] + big, wait: 1) { app in self.tap("saveMix", in: app, after: 5) }
+    }
+
+    @MainActor
+    func testLanguages() {
+        for (language, locale) in [("en", "en_US"), ("de", "de_DE"), ("fr", "fr_FR"), ("es", "es_ES"), ("lv", "lv_LV"), ("pl", "pl_PL"), ("pt-BR", "pt_BR")] {
+            let extra = ["-skipOnboarding", "-forceFree", "-noPass", "-AppleLanguages", "(\(language))", "-AppleLocale", locale]
+            shoot("lang_\(language)_08_gardens", screen: "gardens", extra: extra)
+            shoot("lang_\(language)_17_paywall", screen: "paywall", extra: extra, wait: 4)
+            shoot("lang_\(language)_18_settings", screen: "settings", extra: extra)
+            shoot("lang_\(language)_01_stage", screen: "morning", extra: ["-emptyStage", "-forceFree", "-AppleLanguages", "(\(language))", "-AppleLocale", locale])
+        }
     }
 }

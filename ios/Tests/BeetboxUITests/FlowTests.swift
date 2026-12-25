@@ -1,3 +1,4 @@
+import StoreKitTest
 import XCTest
 
 /// Walks the main paths without ads. Sound runs in the simulator, so the band really has to start and keep time.
@@ -162,5 +163,129 @@ final class FlowTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["diaryCount"].label.contains("4"))
         app.buttons["page_morning_3"].tap()
         XCTAssertTrue(app.staticTexts["comboText"].waitForExistence(timeout: 5))
+    }
+
+    /// "Keep playing, everything you do is part of it": the vegetables answer while the recording runs.
+    @MainActor
+    func testVegetablesAnswerDuringARecording() {
+        let app = launch(["-demoData", "-emptyStage", "-skipOnboarding", "-forceFree", "-screen", "morning"])
+        let beet: XCUIElement = element("packet_beet", in: app)
+        XCTAssertTrue(beet.waitForExistence(timeout: 60))
+        waitForStage(app)
+        beet.tap()
+        let hole: XCUIElement = element("hole_5", in: app)
+        waitForValue(hole, containing: "Tune 1")
+        app.buttons["record"].tap()
+        XCTAssertTrue(app.buttons["recordSound"].waitForExistence(timeout: 10))
+        app.buttons["recordSound"].tap()
+        let stop: XCUIElement = app.buttons["stopTake"]
+        XCTAssertTrue(stop.waitForExistence(timeout: 10))
+        hole.tap()
+        waitForValue(hole, containing: "Tune 2")
+        Thread.sleep(forTimeInterval: 4)
+        stop.tap()
+        XCTAssertTrue(app.buttons["closeResult"].waitForExistence(timeout: 15))
+        app.buttons["closeResult"].tap()
+        XCTAssertTrue(app.buttons["record"].waitForExistence(timeout: 10))
+    }
+
+    /// Two trips to the home screen of the phone: the band is there again and nobody is missing.
+    @MainActor
+    func testTheBandComesBackFromTheBackground() {
+        let app = launch(["-demoData", "-skipOnboarding", "-forcePro", "-screen", "morning"])
+        let record: XCUIElement = app.buttons["record"]
+        XCTAssertTrue(record.waitForExistence(timeout: 60))
+        waitForStage(app)
+        for pause in [2.0, 40.0] {
+            XCTAssertEqual(XCTWaiter().wait(for: [XCTNSPredicateExpectation(predicate: NSPredicate(format: "enabled == true"), object: record)], timeout: 20), .completed)
+            XCUIDevice.shared.press(.home)
+            Thread.sleep(forTimeInterval: pause)
+            app.activate()
+        }
+        XCTAssertEqual(XCTWaiter().wait(for: [XCTNSPredicateExpectation(predicate: NSPredicate(format: "enabled == true"), object: record)], timeout: 20), .completed)
+        XCTAssertFalse(app.buttons["stageMessageButton"].exists)
+        waitForValue(element("packet_beet", in: app), containing: "planted")
+    }
+
+    /// The real database, with the app killed in between: save, find again, rename, delete.
+    @MainActor
+    func testAMixSurvivesTheEndOfTheApp() {
+        var app = launch(["-skipOnboarding", "-forcePro", "-screen", "morning"])
+        let beet: XCUIElement = element("packet_beet", in: app)
+        XCTAssertTrue(beet.waitForExistence(timeout: 60))
+        waitForStage(app)
+        beet.tap()
+        waitForValue(beet, containing: "planted")
+        app.buttons["saveMix"].tap()
+        XCTAssertTrue(app.buttons["confirmSave"].waitForExistence(timeout: 10))
+        app.buttons["confirmSave"].tap()
+        XCTAssertTrue(app.buttons["confirmSave"].waitForNonExistence(timeout: 10))
+        app.terminate()
+        app = launch(["-skipOnboarding", "-forcePro", "-screen", "mixes"])
+        XCTAssertTrue(app.buttons["playMix"].firstMatch.waitForExistence(timeout: 20))
+        element("mixMenu", in: app).tap()
+        app.buttons["Rename"].firstMatch.tap()
+        let field: XCUIElement = app.alerts.textFields.firstMatch
+        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        field.typeText(" zebra")
+        app.alerts.buttons["Save"].tap()
+        app.terminate()
+        app = launch(["-skipOnboarding", "-forcePro", "-screen", "mixes"])
+        let row: XCUIElement = app.buttons["playMix"].firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 20))
+        XCTAssertTrue(row.label.contains("zebra"), row.label)
+        let before: Int = app.buttons.matching(identifier: "playMix").count
+        element("mixMenu", in: app).tap()
+        app.buttons["Delete"].firstMatch.tap()
+        let sure: XCUIElement = app.sheets.buttons["Delete"].exists ? app.sheets.buttons["Delete"] : app.buttons["Delete"].firstMatch
+        XCTAssertTrue(sure.waitForExistence(timeout: 5))
+        sure.tap()
+        let fewer = NSPredicate { _, _ in app.buttons.matching(identifier: "playMix").count == before - 1 }
+        XCTAssertEqual(XCTWaiter().wait(for: [XCTNSPredicateExpectation(predicate: fewer, object: nil)], timeout: 10), .completed)
+    }
+
+    /// Yearly Pro bought on the paywall, then the subscription runs out while the app sleeps.
+    @MainActor
+    func testProIsBoughtAndEnds() throws {
+        let session = try SKTestSession(configurationFileNamed: "Products")
+        session.resetToDefaultState()
+        session.disableDialogs = true
+        session.clearTransactions()
+        defer { session.clearTransactions() }
+        let app = launch(["-demoData", "-skipOnboarding", "-screen", "settings"])
+        let card: XCUIElement = element("proCard", in: app)
+        XCTAssertTrue(card.waitForExistence(timeout: 20))
+        XCTAssertFalse(card.label.contains("active"), card.label)
+        card.tap()
+        let buy: XCUIElement = app.buttons["buy"]
+        XCTAssertTrue(buy.waitForExistence(timeout: 10))
+        XCTAssertEqual(XCTWaiter().wait(for: [XCTNSPredicateExpectation(predicate: NSPredicate(format: "enabled == true"), object: buy)], timeout: 20), .completed)
+        buy.tap()
+        let active = NSPredicate(format: "label CONTAINS 'active'")
+        XCTAssertTrue(app.buttons["closePaywall"].waitForNonExistence(timeout: 20))
+        XCTAssertEqual(XCTWaiter().wait(for: [XCTNSPredicateExpectation(predicate: active, object: card)], timeout: 20), .completed)
+        XCUIDevice.shared.press(.home)
+        try session.expireSubscription(productIdentifier: "com.beetbox.app.pro.yearly")
+        Thread.sleep(forTimeInterval: 2)
+        app.activate()
+        let ended = NSPredicate(format: "NOT (label CONTAINS 'active')")
+        XCTAssertEqual(XCTWaiter().wait(for: [XCTNSPredicateExpectation(predicate: ended, object: card)], timeout: 20), .completed, card.label)
+    }
+
+    /// Lifetime from another phone is found by Restore, and a refund takes it away again.
+    @MainActor
+    func testLifetimeAndRefund() async throws {
+        let session = try SKTestSession(configurationFileNamed: "Products")
+        session.resetToDefaultState()
+        session.disableDialogs = true
+        session.clearTransactions()
+        defer { session.clearTransactions() }
+        let transaction = try await session.buyProduct(identifier: "com.beetbox.app.pro.lifetime")
+        let app = launch(["-demoData", "-skipOnboarding", "-screen", "settings"])
+        let card: XCUIElement = element("proCard", in: app)
+        XCTAssertTrue(card.waitForExistence(timeout: 20))
+        XCTAssertEqual(XCTWaiter().wait(for: [XCTNSPredicateExpectation(predicate: NSPredicate(format: "label CONTAINS 'active'"), object: card)], timeout: 20), .completed)
+        try session.refundTransaction(identifier: UInt(transaction.id))
+        XCTAssertEqual(XCTWaiter().wait(for: [XCTNSPredicateExpectation(predicate: NSPredicate(format: "NOT (label CONTAINS 'active')"), object: card)], timeout: 20), .completed)
     }
 }
