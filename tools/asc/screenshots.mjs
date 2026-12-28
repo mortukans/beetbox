@@ -15,7 +15,7 @@ const ver = process.argv[2];
 const dir = process.argv[3];
 const DISPLAY = process.argv[4] ?? 'APP_IPHONE_67';
 if (!ver || !dir) throw new Error('usage: screenshots.mjs <ver> <dir> [display]');
-const FILES = readdirSync(dir).filter(f => f.endsWith('.png')).sort();
+const FILES = readdirSync(dir).filter(f => /\.(png|jpg)$/.test(f)).sort();
 
 const v = await asc('GET', `/apps/${APP_ID}/appStoreVersions?filter[versionString]=${ver}&filter[platform]=IOS&limit=1`);
 if (!v.data[0]) throw new Error(`no version ${ver}`);
