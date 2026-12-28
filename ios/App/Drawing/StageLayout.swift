@@ -66,17 +66,20 @@ struct StageFrame: Equatable {
 
     init(size: CGSize) {
         self.size = size
-        scale = max(0.1, min(size.width / Self.reference.width, size.height / Self.keptHeight))
-        offsetX = max(0, (size.width - Self.reference.width * scale) / 2)
-        offsetY = size.height - Self.reference.height * scale
+        let width = Double(size.width), height = Double(size.height)
+        let fitted: Double = min(width / Double(Self.reference.width), height / Self.keptHeight)
+        scale = max(0.1, fitted)
+        offsetX = max(0, (width - Double(Self.reference.width) * fitted) / 2)
+        offsetY = height - Double(Self.reference.height) * scale
     }
 
     /// Left and right parts of the screen that the scene pictures do not reach. Empty on phones.
     var uncoveredStrips: [CGRect] {
         let left: Double = offsetX - Self.bleed * scale
         guard left > 0 else { return [] }
-        let right: Double = offsetX + (Self.reference.width + Self.bleed) * scale
-        return [CGRect(x: 0, y: 0, width: left + 1, height: size.height), CGRect(x: right - 1, y: 0, width: size.width - right + 1, height: size.height)]
+        let right: Double = offsetX + (Double(Self.reference.width) + Self.bleed) * scale
+        let width = Double(size.width), height = Double(size.height)
+        return [CGRect(x: 0, y: 0, width: left + 1, height: height), CGRect(x: right - 1, y: 0, width: width - right + 1, height: height)]
     }
 
     func point(_ p: CGPoint) -> CGPoint { CGPoint(x: p.x * scale + offsetX, y: p.y * scale + offsetY) }
