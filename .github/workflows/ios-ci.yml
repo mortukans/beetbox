@@ -10,6 +10,10 @@ on:
         description: "Also run ScreenshotTests (one picture per design screen)"
         type: boolean
         default: true
+      ipad_only:
+        description: "Only build and take the iPad pictures (skips all tests)"
+        type: boolean
+        default: false
       only:
         description: "Run only these unit tests (xcodebuild -only-testing value), skip UI tests"
         type: string
@@ -68,6 +72,7 @@ jobs:
           xcrun simctl io "$UDID" screenshot "$GITHUB_WORKSPACE/warmup.png" || true
           xcrun simctl terminate "$UDID" com.beetbox.app || true
       - name: Unit tests
+        if: ${{ !inputs.ipad_only }}
         run: |
           xcodebuild test-without-building -project Beetbox.xcodeproj -scheme Beetbox -configuration Debug \
             -destination "platform=iOS Simulator,name=${{ steps.sim.outputs.name }}" \
@@ -75,7 +80,7 @@ jobs:
             -resultBundlePath "$RUNNER_TEMP/unit.xcresult" > "$GITHUB_WORKSPACE/unit.log" 2>&1 || true
           grep -E "DIAG|error:|Test Case .*(passed|failed)|Executed [0-9]+ tests|[*][*] TEST" "$GITHUB_WORKSPACE/unit.log" | tail -100 || true
       - name: UI flow tests
-        if: always() && !inputs.only
+        if: always() && !inputs.only && !inputs.ipad_only
         run: |
           xcodebuild test-without-building -project Beetbox.xcodeproj -scheme Beetbox -configuration Debug \
             -destination "platform=iOS Simulator,name=${{ steps.sim.outputs.name }}" \
@@ -84,7 +89,7 @@ jobs:
             -resultBundlePath "$RUNNER_TEMP/flow.xcresult" > "$GITHUB_WORKSPACE/flow.log" 2>&1 || true
           grep -E "error:|Test Case .*(passed|failed)|Executed [0-9]+ tests|[*][*] TEST" "$GITHUB_WORKSPACE/flow.log" | tail -100 || true
       - name: Screenshots (ScreenshotTests)
-        if: always() && !inputs.only && (github.event_name == 'push' || inputs.shots)
+        if: always() && !inputs.only && !inputs.ipad_only && (github.event_name == 'push' || inputs.shots)
         run: |
           xcodebuild test-without-building -project Beetbox.xcodeproj -scheme Beetbox -configuration Debug \
             -destination "platform=iOS Simulator,name=${{ steps.sim.outputs.name }}" \
@@ -98,7 +103,7 @@ jobs:
           find "$GITHUB_WORKSPACE/shots" -type f ! -name '[0-9][0-9]_*.png' -delete || true
           ls "$GITHUB_WORKSPACE/shots" | head -60
       - name: Dark screenshots (system appearance set by simctl)
-        if: always() && !inputs.only && (github.event_name == 'push' || inputs.shots)
+        if: always() && !inputs.only && !inputs.ipad_only && (github.event_name == 'push' || inputs.shots)
         run: |
           UDID=$(xcrun simctl list devices available | grep "${{ steps.sim.outputs.name }} (" | head -1 | grep -oE "[0-9A-F-]{36}")
           mkdir -p "$GITHUB_WORKSPACE/shots"
@@ -110,6 +115,32 @@ jobs:
             xcrun simctl terminate "$UDID" com.beetbox.app || true
           done
           xcrun simctl ui "$UDID" appearance light || true
+      - name: iPad pictures (iPad Pro 13-inch simulator)
+        if: always() && !inputs.only
+        run: |
+          IPAD=$(xcrun simctl list devices available | grep -oE "iPad Pro 13-inch \(M[0-9]+\)" | sort -u | sort -V | tail -1)
+          [ -z "$IPAD" ] && IPAD=$(xcrun simctl list devices available | grep -oE "iPad Pro \(12\.9-inch\)[^(]*" | head -1 | sed 's/ *$//')
+          [ -z "$IPAD" ] && IPAD=$(xcrun simctl list devices available | grep -oE "iPad[^(]*" | head -1 | sed 's/ *$//')
+          echo "Using $IPAD"
+          UDID=$(xcrun simctl list devices available | grep "$IPAD (" | head -1 | grep -oE "[0-9A-F-]{36}")
+          APP=$(find "$RUNNER_TEMP/dd/Build/Products" -name "Beetbox.app" -path "*iphonesimulator*" | head -1)
+          mkdir -p "$GITHUB_WORKSPACE/shots"
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b >/dev/null || true
+          xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --batteryLevel 100 || true
+          xcrun simctl install "$UDID" "$APP"
+          for S in morning night greenhouse gardens mixes diary settings paywall age; do
+            case $S in morning|night|greenhouse) W=45 ;; *) W=10 ;; esac
+            xcrun simctl launch "$UDID" com.beetbox.app -demoData -noAds -noReminders -skipOnboarding -forcePro -screen $S || true
+            sleep $W
+            xcrun simctl io "$UDID" screenshot "$GITHUB_WORKSPACE/shots/ipad_$S.png" || true
+            xcrun simctl terminate "$UDID" com.beetbox.app || true
+          done
+          xcrun simctl launch "$UDID" com.beetbox.app -demoData -noAds -noReminders -skipOnboarding -forceFree -noPass -screen paywall || true
+          sleep 10
+          xcrun simctl io "$UDID" screenshot "$GITHUB_WORKSPACE/shots/ipad_paywall_free.png" || true
+          xcrun simctl shutdown "$UDID" || true
+          ls "$GITHUB_WORKSPACE/shots" | grep ipad || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -16,7 +16,7 @@ final class FlowTests: XCTestCase {
     @MainActor
     private func launch(_ arguments: [String]) -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments = ["-noAds"] + arguments
+        app.launchArguments = ["-noAds", "-noReminders"] + arguments
         app.launch()
         return app
     }

@@ -56,3 +56,10 @@ struct MessageView: View {
         .frame(maxWidth: .infinity)
     }
 }
+
+extension View {
+    /// Keeps lists and forms at phone width on iPad, centred. No effect on phones.
+    func readableWidth(_ width: CGFloat = 640) -> some View {
+        frame(maxWidth: width).frame(maxWidth: .infinity)
+    }
+}

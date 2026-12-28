@@ -19,12 +19,12 @@ settings:
     # The one place for identity. TODO(owner): bundle id if it changes, and the Apple Team ID.
     APP_BUNDLE_ID: com.beetbox.app
     DEVELOPMENT_TEAM: QTWDCAAT9P
-    MARKETING_VERSION: "1.0.0"
+    MARKETING_VERSION: "1.0.1"
     CURRENT_PROJECT_VERSION: "1"
     SWIFT_VERSION: "5.0"
     SWIFT_STRICT_CONCURRENCY: minimal
     IPHONEOS_DEPLOYMENT_TARGET: "17.0"
-    TARGETED_DEVICE_FAMILY: "1"
+    TARGETED_DEVICE_FAMILY: "1,2"
     CODE_SIGN_STYLE: Automatic
     ENABLE_USER_SCRIPT_SANDBOXING: YES
     # Colours and images are used by name through Palette and Image(...). Generated symbols would clash with them.
@@ -68,7 +68,7 @@ targets:
       - package: GoogleUserMessagingPlatform
     settings:
       base:
-        TARGETED_DEVICE_FAMILY: "1"
+        TARGETED_DEVICE_FAMILY: "1,2"
         PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID)
         PRODUCT_NAME: Beetbox
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
@@ -96,7 +96,9 @@ targets:
         UIApplicationSceneManifest:
           UIApplicationSupportsMultipleScenes: false
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
-        # iPhone only. XcodeGen's target preset can still mark it for iPad; full screen keeps validation from asking for all four orientations.
+        # iPad: portrait both ways. The stage is a tall picture, so no landscape and no Split View.
+        UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown]
+        # Full screen keeps validation from asking for all four orientations on iPad.
         UIRequiresFullScreen: true
         # The design is clay and wood. Without this key iOS 26 puts glass behind system bars.
         # Newer SDKs may ignore it. Nothing depends on it, see docs/ARCHITECTURE.md.

@@ -53,8 +53,12 @@ struct RootView: View {
 
     private func phaseChanged(_ phase: ScenePhase) {
         switch phase {
-        case .background: app.stage?.setActive(false, inBackground: true)
+        case .background:
+            app.stage?.setActive(false, inBackground: true)
+            let isOn: Bool = app.settings.reminders
+            Task { await app.reminders.leaving(isOn: isOn) }
         case .active:
+            app.reminders.cameBack()
             // Something that covers the stage brings the band back itself when it closes.
             if app.stage?.takeResult == nil && !app.isEarning { app.stage?.setActive(true) }
             // An expired subscription is not announced by StoreKit, and the app may stay in memory for days.

@@ -44,6 +44,7 @@ struct PaywallView: View {
                         purchase
                     }
                     .padding(.horizontal, Theme.margin)
+                    .readableWidth()
                     .padding(.bottom, 16)
                 }
             }

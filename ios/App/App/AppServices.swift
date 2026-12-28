@@ -46,6 +46,7 @@ final class AppServices {
     let ads: Ads
     @ObservationIgnored let engine = BandEngine()
     @ObservationIgnored let haptics = Haptics()
+    @ObservationIgnored let reminders = Reminders()
     @ObservationIgnored private var isLeaving = false
     /// What happens after a passed check, and who waits for the cover to be gone.
     @ObservationIgnored private var gateAction: (@MainActor () -> Void)?

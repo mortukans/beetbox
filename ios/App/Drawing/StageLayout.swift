@@ -47,23 +47,40 @@ struct HoleSpot: Equatable {
     let clipY: Double
 }
 
-/// Maps the reference screen of 402 x 874 points to the real one. The width always fits, the bottom edge stays at the bottom.
+/// Maps the reference screen of 402 x 874 points to the real one. On phones the width always fits and the bottom edge stays at the bottom.
+/// On wide screens (iPad) at least the lower `keptHeight` points stay visible, so the whole bed fits; the picture is then centred
+/// and the strips beside it are filled by a stretched copy of the scene (see `SceneState.drawAll`).
 struct StageFrame: Equatable {
     static let reference = CGSize(width: 402, height: 874)
+    /// Reference points from the bottom up that are always on screen: the bed, both rows of vegetables and a bit of sky.
+    static let keptHeight = 660.0
+    /// The scene pictures reach this far beyond the reference screen on both sides.
+    static let bleed = 24.0
 
     let size: CGSize
     let scale: Double
+    /// Distance by which the picture is moved right when it is narrower than the screen.
+    let offsetX: Double
     /// Distance by which the picture is moved down on tall phones, or up on short ones.
     let offsetY: Double
 
     init(size: CGSize) {
         self.size = size
-        scale = max(0.1, size.width / Self.reference.width)
+        scale = max(0.1, min(size.width / Self.reference.width, size.height / Self.keptHeight))
+        offsetX = max(0, (size.width - Self.reference.width * scale) / 2)
         offsetY = size.height - Self.reference.height * scale
     }
 
-    func point(_ p: CGPoint) -> CGPoint { CGPoint(x: p.x * scale, y: p.y * scale + offsetY) }
-    func rect(_ r: CGRect) -> CGRect { CGRect(x: r.minX * scale, y: r.minY * scale + offsetY, width: r.width * scale, height: r.height * scale) }
+    /// Left and right parts of the screen that the scene pictures do not reach. Empty on phones.
+    var uncoveredStrips: [CGRect] {
+        let left: Double = offsetX - Self.bleed * scale
+        guard left > 0 else { return [] }
+        let right: Double = offsetX + (Self.reference.width + Self.bleed) * scale
+        return [CGRect(x: 0, y: 0, width: left + 1, height: size.height), CGRect(x: right - 1, y: 0, width: size.width - right + 1, height: size.height)]
+    }
+
+    func point(_ p: CGPoint) -> CGPoint { CGPoint(x: p.x * scale + offsetX, y: p.y * scale + offsetY) }
+    func rect(_ r: CGRect) -> CGRect { CGRect(x: r.minX * scale + offsetX, y: r.minY * scale + offsetY, width: r.width * scale, height: r.height * scale) }
 
     /// Touch area of a vegetable: as wide as it looks, from the soil up to its leaves.
     func touchRect(of spot: HoleSpot) -> CGRect {

@@ -17,6 +17,8 @@ enum LaunchOptions {
     static let skipOnboarding = has("-skipOnboarding")
     /// With `-skipOnboarding`: answers the age question with "under sixteen".
     static let asChild = has("-asChild")
+    /// Never asks for notification permission, for UI tests (the system alert would cover the screen).
+    static let noReminders = has("-noReminders")
     /// Name of a screen, see docs/ARCHITECTURE.md.
     static let screen: String? = value(after: "-screen")
 

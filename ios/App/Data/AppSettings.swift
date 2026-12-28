@@ -16,6 +16,8 @@ final class AppSettings {
     var haptics: Bool = true { didSet { defaults.set(haptics, forKey: Key.haptics) } }
     /// Moves the garden a little when the phone is tilted.
     var tilt: Bool = true { didSet { defaults.set(tilt, forKey: Key.tilt) } }
+    /// Up to two quiet reminders after some days away. Only once iOS allows notifications.
+    var reminders: Bool = true { didSet { defaults.set(reminders, forKey: Key.reminders) } }
     var takeLength: TakeLength = .short { didSet { defaults.set(takeLength.rawValue, forKey: Key.take) } }
     var lastGarden: GardenID = .morning { didSet { defaults.set(lastGarden.rawValue, forKey: Key.garden) } }
     /// End of a Greenhouse visit earned with an ad.
@@ -33,7 +35,7 @@ final class AppSettings {
 
     private enum Key {
         static let age = "settings.ageBracket", guide = "settings.guide", silent = "settings.silentSwitch", others = "settings.mixesWithOthers"
-        static let sounds = "settings.gardenSounds", haptics = "settings.haptics", tilt = "settings.tilt", take = "settings.takeLength"
+        static let sounds = "settings.gardenSounds", haptics = "settings.haptics", tilt = "settings.tilt", reminders = "settings.reminders", take = "settings.takeLength"
         static let garden = "settings.garden", pass = "access.greenhousePass", slots = "access.extraMixes", credits = "access.songCredits"
         static let combos = "diary.found", bands = "stage.lastBands"
     }
@@ -47,6 +49,7 @@ final class AppSettings {
         gardenSounds = defaults.object(forKey: Key.sounds) as? Bool ?? true
         haptics = defaults.object(forKey: Key.haptics) as? Bool ?? true
         tilt = defaults.object(forKey: Key.tilt) as? Bool ?? true
+        reminders = defaults.object(forKey: Key.reminders) as? Bool ?? true
         takeLength = TakeLength(rawValue: defaults.integer(forKey: Key.take)) ?? .short
         lastGarden = GardenID(rawValue: defaults.string(forKey: Key.garden) ?? "") ?? .morning
         passEnds = defaults.object(forKey: Key.pass) as? Date

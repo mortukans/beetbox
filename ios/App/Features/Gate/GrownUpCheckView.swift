@@ -42,6 +42,7 @@ struct GrownUpCheckView: View {
         }
         .multilineTextAlignment(.center)
         .padding(.horizontal, Theme.margin)
+        .readableWidth()
         .padding(.top, 5)
         .padding(.bottom, 12)
         .fillsOrScrolls()

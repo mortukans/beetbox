@@ -9,7 +9,7 @@ final class FilmTests: XCTestCase {
 
     private func launch(_ arguments: [String], ads: Bool = false) -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments = (ads ? [] : ["-noAds"]) + ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"] + arguments
+        app.launchArguments = (ads ? [] : ["-noAds"]) + ["-noReminders", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"] + arguments
         app.launch()
         return app
     }

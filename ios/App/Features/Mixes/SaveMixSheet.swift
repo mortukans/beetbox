@@ -92,6 +92,14 @@ struct SaveMixSheet: View {
         guard app.library.add(mix, name: name) != nil else { return }
         app.haptics.success()
         dismiss()
+        // After the first saved mix there is something to come back for: iOS asks once whether reminders may appear.
+        if app.settings.reminders {
+            let reminders: Reminders = app.reminders
+            Task {
+                try? await Task.sleep(for: .milliseconds(700))
+                await reminders.askOnce()
+            }
+        }
     }
 
     private func earn() {

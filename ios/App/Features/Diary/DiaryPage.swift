@@ -22,6 +22,7 @@ struct DiaryPage: View {
                     ForEach(GardenID.allCases) { garden in section(garden) }
                 }
                 .padding(.horizontal, Theme.margin)
+                .readableWidth()
                 .padding(.top, 5)
                 .padding(.bottom, 14)
             }

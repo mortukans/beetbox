@@ -26,8 +26,18 @@ extension SceneState {
     /// Sky to foreground in one go.
     func drawAll(_ model: StageModel, calm: Bool, size: CGSize, in context: GraphicsContext) {
         let frame = StageFrame(size: size)
+        let strips: [CGRect] = frame.uncoveredStrips
+        if !strips.isEmpty {
+            // Wide screens: the scene stretched to the full width fills the strips beside the real picture. No vegetables there.
+            var wide: GraphicsContext = context
+            wide.clip(to: Path { path in strips.forEach { path.addRect($0) } })
+            let stretch: Double = size.width / (StageFrame.reference.width + 2 * StageFrame.bleed)
+            wide.translateBy(x: StageFrame.bleed * stretch, y: frame.offsetY)
+            wide.scaleBy(x: stretch, y: frame.scale)
+            for layer in pictures.layers { drawLayer(layer, calm: true, in: wide) }
+        }
         var scene: GraphicsContext = context
-        scene.translateBy(x: 0, y: frame.offsetY)
+        scene.translateBy(x: frame.offsetX, y: frame.offsetY)
         scene.scaleBy(x: frame.scale, y: frame.scale)
         for layer in pictures.layers where !layer.isInFront { drawLayer(layer, calm: calm, in: scene) }
         let beat: Double? = model.audibleBeat

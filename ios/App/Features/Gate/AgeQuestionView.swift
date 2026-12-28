@@ -30,6 +30,7 @@ struct AgeQuestionView: View {
         }
         .multilineTextAlignment(.center)
         .padding(.horizontal, Theme.margin)
+        .readableWidth()
         .padding(.bottom, 16)
         .fillsOrScrolls()
     }

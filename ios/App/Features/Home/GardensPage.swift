@@ -19,6 +19,7 @@ struct GardensPage: View {
                 }
             }
             .padding(.horizontal, Theme.margin)
+            .readableWidth()
             .padding(.top, 5)
             .padding(.bottom, 14)
         }
@@ -165,6 +166,7 @@ struct UnlockSheet: View {
             }
             .multilineTextAlignment(.center)
             .padding(.horizontal, Theme.margin)
+            .readableWidth()
             .padding(.top, 30)
             .padding(.bottom, 16)
         }

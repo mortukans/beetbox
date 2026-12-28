@@ -20,6 +20,7 @@ struct SettingsPage: View {
                 Text("Beetbox \(version)").font(.footnote).foregroundStyle(Theme.inkSoft).padding(.horizontal, 4).padding(.bottom, 20)
             }
             .padding(.horizontal, Theme.margin)
+            .readableWidth()
             .padding(.top, 5)
             .padding(.bottom, 14)
         }
@@ -62,8 +63,21 @@ struct SettingsPage: View {
         @Bindable var settings = app.settings
         return SettingsGroup(title: "Feel") {
             SettingsSwitch(icon: "shake", title: "Vibration", isOn: $settings.haptics)
-            SettingsSwitch(icon: "garden", title: "Move the garden when tilted", isOn: $settings.tilt, isLast: true)
+            SettingsSwitch(icon: "garden", title: "Move the garden when tilted", isOn: $settings.tilt)
+            SettingsSwitch(icon: "bell", title: "Reminders", isOn: reminders, isLast: true)
+                .accessibilityIdentifier("remindersSwitch")
         }
+    }
+
+    /// Turning it on asks iOS (or opens the iPhone settings after an earlier no). Turning it off takes back what is waiting.
+    private var reminders: Binding<Bool> {
+        Binding(
+            get: { app.settings.reminders },
+            set: { isOn in
+                app.settings.reminders = isOn
+                if isOn { Task { _ = await app.reminders.switchedOn() } } else { app.reminders.switchedOff() }
+            }
+        )
     }
 
     private var about: some View {
