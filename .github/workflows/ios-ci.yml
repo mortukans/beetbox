@@ -129,7 +129,7 @@ jobs:
           xcrun simctl bootstatus "$UDID" -b >/dev/null || true
           xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --batteryLevel 100 || true
           xcrun simctl install "$UDID" "$APP"
-          for S in morning night greenhouse gardens mixes diary settings paywall age; do
+          for S in morning night greenhouse gardens mixes diary settings; do
             case $S in morning|night|greenhouse) W=45 ;; *) W=10 ;; esac
             xcrun simctl launch "$UDID" com.beetbox.app -demoData -noAds -noReminders -skipOnboarding -forcePro -screen $S || true
             sleep $W
@@ -139,6 +139,10 @@ jobs:
           xcrun simctl launch "$UDID" com.beetbox.app -demoData -noAds -noReminders -skipOnboarding -forceFree -noPass -screen paywall || true
           sleep 10
           xcrun simctl io "$UDID" screenshot "$GITHUB_WORKSPACE/shots/ipad_paywall_free.png" || true
+          xcrun simctl terminate "$UDID" com.beetbox.app || true
+          xcrun simctl launch "$UDID" com.beetbox.app -demoData -noAds -noReminders -screen age || true
+          sleep 10
+          xcrun simctl io "$UDID" screenshot "$GITHUB_WORKSPACE/shots/ipad_age.png" || true
           xcrun simctl shutdown "$UDID" || true
           ls "$GITHUB_WORKSPACE/shots" | grep ipad || true
       - uses: actions/upload-artifact@v4

@@ -7,6 +7,7 @@ struct PaywallView: View {
 
     let close: () -> Void
 
+    @Environment(\.horizontalSizeClass) private var sizeClass
     @Environment(\.openURL) private var openURL
     @Environment(Store.self) private var store
     @State private var plan: Plan = .yearly
@@ -27,7 +28,7 @@ struct PaywallView: View {
                     Image("paywall_band")
                         .resizable()
                         .scaledToFill()
-                        .frame(height: isShort ? 118 : 244)
+                        .frame(height: isShort ? 118 : sizeClass == .regular ? 420 : 244)  // iPad: a taller band, or the vegetables are cut off
                         .frame(maxWidth: .infinity)
                         .clipped()
                         .overlay(alignment: .bottom) {
